@@ -163,7 +163,7 @@ const _bwh78 = buildWideHD;
 buildWideHD = function (id, old) {   // eslint-disable-line no-func-assign
   const b = _bwh78(id, old);
   if (id !== 'plains' || b.hdWait || typeof REGEN_ART === 'undefined') return b;
-  const B = HD70_DATA.bg[id], LD = (B.ld != null ? B.ld : 55) - HD_LD_UP, q = B.hs || 1, my = B.mid.y + LD;
+  const B = HD70_DATA.bg[id], LD = (B.ld != null ? B.ld : 55) - hdLdUp(id), q = B.hs || 1, my = B.mid.y + LD;
   const [fr, fx] = mkCanvas(b.mid.width, b.mid.height); const sy = Math.round(my * q) + REGEN_FR;
   for (let x = 0; x < b.mid.width; x++) {   // 앞 밀 윗선: 완만한 물결 + 여섯 픽셀마다 이삭 끝 하나(11-28 대표님 「각지게 잘림」 → tools/saved/regen78/edgetest2.py e_tuft)
     const k = x % 6, y0 = sy - Math.round(3 + 2 * Math.sin(x * 0.19) + Math.sin(x * 0.47 + 2) + (k === 3 ? 2 : k === 2 || k === 4 ? 1 : 0));

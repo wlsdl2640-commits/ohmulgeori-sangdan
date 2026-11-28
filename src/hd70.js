@@ -190,6 +190,10 @@ for (const id in HD_ACT) PXU_ACT[id].hd = HD_ACT[id];
 const hdAct = id => { const A = PXU_ACT[id]; return A && A.hd && HD.mon[id] ? A.hd : A; };   // pxund.js pxuPick이 부른다
 
 // ── 그림 판 풀기 (data URL → 장마다 캔버스) ──
+// 11-29 사용자 「전장 넓이 더 넓혀」: 풍경마다 더 올려 걸을 땅이 전투 창 아래 절반을 채운다 — 숲 계열은 땅 그림 아래가 비어 34까지만(더 올리면 맨 아래가 까맣다)
+//   HD_BG_WALK = 그 풍경에서 걸을 수 있는 땅 띠 [위, 아래] (view.js V.wb — 울타리 · 꽃밭 · 앞 고사리에 서지 않게, 11-29 「저기 못 걷는 곳을 걷고 있잖아」)
+const HD_LD_UPS = { plains: 50 }, hdLdUp = id => (HD_LD_UPS[id] != null ? HD_LD_UPS[id] : 34);
+const HD_BG_WALK = { plains: [143, 181], forest: [158, 184], deep: [158, 184], wtbase: [158, 184], rootcave: [160, 186] };
 const HD_LD_UP = 24;   // 넓은 맵 (11-22): 한 줄 때 내려 둔 풍경을 이만큼 다시 올려 땅을 넓게 (발 줄 150 ~ 196)
 function hdCut(im, w, h, rows, n) { const out = {}; rows.forEach((r, ri) => { out[r] = []; for (let i = 0; i < n[ri]; i++) { const [cv, x] = mkCanvas(w, h); x.drawImage(im, i * w, ri * h, w, h, 0, 0, w, h); out[r].push(cv); } }); return out; }
 function hdBox(cv) {   // 그림이 있는 칸의 테두리 [x0, x1, y0]
@@ -458,14 +462,14 @@ function hdShafts(g, C, off, t, dark, dim, gy) {
 function buildWideHD(id, old) {
   const L = HD.bgs && HD.bgs[id];
   if (!L) return Object.assign({ hdWait: 1 }, old());   // 그림을 풀기 전: 옛 평원 (풀면 BG.plains_hd를 지워 다시 짓는다)
-  const B = HD70_DATA.bg[id], LD = (B.ld != null ? B.ld : 55) - HD_LD_UP;   // 빌드 72 한 줄 배치: 풍경을 55칸 내려 땅을 발밑의 얇은 띠로 (전투 창은 무대 아래 절반만 보인다 — view.js BW_Y)
+  const B = HD70_DATA.bg[id], LD = (B.ld != null ? B.ld : 55) - hdLdUp(id);   // 빌드 72 한 줄 배치: 풍경을 55칸 내려 땅을 발밑의 얇은 띠로 (전투 창은 무대 아래 절반만 보인다 — view.js BW_Y)
   const q = B.hs || 1;   // 화면 픽셀 해상도 겹 (scene.js tile이 cv.hs를 본다)
   const mir = (im, h, y) => { const [cv, x] = mkCanvas(im.width * 2, h); x.drawImage(im, 0, Math.round(y * q)); x.save(); x.translate(im.width * 2, 0); x.scale(-1, 1); x.drawImage(im, 0, Math.round(y * q)); x.restore(); cv.hs = q; return cv; };   // 뒤집어 이어 붙여 이음매가 없다
   const back = mir(L.back, AH * q, B.back.y + LD), mid = mir(L.mid, AH * q, B.mid.y + LD), gr = mir(L.gr, L.gr.height, 0);
   const bw = B.blades ? B.blades.w : 0, bl = [];
   for (let i = 0; B.blades && i < B.blades.n; i++) { const [c, x] = mkCanvas(bw, bw); x.drawImage(L.blades, i * bw, 0, bw, bw, 0, 0, bw, bw); bl.push(c); }
   const W2 = mid.width / q, bx = B.blades ? B.blades.x : 0, by = B.blades ? B.blades.y + LD : 0;
-  return { tall: 1, wide: 1, hdSky: 1, back, far: null, mid, gr, gy: B.gr.y + LD, clouds: B.sky ? 0 : 7, ambient: B.amb || (B.sky ? 'deep' : 'meadow'), skyOy: B.skyOy + LD, gateY: B.gateY + 40,
+  return { walk: HD_BG_WALK[id], tall: 1, wide: 1, hdSky: 1, back, far: null, mid, gr, gy: B.gr.y + LD, clouds: B.sky ? 0 : 7, ambient: B.amb || (B.sky ? 'deep' : 'meadow'), skyOy: B.skyOy + LD, gateY: B.gateY + 40,
     skyFill: B.sky || null, dim: B.dim || 0,   // 깊은 숲: 하늘 대신 어둠 · 낮에도 어둑하다 (view.js)
     noHaze: B.sky ? 1 : 0,
     emit: !HD_SHAFTS[id] ? null : function (g, off, t, dark) { hdShafts(g, HD_SHAFTS[id], off, t, dark, B.dim || 0, B.gr.y + LD); },

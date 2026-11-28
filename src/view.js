@@ -139,7 +139,8 @@ function drawFrame(now, vt, pq) {   // pq: 레이드 원정대 창의 한 칸 (�
   const F = e && FIELDS[e.field];
   const id = e ? (e.area === 'dungeon' ? F.dungeon.bg : F.bg === 'forest' && e.stage > 20 ? 'primeval' : F.bgAt && e.stage >= F.bgAt[0] ? F.bgAt[1] : F.bg) : 'front';   // bgAt: 그 필드부터 다른 풍경 (깊은 숲 2-2-41 ~ = 세계수 밑동)
   const bg = getBg(id), oy = bg.tall ? 0 : BG_OY;
-  V.wide = !!(e && (bg.wide || !F.raid));   // 11-29 사용자 「직선 말고 넓은 맵」: 레이드 칸 말고는 모든 원정이 넓은 땅 배치 (예전: 넓은 그림 풍경만)   // 빌드 70: 넓은 땅 배치 (formSlots · foeSlots · zAt)
+  V.wide = !!(e && (bg.wide || !F.raid));
+  V.wb = bg.walk || (bg.hdSky ? WB_HD : WB_OLD);   // 11-29: 걸을 수 있는 땅 띠   // 11-29 사용자 「직선 말고 넓은 맵」: 레이드 칸 말고는 모든 원정이 넓은 땅 배치 (예전: 넓은 그림 풍경만)   // 빌드 70: 넓은 땅 배치 (formSlots · foeSlots · zAt)
   // 옆으로 흐르는 풍경: 간 거리만큼 (길드 앞은 멈춰 있다)
   if (e) { const target = routePos(e) * 1.6; if (Math.abs(target - V.scroll) > 200) V.scroll = target; else if (!V.tail) V.scroll += (target - V.scroll) * 0.2; } else { V.scroll = 0; V.tail = false; }
   w.clearRect(0, 0, AW, AH);
@@ -353,6 +354,10 @@ const SLOT_PW = [[94, 182], [70, 158], [100, 140], [60, 194], [84, 168], [48, 14
 const LINE_Y = 192, LINE_X0 = 108, LINE_GAP = 24, LINE_XMIN = 12, LINE_FX0 = 100, LINE_FGAP = 26, LINE_FXMIN = 14;   // 빌드 72 한 줄 배치: 모두 같은 줄(y) · 앞사람 x · 사람 사이 · 맨 뒤 한계 / 적(거울로): 맨 앞 · 사이 · 맨 뒤
 // 넓은 맵 (11-22 04:43 사용자 「일직선 맵이 아닌 넓은 맵으로 … 모험가들이 사선으로도 움직이게」): 넓은 땅(bg.wide)에서는 줄(근접 → 원거리 → 힐러 → 짐꾼)마다 앞뒤(y WIDE_Y0 ~ WIDE_Y1)로 흩어 선다.
 //   싸울 때 근접은 맡은 적 앞까지 걸어가 붙고(fieldScene 「넓은 맵」), 그 밖의 땅은 예전 한 줄 그대로.
+// 11-29 사용자 「저기 못 걷는 곳을 걷고 있잖아」: 자리는 설계 띠(WIDE_Y0 ~ WIDE_Y1)로 정하고, 그리는 풍경의 걸을 수 있는 땅 띠 V.wb([위, 아래])에 맞춰 옮긴다(wy).
+//   넓은 그림 풍경(평원 · 숲 …)은 WB_HD, 옛 풍경(협곡이 빌린 valley 같은 것)은 땅이 얇아 WB_OLD. 풍경에 walk: [위, 아래]가 있으면 그것.
+const WB_HD = [134, 184], WB_OLD = [174, 198];
+const WB = () => V.wb || [WIDE_Y0, WIDE_Y1], wy = y => { const [a, b] = WB(); return Math.round(a + (y - WIDE_Y0) / (WIDE_Y1 - WIDE_Y0) * (b - a)); };
 const WIDE_Y0 = 140, WIDE_Y1 = 198, WIDE_YC = 169, WIDE_X0 = 104, WIDE_GAP = 26, WIDE_XMIN = 18, WIDE_DY = 17, WIDE_SKEW = 0.12;
 const WIDE_FOE = [[186, 170], [200, 148], [206, 194], [218, 162], [224, 144], [228, 184], [234, 154], [236, 176]];   // 11-29: 오른쪽 끝에서 나와 걸어온다   // 적 자리 (오른쪽을 보고 갈 때의 x · y)
 // 11-22 04:59 사용자 「전위 최대 3 중위 최대 3 후위 최대 3으로 해서 자리를 3곳으로 고정하되, 짐꾼은 후위에서도 항상 중앙」:
@@ -361,7 +366,7 @@ const WIDE_FOE = [[186, 170], [200, 148], [206, 194], [218, 162], [224, 144], [2
 const WIDE_POR_X = 20, WIDE_COLX = [104, 74, 46], WIDE_ROWY = [148, 169, 190], WIDE_ROWDX = [0, 0, 0];   // 11-22 05:09 사용자 「가려도 상관 없고」 — 세 자리는 한 줄로   // 줄 x(전위 → 후위) · 자리 y(위 · 가운데 · 아래)
 function formSlotsWide(team, p) {
   const cols = [[], [], []], downs = [], out = [], FM = p ? formOf(p) : null;
-  const put = (i, x, y) => { out[i] = [Math.round(x - (WIDE_Y1 - y) * WIDE_SKEW), y]; };
+  const put = (i, x, y) => { out[i] = [Math.round(x - (WIDE_Y1 - y) * WIDE_SKEW), wy(y)]; };
   // 11-29 사용자 배치(form81.js): 정한 자리 그대로 — 전위 · 중위 · 후위 줄마다 위 · 가운데 · 아래, 짐꾼은 후위 뒤 가운데
   if (FM) { let dn = 0; team.forEach((a, i) => { if (a.down) { put(i, 10 - dn * 6, dn++ % 2 ? 186 : 166); return; } if (isPorter(a)) { put(i, WIDE_POR_X, WIDE_ROWY[1]); return; } const s = FM[a.id]; if (s == null) { put(i, WIDE_POR_X, WIDE_ROWY[0]); return; } put(i, WIDE_COLX[Math.floor(s / 3)], WIDE_ROWY[s % 3]); }); out.petX = WIDE_POR_X - 4; return out; }
   team.forEach((a, i) => { if (a.down) downs.push(i); else cols[Math.max(0, Math.min(2, posOf(a)))].push(i); });
@@ -418,12 +423,12 @@ const ZS = 1.25;   // 옆모습 배율
 // 11-29 사용자 「직선 말고 넓은 맵」: 픽셀랩 모험가 · 몬스터(키 44칸 안팎)를 넓은 땅에서는 WIDE_K배로 줄여 그린다(0.5 = 그림 한 점이 화면 한 점, 또렷) — 전투 창(240 × 120)이 넓은 들판처럼 보이게. 배율은 1/8 단위
 const WIDE_K = 0.5, HK = () => (V.wide ? WIDE_K : 1), zq8 = z => Math.max(0.25, Math.round(z * 8) / 8);
 const giantZ = f => V.wide ? zq8(WIDE_K * Math.min(1.75, 100 / monW(f.id))) : zq(Math.min(1.75, 100 / monW(f.id)));
-const zAt = y => V.wide ? zq8(WIDE_K * ZS * (0.8 + 0.2 * Math.max(0, Math.min(1, (y - WIDE_Y0) / (WIDE_Y1 - WIDE_Y0))))) : zq(ZS * (0.8 + 0.2 * Math.max(0, Math.min(1, (y - 166) / 32))));   // 넓은 땅: y 136(먼 곳) ~ 192(앞)
+const zAt = y => V.wide ? zq8(WIDE_K * ZS * (0.8 + 0.2 * Math.max(0, Math.min(1, (y - WB()[0]) / Math.max(1, WB()[1] - WB()[0]))))) : zq(ZS * (0.8 + 0.2 * Math.max(0, Math.min(1, (y - 166) / 32))));   // 넓은 땅: y 136(먼 곳) ~ 192(앞)
 const SHADOW_R = 9;
 const LINE_FL = 126;   // 적 줄의 왼쪽 끝 (길드원 맨 앞 108 + 몸 반)
 function foeSlots(foes) {
   if (foes.length === 1 && foes[0].giant) { const f = foes[0], z = giantZ(f); return [[AW - monW(f.id) * z / 2 - 8, 194]]; }
-  if (V.wide) return foes.length === 1 ? [[196, WIDE_YC]] : foes.map((f, i) => WIDE_FOE[i % WIDE_FOE.length].slice());   // 넓은 맵: 앞뒤로 흩어 선다
+  if (V.wide) return foes.length === 1 ? [[196, wy(WIDE_YC)]] : foes.map((f, i) => { const q = WIDE_FOE[i % WIDE_FOE.length]; return [q[0], wy(q[1])]; });   // 넓은 맵: 앞뒤로 흩어 선다
   // 빌드 72 (11-20): 적도 한 줄 — 몸 너비만큼 띄운다(이끼 골렘 · 숲의 수호령처럼 넓은 몬스터가 옆 몬스터를 덮지 않게). 자리가 모자라면 고르게 겹친다
   const W = foes.map(f => Math.max(16, Math.min(90, monW(f.id)))), sum = W.reduce((a, b) => a + b, 0), k = Math.min(1, (AW - 2 - LINE_FL) / sum);
   if (foes.length === 1) return [[Math.round(Math.min(AW - W[0] / 2, Math.max(150, LINE_FL + W[0] / 2))), LINE_Y]];
@@ -452,7 +457,7 @@ function fieldScene(w, t, p, e, lights, post, dark, bg) {
       //   길드원(전위 근접)은 맡은 적의 지금 자리 앞까지, 몬스터는 자기에게 붙은 근접 쪽(없으면 가까운 길드원 — 자기가 때리던 사람을 조금 더 고름)으로 걸어온다.
       //   싸우는 동안은 뒤로 가지 않는다(11-22 「왜 싸우다가 뒤로 가는 거야?」): 길드원은 앞으로만, 몬스터는 길드원 쪽으로만 움직인다.
       const live = e.foes.filter(f => f.hp > 0 && !f.giant && pos['f' + f.uid]), cnt = {}, eng = {}, goal = {}, fcnt = {}; let mi = 0;
-      const cp = k => (mv.cur[k] && Math.abs(mv.cur[k][0] - pos[k][0]) <= 150 ? mv.cur[k] : pos[k]), cy = y => Math.max(WIDE_Y0 + 2, Math.min(WIDE_Y1, y));
+      const cp = k => (mv.cur[k] && Math.abs(mv.cur[k][0] - pos[k][0]) <= 150 ? mv.cur[k] : pos[k]), cy = y => Math.max(WB()[0] + 2, Math.min(WB()[1], y));
       const rch = (f, y) => Math.min(24, eW(f) * 0.5 * zAt(y) / ZE) + 8;   // 닿는 거리 (줄인 그림에 맞춤)
       if (live.length) team.forEach(a => {
         if (a.down || CLASSES[a.cls].act !== 'melee' || formRank(a.cls) > 1 || rideKind(a)) return;   // 전위(전사 · 도적 계열)만 붙는다 — 짐꾼은 뒤에 남는다
@@ -493,7 +498,7 @@ function fieldScene(w, t, p, e, lights, post, dark, bg) {
     if (!a.down) V.stand[k] = [q[0], q[1], t];
   });
   const pet = petOfParty(p);
-  if (pet) pos['aP' + pet.id] = [mx(FS.petX), V.wide ? WIDE_YC + 14 : LINE_Y];
+  if (pet) pos['aP' + pet.id] = [mx(FS.petX), V.wide ? wy(WIDE_YC + 14) : LINE_Y];
   // 빌드 72: 몬스터가 곧 나온다는 알림 — 아직 화면 밖에 있을 때(만날 자리까지 30 ~ 70) 나올 쪽 가장자리에서 깜빡이고, 몬스터가 화면에 들어오면 사라진다
   if (walking0 && e.next && e.next.length && gap > 30 && gap <= 46) post.push(g => {
     const ax = mx(AW - 11), ay = LINE_Y - 30, on = Math.floor(t * 4) % 2 === 0, bob = Math.round(Math.sin(t * 6) * 1.5);
