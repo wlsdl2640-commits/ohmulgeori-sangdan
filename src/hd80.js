@@ -19,6 +19,15 @@ const HD80_CFG = {
   mage: { id: 'M', def: 'attack', time: ['manashield'],
     sk: { fireball: 'fireball', icelance: 'icelance', chain: 'chain', burst: 'burst', meteor: 'meteor', manashield: 'manashield', blizzard: 'iceprison', iceprison: 'iceprison', weaken: 'weaken', thunderclap: 'thunderclap' } }
 };
+// 빌드 81 (11-29 새벽): 앉기 · 자기 줄은 앉는(눕는) 동작 — 그 자세가 된 때부터 한 번 돌리고 마지막 장에 멈춘다 (예전: 처음부터 마지막 장)
+//   모험가 + 줄마다 시작한 때를 적어 두고, 0.6초 넘게 안 그려졌으면(다른 자세였다) 처음부터 다시.
+const HD80_POSE = {};
+function hd80Settle(a, k, t) {
+  const R = HD.war && HD.war[k]; if (!R || !R.f || !R.f.length || !a) return null;
+  const key = HDC.id + a.id + k; let s = HD80_POSE[key];
+  if (!s || t - s.last > 0.6 || t < s.last) s = HD80_POSE[key] = { t0: t, last: t }; else s.last = t;
+  return Math.min(R.f.length - 1, Math.floor((t - s.t0) * HD80_FPS));
+}
 const HD80_LOOP = { idle: 1, walk: 1, run: 1, sit: 1, sleep: 1, sleep_2: 1, sleep_3: 1 };
 function hd80Mot(m, time) {   // 줄 하나 → { H 맞히는 장, T 엔진 여덟 장마다 초 } (time: 맞히는 때가 없는 동작 — 걸리는 시간에 고르게)
   const n = m.n, h = Math.max(1, Math.min(n - 2, m.hit));

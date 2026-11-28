@@ -285,8 +285,8 @@ const HDW_SEQ = {
 const hdwRow = k => HDC.seq[k] || [k, null];
 const hdwLen = k => { const [rn, seq] = hdwRow(k); return seq ? seq.length : HD.war[rn].f.length; };
 const HDW_SHADOW = { slash: 1, upper: 1, thrust: 1, bash: 1, hurt: 1, death: 1 };   // 몸이 닻에서 나가는 줄: 그림자가 발을 따라간다
-function hdwSpr(k, i, fl) {   // 그림 동작 k의 i번째 장 (fl: 한 색으로 — 흰 번쩍 · 스킬 잔상)
-  const [rn, seq] = hdwRow(k), Q = HD.war[rn], n = seq ? seq.length : Q.f.length, q = ((i % n) + n) % n, j = seq ? seq[q] : q, ck = HDC.id + '|' + rn + '|' + j + '|' + (fl || '');
+function hdwSpr(k, i, fl, raw) {   // 그림 동작 k의 i번째 장 (fl: 한 색으로 — 흰 번쩍 · 스킬 잔상 · raw: 줄 순서(seq)를 거치지 않고 그 줄 그대로)
+  const [rn, seq] = raw ? [k, null] : hdwRow(k), Q = HD.war[rn], n = seq ? seq.length : Q.f.length, q = ((i % n) + n) % n, j = seq ? seq[q] : q, ck = HDC.id + '|' + rn + '|' + j + '|' + (fl || '');
   let s = HD.spr.get(ck);
   if (!s) { const m = Q.m; s = { cv: fl ? hdTint(Q.f[j], fl) : Q.f[j], hs: m.hs, ax: m.ax, ay: m.ay, w: m.w, h: m.h, sx: HDC.shadow[rn] ? Q.sx[j] : 0 }; HD.spr.set(ck, s); if (HD.spr.size > 900) HD.spr.delete(HD.spr.keys().next().value); }
   return s;
@@ -367,6 +367,7 @@ function hdwMotFrame(mk, fr, mo) {   // 엔진 동작의 지금 자리(mo: view.
 function hdWarSpr(a, pose, fr, t, o) {   // art.js drawAdv가 부른다 (null이면 예전 그림)
   if (!hdUse(a)) return null;
   const ph = o.ph || 0, L = k => hdwLen(k);   // 빌드 80: 줄마다 장 수가 다르다 (16 · 20 · 24 · 32 · 40)
+  if ((pose === 'sleep' || pose === 'sit') && typeof hd80Settle === 'function') { const k = pose === 'sleep' ? hdSleepRow(a) : 'sit', i = hd80Settle(a, k, t); if (i != null) return hdwSpr(k, i, FLASH, 1); }   // 빌드 81: 앉는(눕는) 동작을 한 번 하고 마지막 장에서 멈춘다
   if (pose === 'sleep') { const k = hdSleepRow(a); return hdwSpr(k, Math.floor(t * HDW_FPS.sleep + ph * 7), FLASH); }   // 야영: 누워 자기 (모험가마다 자는 자세 하나)
   if (pose === 'sit') return hdwSpr('sit', Math.floor(t * HDW_FPS.sit + ph * 5), FLASH);         // 야영: 앉아 쉬기
   if (!o.side) return hdwSpr('front', Math.floor(t * HDW_FPS.front + ph * 11), FLASH);           // 길드 앞 · 초상

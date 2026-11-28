@@ -77,6 +77,7 @@ function drawWagon62(w, x, gy, lit, dir) {
 const CAMP_MOUNT_AT = { fire: [[64, -4], [-62, -6]], tent: [[-22, -4], [54, -6]], wagon: [[-12, -4], [54, -6]] };   // (cx, GL) 기준 · 사람들 뒤에
 const CAMP_MOUNT_Z = 0.8;
 function campScene(w, t, p, e, team, pos, lights, post, dark, bg) {
+  const GL = V.wide && V.wb ? Math.min(GY + BG_OY, V.wb[1] - 18) : GY + BG_OY;   // 빌드 81 (11-29): 야영 땅 줄도 걸을 수 있는 땅 띠 안으로 (평원은 13칸 위로)
   const cx = AW / 2, cy = GL + 16, ct = e.camp.t, up = team.filter(a => !a.down), downs = team.filter(a => a.down);
   const mode = e.camp.tent ? campMode(up) : 'fire';
   // 불침번 차례: 짐꾼 계열 먼저 → 나머지는 파티 차례
@@ -85,7 +86,7 @@ function campScene(w, t, p, e, team, pos, lights, post, dark, bg) {
   const k = Math.floor(Math.max(0, ct - 1.5) / CAMP_SHIFT), inS = Math.max(0, ct - 1.5) - k * CAMP_SHIFT;
   const cur = L ? order[k % L] : null, nxt = L ? order[(k + 1) % L] : null, swap = !gather && L > 1 && inS > CAMP_SHIFT - CAMP_WALK;
   const sw = swap ? (inS - (CAMP_SHIFT - CAMP_WALK)) / CAMP_WALK : 0;
-  const draw = (a, x, y, o, flip) => { shadowAt(w, x, y, o.sleep ? 14 : 8); w.save(); w.translate(Math.round(x), Math.round(y)); if (flip) w.scale(-1, 1); drawAdv(w, a, t, Object.assign({ z: ZS, side: 1, noRide: 1 }, o)); w.restore(); pos['a' + a.id] = [x, y]; };
+  const draw = (a, x, y, o, flip) => { shadowAt(w, x, y, o.sleep ? 14 : 8); w.save(); w.translate(Math.round(x), Math.round(y)); if (flip) w.scale(-1, 1); drawAdv(w, a, t, Object.assign({ z: ZS, side: 1, noRide: 1, hk: HK() }, o)); w.restore(); pos['a' + a.id] = [x, y]; };
   const zzz = (x, y, ph) => post.push(g => drawZ(g, x, y, t, ph));
   // 불가 자리: 사람마다 정해진 자리 (짝수 왼쪽 · 홀수 오른쪽), 누우면 조금 더 바깥
   const spot = (i, lying) => { const side = i % 2 ? 1 : -1, kk = Math.floor(i / 2); return [cx + side * (lying ? 26 + kk * 24 : 18 + kk * 17), cy, side]; };
