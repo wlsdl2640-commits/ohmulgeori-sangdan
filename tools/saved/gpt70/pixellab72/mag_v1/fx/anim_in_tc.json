@@ -1,0 +1,20 @@
+[
+ {
+  "key": "thunderclap_d_out",
+  "src": "thunderclap_d/anim_src.png",
+  "desc": "The effect slowly fades away: its light dims and thins out, the shapes loosen and drift apart into tiny soft sparkles that fade one by one, until nothing remains. The motion is slow, continuous and smooth across every frame: nothing appears or disappears suddenly, everything fades gradually.",
+  "subject": "a lightning strike from the sky straight down onto the ground: a thick jagged yellow-white thunderbolt with a bright impact flash and crackling sparks spreading at the ground.",
+  "pose": "the effect at full brightness",
+  "frames": 40,
+  "seed": 24
+ },
+ {
+  "key": "thunderclap_d_in",
+  "src": "thunderclap_d/anim_src.png",
+  "desc": "The effect shrinks back toward its center and dims into a tiny point of light that vanishes. Slow, continuous and smooth across every frame, nothing pops in or out suddenly.",
+  "subject": "a lightning strike from the sky straight down onto the ground: a thick jagged yellow-white thunderbolt with a bright impact flash and crackling sparks spreading at the ground.",
+  "pose": "the effect at full brightness",
+  "frames": 24,
+  "seed": 25
+ }
+]

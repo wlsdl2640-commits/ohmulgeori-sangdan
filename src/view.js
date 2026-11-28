@@ -980,7 +980,12 @@ function events(e, pos, t, team, p) {
       const mel = mq && PXS_MOT_MELEE[mq.mk], arcK = mq && mq.mk === 'bdiag' ? 1.6 : 1, pre = (sk && SK_PRE[sk.hit]) || 0;
       const t1 = t + md + tw, delay = mel ? 0 : thr ? Math.max(pre, 0.17) : Math.max(pre, ((sk && sk.proj ? SK_PROJ_T[sk.proj] : PROJ[x.k]) || 0) * arcK), [c1, c2] = HIT_C[mel ? 'melee' : x.k] || HIT_C.melee;   // 사선 화살은 더 오래 난다 · 활·류트로 치면 바로
       if (!x.dot && x.v) sfxAt(x.c ? 'crit' : HIT_SFX[x.k] === undefined ? 'hit' : HIT_SFX[x.k], t1 + delay - t);
-      if (sk) {
+      const p81 = !x.dot && !x.pet ? fx81Of(advOf(x.s), sid, !sid && x.b) : null;   // 빌드 81: 고른 픽셀랩 스킬 효과 (fx81.js) — 있으면 예전 스킬 효과 · 투사체 대신
+      if (p81) {
+        const fq = at('f' + x.d), dl = p81.D.mode === 'fly' ? Math.max(delay, 0.28) : delay;
+        if (p81.D.mode === 'self') { const once = V.skSeen[x.s] && V.skSeen[x.s].key === sid + ':' + t ? V.skSeen[x.s] : (V.skSeen[x.s] = { key: sid + ':' + t }); if (!once.p81) { once.p81 = 1; fx81Push(p81, x.s, t1 + dl, 0, null, null, null, dirv); } }
+        else fx81Push(p81, x.s, t1 + dl, dl, src, fm, fq ? fq[1] : fm[1] + 10, dirv);
+      } else if (sk) {
         const act = V.mot['a' + x.s], nth = act && act.sid === sid && act.lastN ? act.lastN : 1, last = nth >= ((SKILLS[sid] && SKILLS[sid].hits) || 1), fq = at('f' + x.d);
         V.fx.push({ k: 'skh', id: sid, x: fm[0], y: fm[1], fy: fq ? fq[1] : fm[1] + 10, h: fq ? Math.max(8, fq[1] - ft[1] - 4) : 20, t0: t1 + delay - pre, pre, d: 1.3 + pre, big: sk.lastBig ? (last ? sk.lastBig : 0) : sk.big || 0, last, dir: dirv, ax: am[0] });
         if (sk.proj && !mel) V.fx.push({ k: 'skp', id: sid, style: sk.proj, x0: src[0], y0: src[1], x1: fm[0], y1: fm[1], t0: t1, d: delay, arc: arcK > 1 ? 34 : sk.proj === 'flask' || sk.proj === 'junk' ? 16 : 0, dir: dirv, big: sk.big || 0 });
@@ -998,7 +1003,7 @@ function events(e, pos, t, team, p) {
         const T = mq.T || pxsMotT(mq.mk); let tt = mq.t0;
         for (let f = mq.f0 || 0; f < T.length; f++) { if (PXS_MOT_SUB[mq.mk].includes(f) && f !== pxsMotHit(mq.mk)) V.fx.push({ k: 'burst', x: fm[0] + (f % 2 ? 4 : -3), y: fm[1] + (f % 3) * 3 - 3, t0: tt + T[f] * 0.5, d: 0.16, c: c1, c2 }); tt += T[f]; }
       }
-      if (sk && !sk.keep) { /* 스킬 효과가 투사체·베기·터짐을 대신한다 */ }
+      if (p81 || (sk && !sk.keep)) { /* 스킬 효과가 투사체·베기·터짐을 대신한다 */ }
       else if (mel) { /* 활·류트로 친다: 투사체 없음 */ }
       else if (thr) for (let j = 0; j < MOT_THROW[mq.mk]; j++) V.fx.push(Object.assign({ k: 'card', fr0: j }, P, { y1: P.y1 + (j - (MOT_THROW[mq.mk] - 1) / 2) * 5, t0: P.t0 + j * 0.03 }));   // 카드 (부채는 세 장)
       else if (x.sid === 'shuri') V.fx.push(Object.assign({ k: 'shuri', c: x.el && ELEMS[x.el] ? [ELEMS[x.el].c, SHURI_C[shuriLook(x.s)][1]] : SHURI_C[shuriLook(x.s)] }, P));   // 속성 특별 암기는 그 속성 색 (빌드 65)
@@ -1068,7 +1073,9 @@ function events(e, pos, t, team, p) {
       if (cast && mot) motCast(ma, sk && sk.mot ? sk.mot : (s.kind === 'buff' && ['def', 'block', 'guard'].includes(s.stat)) || s.kind === 'shield' ? 'guard' : 'raise', t, 0, sk ? x.id : null);
       else if (s && s.kind === 'dot' && mot && !x.pet) { const mk = motPick(ma, x.id, 0, s.fx || (s.magic ? 'magic' : 'melee')), sk2 = sk && sk.mot ? x.id : null; V.mot['a' + ma.id] = { t, sid: x.id, dot: 1, n: {}, q: [{ mk, t0: t, f0: 0, sk: sk2, T: motT(mk, sk2 && sk.hold, ma) }] }; }   // 지속 피해 스킬도 동작 (빌드 42)
       else if (s && !mot && (s.kind === 'mdmg' || s.kind === 'heal' || s.kind === 'regen')) V.atk['a' + x.s] = t;
-      if (cast && sk && sk.cast && aq) V.fx.push({ k: 'skc', id: x.id, x: aq[0], y: aq[1], z: zAt(aq[1]), dir: V.dir || 1, t0: t, d: 1.6, tg: sk.party ? team.filter(m => !m.down && m.id !== x.s).map(m => at('a' + m.id)).filter(Boolean).map(q => [q[0], q[1], zAt(q[1])]) : [] });
+      const c81 = cast && aq ? fx81Of(ma, x.id) : null;   // 빌드 81: 강화 · 치유 · 보호막의 픽셀랩 효과 (쓴 사람 자리)
+      if (c81 && c81.D.mode === 'self') fx81Push(c81, x.s, t + 0.35, 0, null, null, null, V.dir || 1);
+      else if (cast && sk && sk.cast && aq) V.fx.push({ k: 'skc', id: x.id, x: aq[0], y: aq[1], z: zAt(aq[1]), dir: V.dir || 1, t0: t, d: 1.6, tg: sk.party ? team.filter(m => !m.down && m.id !== x.s).map(m => at('a' + m.id)).filter(Boolean).map(q => [q[0], q[1], zAt(q[1])]) : [] });
     } else if (x.type === 'buff') {
       const s = SKILLS[x.id], col = x.pet ? BUFF_C[x.pet === 'song' ? 'atk' : 'def'] : s && s.kind === 'taunt' ? '#ff5a4a' : BUFF_C[s && s.stat] || '#e8e2d0';
       if (x.pet) { const pq = at('a' + x.s); if (pq) callout(pq[0], pq[1] - 18, PET_ACT_NAME[x.pet] + '!', 'buff'); }
@@ -1166,6 +1173,7 @@ function fx(g, t) {
   for (const f of V.fx) {
     const k = (t - f.t0) / f.d;
     if (k < 0) continue;
+    if (f.k === 'px81') { fx81Draw(g, f, t); continue; }   // 빌드 81: 픽셀랩 스킬 효과
     if (f.k === 'skh' || f.k === 'skw' || f.k === 'skq' || f.k === 'skc' || f.k === 'shk' || f.k === 'skp') { skDraw(g, f, t); continue; }   // 스킬 효과 (빌드 41) · 투사체 (빌드 43에서 바로잡음)
     if (f.k === 'ubat' || f.k === 'unova' || f.k === 'uspin' || f.k === 'urat' || f.k === 'ustorm' || f.k === 'ublizz' || f.k === 'usand' || f.k === 'ublade' || f.k === 'uflood' || f.k === 'ucoil' || f.k === 'umiasma' || f.k === 'urock' || f.k === 'ufire' || f.k === 'umeteor' || f.k === 'upillar' || f.k === 'ufang' || f.k === 'ulash' || f.k === 'utwist' || f.k === 'ufeath' || f.k === 'uzap' || f.k === 'uchain' || f.k === 'ugas') { fmotDraw(g, f, t); continue; }   // 몬스터 광역기 (빌드 43·44 · 48 번개 폭풍 · 49 눈보라 · 50 모래 해일 · 57 화산탄 비 · 불기둥 · 58 땅속 독니 · 가시 덩굴 채찍 · 59 회오리바람 · 깃털 폭풍 · 60 뇌전 숨결 · 번개 사슬)
     const L = f.x1 != null ? Math.hypot(f.x1 - f.x0, f.y1 - f.y0) || 1 : 1, AH = f.arc != null ? f.arc : f.k === 'arrow' ? 10 : 4;   // 포물선 높이 (사선으로 쏜 화살은 높이)

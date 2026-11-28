@@ -1499,3 +1499,11 @@
 - hd70.js `hdLdUp(id)`(옛 HD_LD_UP 24 대신): 평원 50 · 그 밖(숲 계열) 34 — 숲 계열은 땅 그림 아래가 비어 더 올리면 맨 아래가 까맣다. regen78.js도 같은 함수. `HD_BG_WALK`(걸을 수 있는 땅 띠 [위, 아래]): 평원 [143, 181] · 원시림 · 깊은 숲 · 세계수 밑동 [158, 184] · 뿌리굴 [160, 186] → buildWideHD가 `walk`로 넘긴다. (같은 이름 HD_WALK는 고블린 걷기 장 표라 이름을 HD_BG_WALK로.)
 - view.js `V.wb = bg.walk || (bg.hdSky ? WB_HD : WB_OLD [174, 198])` · `wy(y)`: 자리는 설계 띠(WIDE_Y0 140 ~ WIDE_Y1 198)로 정하고 그리는 풍경의 땅 띠로 옮긴다 — 파티 자리 · 적 자리 · 펫 · 맞붙을 때 y 자르기 · zAt 깊이 배율이 모두 V.wb를 본다. 새 풍경을 넣으면 `walk`를 재어 넣을 것(재는 법: `scratchpad/ui79/bg83.mjs` FL=canyon:3:<bg id> — y 눈금 붙인 판).
 - 확인 `tools/saved/anim80/wide85_bgs.png`(풍경 여섯 · y 눈금) · `wide85_plains.gif` · `wide85_seq.png`(평원 1-18 싸움).
+
+## 픽셀랩 스킬 효과를 전투에 · 협곡 배경 시안 (11-29 새벽 — 대표님 자는 동안, wip-70)
+- 대표님(11-29): 「일어나서 보고, 할거 알아서 진행하고, 시안 나오거나 결정해야 할 거 나와도 그건 그대로 두고, 다른 걸로 넘어가서 작업」.
+- 고른 효과(마법사 10 · 사제 10 · 도적 8)를 게임에: `tools/saved/fx81/export_fx81.py <src/data-fx81.js> [미리보기]` → `FX81_DATA[직업][동작 줄]`(가로 띠 · 절반 굵기 · pk = 맞히는 장 · mode fly/tgt/self · 닻 ax ay · self는 dx dy). 손질은 시안 판과 같다(마법사 · 사제 = 생기는 장을 제자리에서 키운 9장 · 어두워지는 장 버림, 도적 = 생기는 장 tin장). 마법사 연쇄 번개는 chain_mix · 마나 보호막은 shield2_b 0.6배 · 벼락은 thunderclap_d(256 × 344라 256 높이로 줄여 다시 움직임 — anim_in_tc.json).
+- `src/fx81.js`: `fx81Of(a, sid, basic)`(hdWarOn 모험가 · HDCFG[직업].sk로 스킬 → 줄, 기본 공격은 def 줄) · `fx81Push` · `fx81Draw`(14장/초 · 날아간 효과는 맞은 뒤 장을 3배 빠르게 `FX81_FLY_POST`). view.js events: hit 사건에서 효과가 있으면 예전 skh · skp · 투사체 대신(self는 한 번 쓸 때 한 번) · skill 사건(강화 · 치유 · 보호막)은 쓴 사람 자리에 0.35초 뒤 · fx()의 'px81'. build.py: data-fx81.js(hd80 다음) · fx81.js(form81 다음).
+- 확인: 도적 · 마법사 둘 · 사제 파티를 평원 30에 — 연막 · 마나 폭주 · 신성한 빛 · 옆걸음 찌르기 · 화염구 · 연쇄 번개 · 축복 · 기본 공격(마력 구슬) 효과가 나옴, 오류 0. 전사 · 궁수 · 짐꾼 효과는 아직 엔진 효과(그 효과 시안은 고르는 중이거나 아직).
+- 마법사 효과 시안 판: `tools/saved/gpt70/pixellab72/mag_v1/fx/mk_magfx_gif.py <폴더>`(늪 배경 · 마법사 서 있기 · 몬스터).
+- 협곡 넓은 배경 시안 셋(고르는 중 — 게임에 안 넣음): `tools/saved/plx81/canyon_bg/`(README · A · B · C · canyon_mock.png).
