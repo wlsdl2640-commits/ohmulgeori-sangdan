@@ -139,7 +139,7 @@ function drawFrame(now, vt, pq) {   // pq: 레이드 원정대 창의 한 칸 (�
   const F = e && FIELDS[e.field];
   const id = e ? (e.area === 'dungeon' ? F.dungeon.bg : F.bg === 'forest' && e.stage > 20 ? 'primeval' : F.bgAt && e.stage >= F.bgAt[0] ? F.bgAt[1] : F.bg) : 'front';   // bgAt: 그 필드부터 다른 풍경 (깊은 숲 2-2-41 ~ = 세계수 밑동)
   const bg = getBg(id), oy = bg.tall ? 0 : BG_OY;
-  V.wide = !!(e && bg.wide);   // 빌드 70: 넓은 땅 배치 (formSlots · foeSlots · zAt)
+  V.wide = !!(e && (bg.wide || !F.raid));   // 11-29 사용자 「직선 말고 넓은 맵」: 레이드 칸 말고는 모든 원정이 넓은 땅 배치 (예전: 넓은 그림 풍경만)   // 빌드 70: 넓은 땅 배치 (formSlots · foeSlots · zAt)
   // 옆으로 흐르는 풍경: 간 거리만큼 (길드 앞은 멈춰 있다)
   if (e) { const target = routePos(e) * 1.6; if (Math.abs(target - V.scroll) > 200) V.scroll = target; else if (!V.tail) V.scroll += (target - V.scroll) * 0.2; } else { V.scroll = 0; V.tail = false; }
   w.clearRect(0, 0, AW, AH);
@@ -353,12 +353,12 @@ const SLOT_PW = [[94, 182], [70, 158], [100, 140], [60, 194], [84, 168], [48, 14
 const LINE_Y = 192, LINE_X0 = 108, LINE_GAP = 24, LINE_XMIN = 12, LINE_FX0 = 100, LINE_FGAP = 26, LINE_FXMIN = 14;   // 빌드 72 한 줄 배치: 모두 같은 줄(y) · 앞사람 x · 사람 사이 · 맨 뒤 한계 / 적(거울로): 맨 앞 · 사이 · 맨 뒤
 // 넓은 맵 (11-22 04:43 사용자 「일직선 맵이 아닌 넓은 맵으로 … 모험가들이 사선으로도 움직이게」): 넓은 땅(bg.wide)에서는 줄(근접 → 원거리 → 힐러 → 짐꾼)마다 앞뒤(y WIDE_Y0 ~ WIDE_Y1)로 흩어 선다.
 //   싸울 때 근접은 맡은 적 앞까지 걸어가 붙고(fieldScene 「넓은 맵」), 그 밖의 땅은 예전 한 줄 그대로.
-const WIDE_Y0 = 154, WIDE_Y1 = 196, WIDE_YC = 174, WIDE_X0 = 104, WIDE_GAP = 26, WIDE_XMIN = 18, WIDE_DY = 17, WIDE_SKEW = 0.12;
-const WIDE_FOE = [[150, 178], [178, 160], [184, 192], [206, 172], [212, 152], [222, 190], [232, 164], [234, 182]];   // 적 자리 (오른쪽을 보고 갈 때의 x · y)
+const WIDE_Y0 = 140, WIDE_Y1 = 198, WIDE_YC = 169, WIDE_X0 = 104, WIDE_GAP = 26, WIDE_XMIN = 18, WIDE_DY = 17, WIDE_SKEW = 0.12;
+const WIDE_FOE = [[186, 170], [200, 148], [206, 194], [218, 162], [224, 144], [228, 184], [234, 154], [236, 176]];   // 11-29: 오른쪽 끝에서 나와 걸어온다   // 적 자리 (오른쪽을 보고 갈 때의 x · y)
 // 11-22 04:59 사용자 「전위 최대 3 중위 최대 3 후위 최대 3으로 해서 자리를 3곳으로 고정하되, 짐꾼은 후위에서도 항상 중앙」:
 //   줄 셋(전위 · 중위 · 후위 — job72.js posOf) × 자리 셋(위 · 가운데 · 아래). 한 줄에 한 명이면 가운데, 둘이면 위 · 아래, 셋이면 다 채운다. 짐꾼은 늘 후위 가운데.
 //   넷째부터(옛 저장 · 원정대)는 그 줄 뒤에 반 칸 물려 세운다. 쓰러진 사람(들것)은 맨 뒤.
-const WIDE_COLX = [102, 72, 42], WIDE_ROWY = [155, 174, 193], WIDE_ROWDX = [0, 0, 0];   // 11-22 05:09 사용자 「가려도 상관 없고」 — 세 자리는 한 줄로   // 줄 x(전위 → 후위) · 자리 y(위 · 가운데 · 아래)
+const WIDE_COLX = [92, 62, 32], WIDE_ROWY = [148, 169, 190], WIDE_ROWDX = [0, 0, 0];   // 11-22 05:09 사용자 「가려도 상관 없고」 — 세 자리는 한 줄로   // 줄 x(전위 → 후위) · 자리 y(위 · 가운데 · 아래)
 function formSlotsWide(team) {
   const cols = [[], [], []], downs = [], out = [];
   team.forEach((a, i) => { if (a.down) downs.push(i); else cols[Math.max(0, Math.min(2, posOf(a)))].push(i); });
@@ -413,13 +413,15 @@ function juice72(a, i, t, o) {
   return r;
 }
 const ZS = 1.25;   // 옆모습 배율
-const giantZ = f => zq(Math.min(1.75, 100 / monW(f.id)));
-const zAt = y => zq(ZS * (0.8 + 0.2 * Math.max(0, Math.min(1, V.wide ? (y - WIDE_Y0) / (WIDE_Y1 - WIDE_Y0) : (y - 166) / 32))));   // 넓은 땅: y 136(먼 곳) ~ 192(앞)
+// 11-29 사용자 「직선 말고 넓은 맵」: 픽셀랩 모험가 · 몬스터(키 44칸 안팎)를 넓은 땅에서는 WIDE_K배로 줄여 그린다(0.5 = 그림 한 점이 화면 한 점, 또렷) — 전투 창(240 × 120)이 넓은 들판처럼 보이게. 배율은 1/8 단위
+const WIDE_K = 0.5, HK = () => (V.wide ? WIDE_K : 1), zq8 = z => Math.max(0.25, Math.round(z * 8) / 8);
+const giantZ = f => V.wide ? zq8(WIDE_K * Math.min(1.75, 100 / monW(f.id))) : zq(Math.min(1.75, 100 / monW(f.id)));
+const zAt = y => V.wide ? zq8(WIDE_K * ZS * (0.8 + 0.2 * Math.max(0, Math.min(1, (y - WIDE_Y0) / (WIDE_Y1 - WIDE_Y0))))) : zq(ZS * (0.8 + 0.2 * Math.max(0, Math.min(1, (y - 166) / 32))));   // 넓은 땅: y 136(먼 곳) ~ 192(앞)
 const SHADOW_R = 9;
 const LINE_FL = 126;   // 적 줄의 왼쪽 끝 (길드원 맨 앞 108 + 몸 반)
 function foeSlots(foes) {
   if (foes.length === 1 && foes[0].giant) { const f = foes[0], z = giantZ(f); return [[AW - monW(f.id) * z / 2 - 8, 194]]; }
-  if (V.wide) return foes.length === 1 ? [[168, WIDE_YC]] : foes.map((f, i) => WIDE_FOE[i % WIDE_FOE.length].slice());   // 넓은 맵: 앞뒤로 흩어 선다
+  if (V.wide) return foes.length === 1 ? [[196, WIDE_YC]] : foes.map((f, i) => WIDE_FOE[i % WIDE_FOE.length].slice());   // 넓은 맵: 앞뒤로 흩어 선다
   // 빌드 72 (11-20): 적도 한 줄 — 몸 너비만큼 띄운다(이끼 골렘 · 숲의 수호령처럼 넓은 몬스터가 옆 몬스터를 덮지 않게). 자리가 모자라면 고르게 겹친다
   const W = foes.map(f => Math.max(16, Math.min(90, monW(f.id)))), sum = W.reduce((a, b) => a + b, 0), k = Math.min(1, (AW - 2 - LINE_FL) / sum);
   if (foes.length === 1) return [[Math.round(Math.min(AW - W[0] / 2, Math.max(150, LINE_FL + W[0] / 2))), LINE_Y]];
@@ -444,14 +446,32 @@ function fieldScene(w, t, p, e, lights, post, dark, bg) {
   const mv = V.mv || (V.mv = { t, cur: {}, on: {} }), dtv = Math.max(0, Math.min(0.12, t - mv.t)); mv.t = t;
   if (V.wide && !camping) {
     if (fighting) {
-      const live = e.foes.filter(f => f.hp > 0 && !f.giant && pos['f' + f.uid]), cnt = {}; let mi = 0;
+      // 11-29 사용자 「직선 말고 넓은 맵 … 몬스터도 움직이고, 모험가도 움직인다고. 근거리는 앞으로 이동」: 근접 길드원과 몬스터가 서로를 향해 걸어가 가운데쯤에서 맞붙는다.
+      //   길드원(전위 근접)은 맡은 적의 지금 자리 앞까지, 몬스터는 자기에게 붙은 근접 쪽(없으면 가까운 길드원 — 자기가 때리던 사람을 조금 더 고름)으로 걸어온다.
+      //   싸우는 동안은 뒤로 가지 않는다(11-22 「왜 싸우다가 뒤로 가는 거야?」): 길드원은 앞으로만, 몬스터는 길드원 쪽으로만 움직인다.
+      const live = e.foes.filter(f => f.hp > 0 && !f.giant && pos['f' + f.uid]), cnt = {}, eng = {}, goal = {}, fcnt = {}; let mi = 0;
+      const cp = k => (mv.cur[k] && Math.abs(mv.cur[k][0] - pos[k][0]) <= 150 ? mv.cur[k] : pos[k]), cy = y => Math.max(WIDE_Y0 + 2, Math.min(WIDE_Y1, y));
+      const rch = (f, y) => Math.min(24, eW(f) * 0.5 * zAt(y) / ZE) + 8;   // 닿는 거리 (줄인 그림에 맞춤)
       if (live.length) team.forEach(a => {
         if (a.down || CLASSES[a.cls].act !== 'melee' || formRank(a.cls) > 1 || rideKind(a)) return;   // 전위(전사 · 도적 계열)만 붙는다 — 짐꾼은 뒤에 남는다
         const f = live.find(o => o.uid === (V.tgt || {})['a' + a.id]) || live[mi % live.length]; mi++;
-        const fq = pos['f' + f.uid], n = cnt[f.uid] = (cnt[f.uid] || 0) + 1, q = pos['a' + a.id];
-        const reach = Math.min(30, eW(f) * 0.5 * zAt(fq[1]) / ZE) + 13 + (n > 2 ? 6 : 0);
-        q[0] = fq[0] - dir * reach; q[1] = Math.max(WIDE_Y0 + 2, Math.min(WIDE_Y1, fq[1] + [0, 8, -8, 13][Math.min(3, n - 1)]));
+        const fk = 'f' + f.uid, fq = cp(fk), n = cnt[f.uid] = (cnt[f.uid] || 0) + 1, reach = rch(f, fq[1]) + (n > 2 ? 6 : 0);
+        (eng[fk] || (eng[fk] = [])).push(['a' + a.id, reach]);
+        goal['a' + a.id] = [fq[0] - dir * reach, cy(fq[1] + [0, 8, -8, 13][Math.min(3, n - 1)])];
       });
+      const alive = team.filter(a => !a.down && pos['a' + a.id]);
+      live.forEach(f => {
+        const fk = 'f' + f.uid, me = cp(fk), E = eng[fk], tg = (V.ftgt || {})[fk];
+        let ak = E ? E[0][0] : null, reach = E ? E[0][1] : rch(f, me[1]);
+        if (!ak) { let best = 1e9; alive.forEach(a => { const q = cp('a' + a.id), d = Math.hypot(q[0] - me[0], q[1] - me[1]) - (a.id === tg ? 24 : 0); if (d < best) { best = d; ak = 'a' + a.id; } }); }
+        if (!ak) return;
+        const aq = cp(ak), n = fcnt[ak] = (fcnt[ak] || 0) + 1;
+        goal[fk] = [aq[0] + dir * (reach + (E ? 0 : (n - 1) * 6)), E ? me[1] : cy(aq[1] + [0, -10, 10, -18, 18][Math.min(4, n - 1)])];
+      });
+      for (const k in goal) {
+        const q = pos[k], c = cp(k), G = goal[k], fw = (k[0] === 'a' ? 1 : -1) * dir;   // fw: 이 쪽의 앞 (+x · −x)
+        q[0] = fw > 0 ? Math.max(G[0], c[0]) : Math.min(G[0], c[0]); q[0] = Math.max(12, Math.min(AW - 12, q[0])); q[1] = G[1];
+      }
     }
     for (const k in pos) {
       if (k[1] === 'P' || (k[0] === 'f' && !fighting)) { delete mv.cur[k]; mv.on[k] = 0; continue; }
@@ -502,12 +522,12 @@ function fieldScene(w, t, p, e, lights, post, dark, bg) {
   V.ghosts = V.ghosts.filter(gh => t - gh.t0 < (gh.dm ? 1.5 : 0.9));
   for (const gh of V.ghosts) {
     if (gh.dm === undefined) gh.dm = !gh.adv && typeof HD_DEATH !== 'undefined' && HD_DEATH[gh.id] && hdMon(gh.id) ? HD_DEATH[gh.id] : null;   // 빌드 72: 쓰러지는 그림이 있는 몬스터(숲의 수호령)
-    if (gh.dm) { const k = t - gh.t0, fade = k < 1.05 ? 1 : Math.max(0, 1 - (k - 1.05) / 0.45), fi = Math.min(9, Math.floor(k / 0.08)); draws.push({ y: gh.y, f: g => { g.save(); g.globalAlpha = fade; g.translate(gh.x, gh.y); g.scale(gh.face, 1); FLASH = k < 0.1 ? '#ffffff' : null; drawMon(g, gh.id, 0, { sc: gh.sc, z: gh.z, mot: { mk: gh.dm, f: fi } }); FLASH = null; g.restore(); } }); continue; }
+    if (gh.dm) { const k = t - gh.t0, fade = k < 1.05 ? 1 : Math.max(0, 1 - (k - 1.05) / 0.45), fi = Math.min(9, Math.floor(k / 0.08)); draws.push({ y: gh.y, f: g => { g.save(); g.globalAlpha = fade; g.translate(gh.x, gh.y); g.scale(gh.face, 1); FLASH = k < 0.1 ? '#ffffff' : null; drawMon(g, gh.id, 0, { hk: HK(), sc: gh.sc, z: gh.z, mot: { mk: gh.dm, f: fi } }); FLASH = null; g.restore(); } }); continue; }
     const k = t - gh.t0, fall = Math.min(1, k / 0.32), ang = fall * fall * Math.PI / 2, fade = k < 0.45 ? 1 : Math.max(0, 1 - (k - 0.45) / 0.45);
     draws.push({ y: gh.y, f: g => {
       g.save(); g.globalAlpha = fade; g.translate(gh.x, gh.y);
-      if (gh.adv) { g.scale(gh.face, 1); FLASH = k < 0.1 ? '#ffffff' : null; drawAdv(g, gh.adv, 0, { side: 1, down: 1, z: gh.z }); }
-      else { g.rotate(gh.face < 0 ? ang : -ang); g.scale(gh.face, 1); FLASH = k < 0.1 ? '#ffffff' : null; drawMon(g, gh.id, 0, { sc: gh.sc, z: gh.z }); }
+      if (gh.adv) { g.scale(gh.face, 1); FLASH = k < 0.1 ? '#ffffff' : null; drawAdv(g, gh.adv, 0, { hk: HK(), side: 1, down: 1, z: gh.z }); }
+      else { g.rotate(gh.face < 0 ? ang : -ang); g.scale(gh.face, 1); FLASH = k < 0.1 ? '#ffffff' : null; drawMon(g, gh.id, 0, { hk: HK(), sc: gh.sc, z: gh.z }); }
       FLASH = null; g.restore();
       if (k > 0.3) for (let i = 0; i < 6; i++) { const a = i * 1.05 + gh.x, u = (k - 0.3) / 0.6; R(g, Math.round((gh.x + Math.cos(a) * (6 + u * 18)) * 2) / 2, Math.round((gh.y - 6 - Math.sin(a) * 0.5 * (6 + u * 14) - u * 10) * 2) / 2, 2 - u, 2 - u, 'rgba(220,210,200,' + (0.7 * (1 - u)).toFixed(2) + ')'); }
     } });
@@ -529,10 +549,10 @@ function fieldScene(w, t, p, e, lights, post, dark, bg) {
       if (jy) g.translate(0, jy);
       g.scale(-dir, 1);
       FLASH = !f.giant && (V.flash['f' + f.uid] || 0) > t && (V.flash0['f' + f.uid] || 0) <= t ? '#ffffff' : null;   // 레이드 몬스터는 번쩍이지 않는다
-      if (f.adv) drawAdv(g, f.adv, t, { side: 1, z, ph: i * 0.5, atk: lg ? 1 : 0 });   // 투기장 상대: 길드원 옆모습
+      if (f.adv) drawAdv(g, f.adv, t, { hk: HK(), side: 1, z, ph: i * 0.5, atk: lg ? 1 : 0 });   // 투기장 상대: 길드원 옆모습
       else { const hl = PXU[did] && PXU[did].hitLook, h0 = V.flash0['f' + f.uid], dd = hl && h0 != null && t >= h0 && t < h0 + (PXU[did].hitT || 0.4) ? hl : did;   // 맞으면 잠깐 다른 모습 (빌드 53: 켈피는 물로 풀렸다 돌아온다)
         const wk = (!fighting && appr > 0) || !!(V.mv && V.mv.on['f' + f.uid]);   // 빌드 70: 다가오는 동안 걷기 줄 (그림 몬스터 — 멧돼지 둘)
-        drawMon(g, dd, t, { ph: i * 0.37, sc: f.sc, z, mot: fmo, walk: wk }); if (f.rare && !FLASH) { FLASH = '#ffd040'; g.globalAlpha = 0.28 + 0.14 * Math.sin(t * 6); drawMon(g, dd, t, { ph: i * 0.37, sc: f.sc, z, mot: fmo, walk: wk }); g.globalAlpha = 1; } }   // 희귀종: 금빛으로 반짝인다
+        drawMon(g, dd, t, { hk: HK(), ph: i * 0.37, sc: f.sc, z, mot: fmo, walk: wk }); if (f.rare && !FLASH) { FLASH = '#ffd040'; g.globalAlpha = 0.28 + 0.14 * Math.sin(t * 6); drawMon(g, dd, t, { hk: HK(), ph: i * 0.37, sc: f.sc, z, mot: fmo, walk: wk }); g.globalAlpha = 1; } }   // 희귀종: 금빛으로 반짝인다
       FLASH = null; g.restore();
     } });
     if (f.rare) post.push(g => { const h = eH(f) * z / ZE; for (let k = 0; k < 4; k++) { const ph = t * 1.6 + k * 1.57, sx = x + Math.cos(ph) * (10 + k * 3), sy = y - h * (0.3 + 0.6 * ((Math.sin(ph * 0.7 + k) + 1) / 2)), on = Math.sin(t * 5 + k * 2) > 0; if (on) { R(g, Math.round(sx), Math.round(sy) - 1, 1, 3, '#fff6c0'); R(g, Math.round(sx) - 1, Math.round(sy), 3, 1, '#ffd040'); } } });
@@ -591,7 +611,7 @@ function fieldScene(w, t, p, e, lights, post, dark, bg) {
     if (workDraw(draws, e, a, t)) return;   // 빌드 72: 갈무리 · 약초 캐는 짐꾼은 그 자리에서 작업 자세로 (herb72.js)
     const jc = JUICE72[jobBase(a.cls)] ? juice72(a, i, t, { walk: (walking || (V.mv && V.mv.on['a' + a.id] && !mo)) && !falling, mo, fighting, hurt: rc, run: e.mode === 'return' }) : null;
     draws.push({ y: y0, f: g => {
-      const O = { walk: (walking || (V.mv && V.mv.on['a' + a.id] && !mo)) && !falling, run: e.mode === 'return', ph: i * 0.5, atk: lunging && !mo, atkF, mot: mo, z, side: 1, die: falling && hw ? Math.max(0, Math.min(1, (t - ft) / fallT)) : null,
+      const O = { hk: HK(), walk: (walking || (V.mv && V.mv.on['a' + a.id] && !mo)) && !falling, run: e.mode === 'return', ph: i * 0.5, atk: lunging && !mo, atkF, mot: mo, z, side: 1, die: falling && hw ? Math.max(0, Math.min(1, (t - ft) / fallT)) : null,
         wph: hw && dir > 0 ? V.scroll / HDW_STRIDE : null };   // 리마스터 걷기: 땅이 흐르는 빠르기만큼 발을 옮긴다 (hd70.js HDW_STRIDE)
       shadowAt(g, x0 + dx + (hw ? hdWarSx(a, t, O) * dir : 0), y0, (rk ? rideShadow(a) : jy || mjy < -4 ? 7 : SHADOW_R) * z / ZS);
       if (msk) skGhosts(g, a, mo, msk, x0 + dx, y, z, dir, t);
@@ -720,7 +740,7 @@ const BUFF_C = { atk: '#ff8a4a', def: '#7ab8ff', eva: '#e8e2d0', spd: '#ffe08a',
 const HIT_C = { melee: ['#ffffff', '#fff2a0'], jump: ['#fff2a0', '#ffffff'], pet: ['#f0c070', '#ffffff'], arrow: ['#e8e2d0', '#ffffff'], magic: ['#b48aff', '#ffffff'], spell: ['#8ab8ff', '#ffffff'], fire: ['#ff7a2a', '#ffe08a'], ice: ['#8ad8ff', '#ffffff'], bolt: ['#fff8a0', '#ffffff'], holy: ['#fff0b0', '#ffffff'], wind: ['#7ae0a0', '#c8ffd8'], dark: ['#7a3ad0', '#d8a8ff'], note: ['#f0d870', '#ffffff'] };
 // 스킬 효과 (빌드 41): 돌진 잔상 · 온몸 기운 (그림을 스킬 색으로 겹쳐 그린다)
 function skGhosts(g, a, mo, sk, x, y, z, dir, t) {
-  const P = SK_PAL[sk.pal], one = (ox, oy, al) => { g.save(); g.globalAlpha = al; g.translate(x + ox, y + oy); g.scale(dir, 1); FLASH = P[2]; drawAdv(g, a, t, { side: 1, z, mot: mo }); FLASH = null; g.restore(); };
+  const P = SK_PAL[sk.pal], one = (ox, oy, al) => { g.save(); g.globalAlpha = al; g.translate(x + ox, y + oy); g.scale(dir, 1); FLASH = P[2]; drawAdv(g, a, t, { hk: HK(), side: 1, z, mot: mo }); FLASH = null; g.restore(); };
   if (sk.dash && mo.f >= 4 && mo.f <= 6) for (let k = 1; k <= 3; k++) one(-k * 9 * dir, 0, 0.5 - k * 0.12);
   if (sk.charge === 'aura' && mo.first && mo.f >= 1 && mo.f <= 3 && Math.floor(t * 20) % 2) for (const [ox, oy] of [[-2, 0], [2, 0], [0, -2], [0, 2]]) one(ox, oy, 0.55);
 }
@@ -914,6 +934,7 @@ function events(e, pos, t, team, p) {
     if (x.type === 'swing') { V.lastN = x.n; motSwing(advOf(x.s), x, t); continue; }   // 빌드 69 밤: 기본 공격 실행 시작 (동작만)
     if (x.type === 'clear') for (const k in V.mot) if (V.mot[k].sw) delete V.mot[k];   // 싸움이 끝나면 휘두르던 기본 공격은 거둔다
     if ((x.type === 'hit' || x.type === 'fmiss') && x.s && x.d != null && !x.dot) (V.tgt || (V.tgt = {}))['a' + x.s] = x.d;   // 넓은 맵: 근접이 붙을 적
+    if ((x.type === 'hurt' || x.type === 'miss') && x.s != null && x.d != null && !x.dot) (V.ftgt || (V.ftgt = {}))['f' + x.s] = x.d;   // 11-29: 몬스터가 때리던 길드원 (걸어갈 쪽)
     const md = x.type === 'hit' || x.type === 'fmiss' ? motOn(advOf(x.s), x, t) : 0;   // 칼 동작: 맞히는 장까지 남은 시간
     const fd = (x.type === 'hurt' && !x.dot) || x.type === 'miss' || x.type === 'aoe' || (x.type === 'shield' && !x.on) ? fmotOn(e, x, t, e.ev[xi + 1], at) : 0;   // 몬스터 동작 (빌드 43): 맞는 때까지
     const hd = !fd && (x.type === 'hurt' || x.type === 'miss') && x.hn ? x.hn * FMOT_HN : 0;   // 빌드 69 몬스터 연타: 예전 그림 몬스터도 한 대씩 늦게 (새 그림은 fmotOn이)
