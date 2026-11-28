@@ -23,7 +23,7 @@ ROWS = {
    'sleep': C+'sleep/s1', 'sleep_2': C+'sleep/s2',
    'attack': C+'clean/attack/w1', 'heal': C+'heal/u3', 'firstaid': C+'firstaid/t1', 'cure': C+'cure/t2', 'bless': C+'bless/u2', 'holy': C+'clean/holy/u2',
    'weaken': C+'weaken/t1', 'holyhammer': C+'holyhammer/u1', 'sanctuary': C+'sanctuary/u1', 'massheal': C+'massheal/u1', 'greatheal': C+'greatheal/u1'},
- 'mage': {'idle': M+'idle2/x1', 'walk': M+'walk/w4', 'hurt': M+'hurt/w4', 'death': M+'fall/w3', 'sit': M+'sit/w1',
+ 'mage': {'idle': M+'idle2/x1', 'walk': M+'walk/w4', 'run': M+'run2/x4', 'hurt': M+'hurt/w4', 'death': M+'fall/w3', 'sit': M+'sit/w1',
    'sleep': M+'sleep/w1', 'sleep_2': M+'sleep/w2', 'sleep_3': M+'sleep/w3',
    'attack': M+'attack/w3', 'fireball': M+'fireball/w4', 'icelance': M+'icelance/w4', 'chain': M+'chain2/x1', 'weaken': M+'weaken/w3', 'burst': M+'burst/w4',
    'iceprison': M+'iceprison/w1', 'meteor': M+'meteor/w1', 'thunderclap': M+'thunderclap/w1', 'manashield': M+'clean_fix/manashield/w2'},

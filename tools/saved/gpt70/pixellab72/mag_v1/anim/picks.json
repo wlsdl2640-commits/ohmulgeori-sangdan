@@ -22,5 +22,7 @@
  "idle": "idle2/x1",
  "walk": "w4",
  "manashield_dir": "clean_fix/manashield/w2",
- "meteor_shower_keep": "w2 (예전 연쇄 번개 자세)"
+ "meteor_shower_keep": "w2 (예전 연쇄 번개 자세)",
+ "run": "run2/x4",
+ "_note3": "11-29 대표님 확정: 서 있기 idle2 x1 · 달리기 run2 x4 · 걷기 w4 · 마나 보호막 고친 것(clean_fix/manashield/w2)"
 }

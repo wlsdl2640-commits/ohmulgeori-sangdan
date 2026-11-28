@@ -358,11 +358,13 @@ const WIDE_FOE = [[186, 170], [200, 148], [206, 194], [218, 162], [224, 144], [2
 // 11-22 04:59 사용자 「전위 최대 3 중위 최대 3 후위 최대 3으로 해서 자리를 3곳으로 고정하되, 짐꾼은 후위에서도 항상 중앙」:
 //   줄 셋(전위 · 중위 · 후위 — job72.js posOf) × 자리 셋(위 · 가운데 · 아래). 한 줄에 한 명이면 가운데, 둘이면 위 · 아래, 셋이면 다 채운다. 짐꾼은 늘 후위 가운데.
 //   넷째부터(옛 저장 · 원정대)는 그 줄 뒤에 반 칸 물려 세운다. 쓰러진 사람(들것)은 맨 뒤.
-const WIDE_COLX = [92, 62, 32], WIDE_ROWY = [148, 169, 190], WIDE_ROWDX = [0, 0, 0];   // 11-22 05:09 사용자 「가려도 상관 없고」 — 세 자리는 한 줄로   // 줄 x(전위 → 후위) · 자리 y(위 · 가운데 · 아래)
-function formSlotsWide(team) {
-  const cols = [[], [], []], downs = [], out = [];
-  team.forEach((a, i) => { if (a.down) downs.push(i); else cols[Math.max(0, Math.min(2, posOf(a)))].push(i); });
+const WIDE_POR_X = 20, WIDE_COLX = [104, 74, 46], WIDE_ROWY = [148, 169, 190], WIDE_ROWDX = [0, 0, 0];   // 11-22 05:09 사용자 「가려도 상관 없고」 — 세 자리는 한 줄로   // 줄 x(전위 → 후위) · 자리 y(위 · 가운데 · 아래)
+function formSlotsWide(team, p) {
+  const cols = [[], [], []], downs = [], out = [], FM = p ? formOf(p) : null;
   const put = (i, x, y) => { out[i] = [Math.round(x - (WIDE_Y1 - y) * WIDE_SKEW), y]; };
+  // 11-29 사용자 배치(form81.js): 정한 자리 그대로 — 전위 · 중위 · 후위 줄마다 위 · 가운데 · 아래, 짐꾼은 후위 뒤 가운데
+  if (FM) { let dn = 0; team.forEach((a, i) => { if (a.down) { put(i, 10 - dn * 6, dn++ % 2 ? 186 : 166); return; } if (isPorter(a)) { put(i, WIDE_POR_X, WIDE_ROWY[1]); return; } const s = FM[a.id]; if (s == null) { put(i, WIDE_POR_X, WIDE_ROWY[0]); return; } put(i, WIDE_COLX[Math.floor(s / 3)], WIDE_ROWY[s % 3]); }); out.petX = WIDE_POR_X - 4; return out; }
+  team.forEach((a, i) => { if (a.down) downs.push(i); else cols[Math.max(0, Math.min(2, posOf(a)))].push(i); });
   cols.forEach((L, ci) => {
     const x = WIDE_COLX[ci], pi = ci === 2 ? L.findIndex(i => jobBase(team[i].cls) === 'porter') : -1;
     let rest = L.slice(), order;
@@ -373,8 +375,8 @@ function formSlotsWide(team) {
   downs.forEach((i, k) => put(i, 22 - k * 6, k % 2 ? 186 : 166));
   out.petX = 30; return out;
 }
-function formSlots(team) {   // 빌드 72: 한 줄
-  if (V.wide) return formSlotsWide(team);   // 그 밖의 땅: 대형 차례(근접 → 원거리 → 힐러 → 짐꾼 → 들것) 그대로 앞에서 뒤로
+function formSlots(team, p) {   // 빌드 72: 한 줄
+  if (V.wide) return formSlotsWide(team, p);   // 그 밖의 땅: 대형 차례(근접 → 원거리 → 힐러 → 짐꾼 → 들것) 그대로 앞에서 뒤로
   const o = team.map((a, i) => [a.down ? 4 : formRank(a.cls), rideKind(a) ? 1 : 0, i]).sort((p, q) => p[0] - q[0] || p[1] - q[1] || p[2] - q[2]), n = o.length;
   const gap = n > 1 ? Math.min(LINE_GAP, (LINE_X0 - LINE_XMIN) / (n - 1)) : LINE_GAP, out = [];
   o.forEach(([, , i], k) => { out[i] = [Math.round(LINE_X0 - gap * k), LINE_Y]; });
@@ -439,7 +441,7 @@ function fieldScene(w, t, p, e, lights, post, dark, bg) {
   for (const f of e.foes.concat(e.next || [])) V.fname[f.uid] = f.name || MONS[f.id].name;
   const pos = {}, draws = [], dir = e.mode === 'return' ? -1 : 1, mx = x => (dir > 0 ? x : AW - x);
   V.dir = dir;
-  const FS = formSlots(team);
+  const FS = formSlots(team, p);
   team.forEach((a, i) => { const [x, y] = FS[i], q = pos['a' + a.id] = [mx(x), y], ru = a.down ? 0 : -rideTop(a); if (ru) q.ru = ru; });   // 탈것 (빌드 65): 숫자 · 알림은 기수 머리 위에
   foeSlots(foes).forEach(([x, y], i) => { pos['f' + foes[i].uid] = [mx(x + appr * 90), y]; });
   // 넓은 맵 (11-22 04:43): ① 싸울 때 근접 길드원은 맡은 적(마지막으로 때린 적 · 없으면 차례대로) 앞까지 가서 붙는다 ② 자리가 바뀌면 순간 이동하지 않고 걸어서(사선으로도) 간다 — mv.on[k]이면 걷는 그림

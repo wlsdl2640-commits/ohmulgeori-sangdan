@@ -585,8 +585,9 @@ function partyCard(p) {
   const last = p.last ? `<div class="sub muted">지난 원정: ${FIELDS[p.last.field] ? FIELDS[p.last.field].name : '?'}, 처치 ${p.last.kills}마리, 부속품 ${Object.values(p.last.got).reduce((s, q) => s + q, 0)}개${p.last.gear ? `, 장비 ${p.last.gear}개` : ''}</div>${p.last.stats && Object.keys(p.last.stats).length ? `<details class="card"><summary>지난 원정 전투 통계 <span class="muted">준 피해 · 받은 피해 · 치유 · 스킬 비중</span></summary><div class="bstats">${bstatRows(p.last.stats, p.last.names)}</div></details>` : ''}` : '';
   return `<div class="card${on ? ' hl' : ''}">${head}
     <div class="sec" style="margin-top:2px"><b>파티원</b><span>${team.length ? `${team.length}명 · 출발하면 앞줄·가운데·뒷줄 순` : '아래 대기 목록에서 넣어요'}</span></div>
-    ${team.length ? '<div class="sub muted">근접은 앞줄, 원거리 딜러는 가운데, 짐꾼·마법사·치유사는 뒷줄에 서요. 앞줄이 적의 공격을 더 자주 받아요.</div>' : ''}
+    ${team.length ? '<div class="sub muted">전위가 적의 공격을 가장 자주 받고, 후위로 갈수록 덜 받아요. 짐꾼은 늘 후위 뒤에 서요.</div>' : ''}
     <div class="list members">${team.slice().sort((x, y) => formRank(x.cls) - formRank(y.cls)).map(a => memberRow(a, `${formTag(a)}<button type="button" class="btn sm" data-act="member" data-id="${p.id}" data-a="${a.id}">빼기</button>`)).join('') || '<div class="sub muted">아직 아무도 없어요. 아래 대기 목록에서 길드원를 넣어 주세요.</div>'}</div>
+    ${team.length ? formGrid(p) : ''}
     ${freeList(p)}
     ${S.bld.pen || S.pets.length ? petRow(p) : ''}
     <div class="sec"><b>보급품</b><span>물약과 치료 소모품 · 가져간 것만 써요</span></div>

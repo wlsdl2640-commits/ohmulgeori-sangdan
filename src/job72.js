@@ -28,7 +28,7 @@ const J1_ORDER = { warrior: 0, rogue: 1, archer: 2, mage: 3, cleric: 4, porter: 
 const POS_NAME = ['전위', '중위', '후위'];
 const j1Line = a => jobBase(a.cls);
 const j1Ord = a => { const o = J1_ORDER[j1Line(a)]; return o == null ? 3 : o; };
-const posOf = a => Math.floor(j1Ord(a) / 2);
+const posOf = a => { if (isPorter(a)) return 2; const s = typeof formSlotOf === 'function' ? formSlotOf(a) : null; return s != null ? Math.floor(s / 3) : Math.floor(j1Ord(a) / 2); };   // 11-29: 출발 전에 정한 배치(form81.js)가 줄을 정한다
 const j1Tier = a => (chainOf(a.cls).includes('knight') ? 1 : 0);
 const j1Cover = a => Math.max(TR(a).cover || 0, j1Line(a) === 'warrior' ? J1.cover[j1Tier(a)] : 0);
 const j1BaGuard = a => (j1Line(a) === 'warrior' ? J1.baGuard[j1Tier(a)] : 0);
