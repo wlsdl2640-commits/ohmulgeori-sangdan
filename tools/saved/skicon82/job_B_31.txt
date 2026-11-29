@@ -1,0 +1,6 @@
+status: failed
+id: 52315d96-9a34-49be-bc94-fe6b9b2acc9a
+description: RPG skill icon, dynamic action moment with a bright magical glow effect, bold dark outline, readable at small size: a crackling golden thunderbolt falling from a stormy sky. No text, no letters, no crosses.
+error: Generation blocked by content policy. The image model's safety filter refused this and gives no reason; it also misfires on harmless requests. Rewording usually clears it — prompts mentioning the body or skin are blocked most often — or try a different input image.
+
+hint: create_1_direction_object(description="RPG skill icon, dynamic action moment with a bright magical ") or create_8_direction_object(...) to retry

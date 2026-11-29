@@ -15,7 +15,7 @@ async function rpc(method, params, notify) {
   const t = await r.text(); if (notify) return; const m = t.match(/^data: (.*)$/m); const j = JSON.parse(m ? m[1] : t); if (j.error) throw new Error(JSON.stringify(j.error).slice(0, 300)); return j.result;
 }
 await rpc('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'skicon', version: '1' } }); await rpc('notifications/initialized', {}, true);
-const res = await rpc('tools/call', { name: 'create_1_direction_object', arguments: { description: PRE + 'a fantasy skill emblem', name: 'skicon82_' + V + st, view: 'sidescroller', style_images: STY, item_descriptions: ids.map(k => PRE + M[k] + '. No text, no letters, no crosses.') } });
+const res = await rpc('tools/call', { name: 'create_1_direction_object', arguments: { description: PRE + (ids.length === 1 ? M[ids[0]] + '. No text, no letters, no crosses.' : 'a fantasy skill emblem'), name: 'skicon82_' + V + st, view: 'sidescroller', style_images: STY, item_descriptions: ids.map(k => PRE + M[k] + '. No text, no letters, no crosses.') } });
 const txt = res.content.map(c => c.text || '').join('\n'); console.log(txt.slice(0, 600));
 const oid = (txt.match(/object_id[":\s]+([0-9a-f-]{36})/) || txt.match(/([0-9a-f]{8}-[0-9a-f-]{27})/) || [])[1]; console.log('oid', oid);
 fs.writeFileSync(path.join(H, `job_${V}_${st}.json`), JSON.stringify({ oid, ids }));
