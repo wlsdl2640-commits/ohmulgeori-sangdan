@@ -137,10 +137,12 @@ function drawFrame(now, vt, pq) {   // pq: 레이드 원정대 창의 한 칸 (�
   V.lastF = now;
   const g = V.g, w = V.w, dp = clockDp();
   const F = e && FIELDS[e.field];
-  const id = e ? (e.area === 'dungeon' ? F.dungeon.bg : F.bg === 'forest' && e.stage > 20 ? 'primeval' : F.bgAt && e.stage >= F.bgAt[0] ? F.bgAt[1] : F.bg) : 'front';   // bgAt: 그 필드부터 다른 풍경 (깊은 숲 2-2-41 ~ = 세계수 밑동)
+  const id = e ? fieldBgId(F, e, e.stage) : 'front';   // 빌드 82: 칸마다 풍경 (canyon82.js — F.bgSt · bgAt · 원시림)
+  const btr = e ? bgTrans(F, e) : null;   // 빌드 82: 풍경이 바뀌는 칸 사이를 걸어가며 이어진다
   const bg = getBg(id), oy = bg.tall ? 0 : BG_OY;
   V.wide = !!(e && (bg.wide || !F.raid));
-  V.wb = bg.walk || (bg.hdSky ? WB_HD : WB_OLD);   // 11-29: 걸을 수 있는 땅 띠   // 11-29 사용자 「직선 말고 넓은 맵」: 레이드 칸 말고는 모든 원정이 넓은 땅 배치 (예전: 넓은 그림 풍경만)   // 빌드 70: 넓은 땅 배치 (formSlots · foeSlots · zAt)
+  V.wb = bg.walk || (bg.hdSky ? WB_HD : WB_OLD);
+  if (btr) V.wb = bgTrWalk(btr);   // 11-29: 걸을 수 있는 땅 띠   // 11-29 사용자 「직선 말고 넓은 맵」: 레이드 칸 말고는 모든 원정이 넓은 땅 배치 (예전: 넓은 그림 풍경만)   // 빌드 70: 넓은 땅 배치 (formSlots · foeSlots · zAt)
   // 옆으로 흐르는 풍경: 간 거리만큼 (길드 앞은 멈춰 있다)
   if (e) { const target = routePos(e) * 1.6; if (Math.abs(target - V.scroll) > 200) V.scroll = target; else if (!V.tail) V.scroll += (target - V.scroll) * 0.2; } else { V.scroll = 0; V.tail = false; }
   w.clearRect(0, 0, AW, AH);
@@ -159,7 +161,7 @@ function drawFrame(now, vt, pq) {   // pq: 레이드 원정대 창의 한 칸 (�
   else { R(g, 0, 0, AW, BG_OY + 1, T.sky[0]); if (T.star > 0.02) for (const st of STARS) { const tw = 0.55 + 0.45 * Math.sin(t * (1.5 + st.b * 2) + st.p), a = T.star * tw * (0.5 + st.b * 0.5); if (a > 0.05) R(g, st.x, Math.round(st.y * BG_OY / 70), 1, 1, `rgba(255,250,235,${a.toFixed(2)})`); } }
   g.save(); g.translate(0, BG_OY + (bg.skyOy || 0)); drawSky(g, id, V.scroll, t, dp); g.restore(); if (bg.skyFill) R(g, 0, 0, AW, AH, bg.skyFill);   // 깊은 숲: 하늘이 안 보인다   // 넓은 땅은 지평선이 높아 하늘 띠를 위로
   V.landE = e;   // 빌드 78: 리젠 자리 그림(regen78.js)이 지금 그리는 원정의 땅 · 스테이지를 본다
-  w.save(); w.translate(0, oy); drawLand(w, id, V.scroll, t, T); w.restore();
+  w.save(); w.translate(0, oy); if (btr) drawLandTr(w, btr, V.scroll, t, T); else drawLand(w, id, V.scroll, t, T); w.restore();
   if (!bg.under) groundWx(w, wxNow(e || null), oy);   // 겨울 눈 덮인 땅 · 젖은 땅
   else if (e && floodOn(e)) floodFloor(w, V.scroll, t, oy);   // 빌드 70: 물이 찬 스테이지 (under70.js)
   if (id === 'forest' && !bg.tall) { R(w, 0, 0, AW, BG_OY + 2, '#24472c'); for (let i = 0; i < 16; i++) { const x = ((i * 53 - V.scroll * 0.5) % (AW + 60) + AW + 60) % (AW + 60) - 30, y = BG_OY - 2 - (i % 3) * 7; ell(w, Math.round(x), y, 22, 8, i % 2 ? '#2f5a35' : '#2a5030'); ell(w, Math.round(x) - 6, y - 5, 10, 4, '#3f7a44'); } }   // 숲: 위쪽을 우듬지로 잇는다

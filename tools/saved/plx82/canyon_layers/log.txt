@@ -1,0 +1,66 @@
+[12:39:25] A 조각 0 보냄 4a8be90c-012d-4dc1-ab52-9368d9290454
+[12:39:25] C 조각 0 보냄 c6a25966-bdb1-48ab-9d5e-a911b7759a80
+[12:39:25] B 조각 0 보냄 b0561bca-fa42-4489-b6d3-e25624ba95a4
+[12:39:45] C 조각 0 받음
+[12:39:45] B 조각 0 받음
+[12:39:47] C 조각 1 보냄 53af01e3-0dd0-4f8c-b649-c4bcc1f289a1
+[12:39:47] B 조각 1 보냄 3f320d9f-0936-426d-990b-90e6f6dc6684
+[12:39:54] A 조각 0 받음
+[12:39:56] A 조각 1 보냄 28b649b5-0cfa-4f48-8890-98859c60d7fe
+[12:40:07] B 조각 1 받음
+[12:40:09] B 조각 2 보냄 006498f3-0f32-480b-b266-122681fd1425
+[12:40:16] A 조각 1 받음
+[12:40:18] A 조각 2 보냄 4983c067-d890-422b-b934-d34a9e74535e
+[12:40:28] B 조각 2 받음
+[12:40:30] B 조각 3 보냄 c6c5b3f7-9ff3-42e9-b72a-48e590797e67
+[12:40:50] B 조각 3 받음
+[12:40:50] B 끝 (528, 284)
+[12:40:56] A 조각 2 받음
+[12:40:58] A 조각 3 보냄 065af72a-b6d3-4aa0-b338-3f0e31dd8588
+[12:41:01] C 조각 1 받음
+[12:41:03] C 조각 2 보냄 3a948fd8-12c3-436b-9be3-71ec419e5b4a
+[12:41:18] A 조각 3 받음
+[12:41:18] A 끝 (528, 320)
+[12:41:23] C 조각 2 받음
+[12:41:25] C 조각 3 보냄 65d08b96-1c0d-42d9-8265-460908e0e03b
+[12:41:44] C 조각 3 받음
+[12:41:44] C 끝 (528, 292)
+[12:43:56] !! C 이음 0 실패 1: error: 1 validation error for RequestInpaintProFlash
+  Value error, Context must be at most three times the native canvas per axis. Crop surrounding context without rescaling it. [type=value_error, in
+[12:43:56] !! A 이음 0 실패 1: error: 1 validation error for RequestInpaintProFlash
+  Value error, Context must be at most three times the native canvas per axis. Crop surrounding context without rescaling it. [type=value_error, in
+[12:43:56] !! B 이음 0 실패 1: error: 1 validation error for RequestInpaintProFlash
+  Value error, Context must be at most three times the native canvas per axis. Crop surrounding context without rescaling it. [type=value_error, in
+[12:43:58] !! C 이음 0 실패 2: error: 1 validation error for RequestInpaintProFlash
+  Value error, Context must be at most three times the native canvas per axis. Crop surrounding context without rescaling it. [type=value_error, in
+[12:43:58] !! A 이음 0 실패 2: error: 1 validation error for RequestInpaintProFlash
+  Value error, Context must be at most three times the native canvas per axis. Crop surrounding context without rescaling it. [type=value_error, in
+[12:43:58] !! B 이음 0 실패 2: error: 1 validation error for RequestInpaintProFlash
+  Value error, Context must be at most three times the native canvas per axis. Crop surrounding context without rescaling it. [type=value_error, in
+[12:44:00] !! C 이음 0 실패 3: error: 1 validation error for RequestInpaintProFlash
+  Value error, Context must be at most three times the native canvas per axis. Crop surrounding context without rescaling it. [type=value_error, in
+[12:44:00] !! A 이음 0 실패 3: error: 1 validation error for RequestInpaintProFlash
+  Value error, Context must be at most three times the native canvas per axis. Crop surrounding context without rescaling it. [type=value_error, in
+[12:44:00] !! B 이음 0 실패 3: error: 1 validation error for RequestInpaintProFlash
+  Value error, Context must be at most three times the native canvas per axis. Crop surrounding context without rescaling it. [type=value_error, in
+[12:44:11] C 이음 0 보냄 65e4c97f-72ec-4b1f-a4a6-21f1e86c12e8
+[12:44:11] A 이음 0 보냄 06ed43dc-fb11-4204-bbce-9f2b7e7222b9
+[12:44:11] B 이음 0 보냄 6fbbb17f-a977-4074-8b22-15e4ea8cf24a
+[12:44:31] B 이음 0 받음
+[12:44:31] C 이음 0 받음
+[12:44:31] A 이음 0 받음
+[12:44:33] B 이음 1 보냄 f2bcdbd3-b948-446d-99f7-9310c487a0dc
+[12:44:33] C 이음 1 보냄 886add9e-3bc2-452e-adb6-870447836237
+[12:44:33] A 이음 1 보냄 dc33fa61-86aa-428f-9184-354a2c8f62aa
+[12:44:52] B 이음 1 받음
+[12:44:52] C 이음 1 받음
+[12:44:53] A 이음 1 받음
+[12:44:54] B 이음 2 보냄 7ec25ec8-f599-492c-841d-507c8d757603
+[12:44:54] C 이음 2 보냄 af4189e9-a14a-4b49-b2b5-5d117ef0406f
+[12:44:55] A 이음 2 보냄 04c33a15-4104-4660-ac0a-47b5ab6df88a
+[12:45:14] B 이음 2 받음
+[12:45:14] B 이음 끝
+[12:45:14] C 이음 2 받음
+[12:45:14] C 이음 끝
+[12:45:15] A 이음 2 받음
+[12:45:15] A 이음 끝

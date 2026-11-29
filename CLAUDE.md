@@ -1506,6 +1506,14 @@
 - `src/fx81.js`: `fx81Of(a, sid, basic)`(hdWarOn 모험가 · HDCFG[직업].sk로 스킬 → 줄, 기본 공격은 def 줄) · `fx81Push` · `fx81Draw`(14장/초 · 날아간 효과는 맞은 뒤 장을 3배 빠르게 `FX81_FLY_POST`). view.js events: hit 사건에서 효과가 있으면 예전 skh · skp · 투사체 대신(self는 한 번 쓸 때 한 번) · skill 사건(강화 · 치유 · 보호막)은 쓴 사람 자리에 0.35초 뒤 · fx()의 'px81'. build.py: data-fx81.js(hd80 다음) · fx81.js(form81 다음).
 - 확인: 도적 · 마법사 둘 · 사제 파티를 평원 30에 — 연막 · 마나 폭주 · 신성한 빛 · 옆걸음 찌르기 · 화염구 · 연쇄 번개 · 축복 · 기본 공격(마력 구슬) 효과가 나옴, 오류 0. 전사 · 궁수 · 짐꾼 효과는 아직 엔진 효과(그 효과 시안은 고르는 중이거나 아직).
 - 마법사 효과 시안 판: `tools/saved/gpt70/pixellab72/mag_v1/fx/mk_magfx_gif.py <폴더>`(늪 배경 · 마법사 서 있기 · 몬스터).
-- 협곡 넓은 배경 시안 셋(고르는 중 — 게임에 안 넣음): `tools/saved/plx81/canyon_bg/`(README · A · B · C · canyon_mock.png).
+- 협곡 넓은 배경 시안 셋: `tools/saved/plx81/canyon_bg/`(README · A · B · C · canyon_mock.png) → 11-29 대표님 「3개 다 넣고, 딱 필요한 스테이지에 · 이동하다가 자연스럽게 이어져야」로 셋 다 넣음(아래 절).
 - 앉기 · 자기 동작(11-29 새벽): hd80.js `hd80Settle(a, 줄, t)` — 그 자세가 된 때부터 앉는(눕는) 동작을 한 번(24장/초) 돌리고 마지막 장에 멈춘다(0.6초 넘게 안 그려졌으면 처음부터). hd70.js hdWarSpr의 sit · sleep이 먼저 부르고 `hdwSpr(k, i, fl, raw)`(raw = 줄 순서 seq를 거치지 않음).
 - 야영도 넓은 맵 크기(camp65.js draw에 `hk: HK()` — 야영 자리는 원래 키 21칸 도트에 맞춘 것이라 절반 크기가 맞다) · 야영 땅 줄 `GL` = min(GY + BG_OY, V.wb[1] − 18)(평원은 13칸 위 — 꽃밭 · 앞 풀 위에 앉지 않게).
+
+## 2층 점토 협곡 넓은 풍경 셋 · 칸 사이 이어지는 풍경 (빌드 82, 11-29 대표님 「3개다 넣고, 딱 필요한 스테이지에 넣어. 대신 이동하다가 자연스럽게 이어져야 한다」 — wip-70)
+- 칸: 2-1 ~ 2-7 = C 붉은 메사(마른 협곡 어귀) · 2-8 ~ 2-13 = A 무너진 수로(물웅덩이 몬스터 · 2-10 수로턱 집게벌레) · 2-14 ~ 2-20 = B 청동 수문(2-17 리젠보스 「청동 수문」 · 2-20 주인) — 내 판단, `src/canyon82.js` `FIELDS.canyon.bgSt` 한 줄로 바꾼다.
+- 그림: 받은 그림은 땅이 창 아래 30%뿐 → 픽셀랩 inpaint_image_pro_flash로 땅을 아래로 이어 그림(`tools/saved/plx82/canyon_layers/` README — inpaint82.py · seam82.py · tone82.py · export_cy82.py). **inpaint의 빈 자리를 위 줄을 베껴 채우면 픽셀랩이 그 무늬를 줄무늬로 되풀이한다 → 한 빛깔로 채울 것** · 조각(176칸)마다 결 · 밝기가 달라 이음을 48칸 띠로 다시 그림(색만 맞추는 손질은 물웅덩이 색에 끌려 회색 얼룩 — 뺌) · Pro Flash는 넓이 · 높이 4의 배수 · 맥락 그림은 조각의 세 배 너비까지.
+- `src/data-cy82.js`(build.py에서 data-hd80 다음 — hd80.js 끝 hdLoad가 HD70_DATA.bg를 돌기 전): HD70_DATA.bg cyA · cyB · cyC(hs 2 · ld 0 · 중경 = 벼랑 · 수로 · 수문(하늘 비움) · 땅 = 맨 위 8줄 바둑 무늬로 옅어짐 · back은 빈 그림 · amb 'dust') · `CY82_WALK`(걸을 땅 띠 — export_cy82.py WALK). 땅이 화면 맨 아래(200)까지: gr.y 123.
+- `src/canyon82.js`(canyon79 다음): FIELDS.canyon.bg 'cyC_hd' · bgSt · BG_MAKERS · HD_LD_UPS 0 · DAY_SKY = 바람계곡 · CLIMATE.canyon = 바람계곡(예전 풍경의 날씨 그대로). `fieldBgId(F, e, 칸)`(view.js drawFrame이 쓴다 — bgSt · bgAt · 원시림 · 던전) · `bgTrans(F, e)`(풍경이 다른 두 칸의 경계 앞 칸 끝 16걸음 ~ 뒤 칸 36걸음을 걷는 동안 {from, to, u} — 무리를 만나는 자리(42 ~ 54)보다 앞이라 싸움 중엔 한 풍경 · 돌아올 때는 u가 거꾸로 가서 앞 풍경이 왼쪽에서 온다 · 두 풍경이 다 키 큰 풍경일 때만 — 원시림 2-21 같은 옛 풍경은 그대로 바로 바뀜) · `bgTrWalk`(걸을 땅 띠도 이어짐) · `drawLandTr`(앞 풍경 위에 새 풍경을 4×4 Bayer 바둑 무늬 띠(`BG_TR_SOFT` 96칸, 두 논리 칸이 한 칸)로 오려 얹는다 — 경계가 걸어가는 쪽에서 밀려 온다).
+- 확인(시험 묶음 아님): 세션 작업 폴더 `scratchpad/ui79/cy82.mjs`(MODE walk = 2-7 끝 ~ 2-8 처음 걸음마다 · fight = 2-3 · 10 · 17 싸움 · pip = 작은 창) — 오류 0.
+
