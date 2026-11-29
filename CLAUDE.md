@@ -1551,3 +1551,9 @@
 - 조합: `SK82_RECIPE`(독화살 + 화살비 → 독비 · 3,000G) · `recipeWhy/recipeDo/recipeBox82` → towerBox(마탑 — 9권 합성 대신) · ACT recipe82. 독비 `SKILLS.poisonrain`(data-arc82.js — 모든 적 0.72배 + 3초 중독 · 재사용 14초 · `s.recipe` = 드랍 · 단계 책에서 뺌, 효과 그림은 화살비 것).
 - 화면: 스킬 탭 「끼움 n/칸 · 배운 스킬 n개」 · 줄마다 「끼우기 / 빼기」(수동 스킬도) · 「빼 둠 (칸 밖)」 · 「교관 수업」 칸 · 잊기 단추 없앰 · 영웅 창 육각 칸은 끼운 스킬만. econ.js learnSkill(칸이 차면 배워서 빼 둠 · 교관 값) · skillToggle(끼울 때 칸 확인) · 전직(잘라 내던 것 → sk82Fix) · core.js passives(빼 둔 수동 스킬은 꺼짐). 알림 STORY82_SK(flags.v82sk, 옛 저장만).
 - 확인: 세션 작업 폴더 `scratchpad/sk82chk.js`(기본 · 교관 · 배우기 · 끼우기 · 드랍 표 · 출처 없는 스킬 0 · 조합 · 독비) · `ui79/sk82ui.mjs`(스킬 탭 · 마탑 조합 글) — 오류 0. 전직은 시험판(TEST_SCOPE)이라 막혀 화면 시험 못 함.
+
+## 몸 감싸는 빛 · 비콘 · 교관 스킬 드랍 (빌드 82, 11-29 밤 대표님 밤샘 맡김 — wip-70)
+- 교관 스킬도 드랍 표에(skill82.js noDrop은 이제 기본 스킬 · 리젠보스 책 · 직업 기본 스킬만 뺀다).
+- **몸 감싸는 빛**(fx81.js 끝 `WRAP82` · `WRAP82_PAL` white/red/gold/steel/water · `wrap82Push` · `wrap82Ring`(동작 장마다 둘레 테를 한 번 굽는다 — 바깥으로 hs×1.4칸, 안쪽부터 밝게) · `wrap82Draw`(art.js drawAdv가 리마스터 장 바로 뒤에 — 몸 빛 hdTint 0.28 · 테 · 오르는 빛 알갱이, 1.7초)). view.js 스킬 사건: WRAP82 스킬이면 쓴 사람(파티 강화면 동료도) · 예전 엔진 시전 효과(skc)는 안 그림. 효과 도구 시안(자세 고정 v4 B · 도발 v4)은 몸 그림 자체를 바꾸는 효과라 그림을 떼어 낼 수 없어 같은 구성을 게임이 그린다.
+- **비콘**(`src/beacon82.js`, skill82 다음 — 기획 decisions 54 ~ 56 · c1 3-12 · b5 수치): `BCN82`(길드 2곳 · 12칸 · 무게 60 · 24일 · 자리 antnest 12 · auto는 짐 절반) · `ITEMS.beacon_kit` 1,500G(원정대 창에서 삼) · `S.beacons`(`bcnList`가 보호막 꺼진 것을 치우며 잃은 짐을 기록) · stageClear 감쌈(그 칸 끝: 찾기 → 세우기 — 무거운 짐부터 옮김, e.bcnNew로 같은 원정 재수거 막음) · stageBack 감쌈(돌아오는 길: 찾기) · 파티 방침 `p.bcn` auto/always/off · 원정대 파티 카드 아래 `bcnBox`. 직접 고르기 창 · 필드 그림은 아직.
+- 확인: 세션 작업 폴더 `scratchpad/ui79/wr82.mjs`(빛 사건 · 장면) · `bcn82.mjs`(세우기 · 같은 원정 안 집음 · 돌아오며 찾기 · 창) — 오류 0.
