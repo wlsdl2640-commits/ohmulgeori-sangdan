@@ -1,0 +1,41 @@
+[
+ {
+  "key": "A",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "a frontier village built into a tall earthen cliff wall beside a huge round cave tunnel: timber-framed houses set into the dirt wall, wooden scaffolds and ladders, mushroom drying racks, lanterns on poles, a supply depot with stacked crates and sacks, a sturdy wooden gate across the tunnel entrance in the background. Side-scrolling 2D game background, wide panorama, detailed 16-bit pixel art in the same art style, palette mood and lighting as the reference ant nest cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. A flat walkable dirt ground strip along the whole bottom fifth for characters to stand on. Safe, peaceful frontier settlement mood, warm lantern light. No people, no characters, no creatures, no text, no letters, no signs with writing, no crosses.",
+   "width": 528,
+   "height": 224,
+   "no_background": false,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 8250
+  }
+ },
+ {
+  "key": "B",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "an underground village inside a vast earthen cavern: small cottages made of packed clay and hollowed giant mushroom caps, tidy mushroom garden beds, little wooden bridges, warm lamplight in round windows, softly glowing blue-green mushrooms, round tunnel openings high in the earthen walls. Side-scrolling 2D game background, wide panorama, detailed 16-bit pixel art in the same art style, palette mood and lighting as the reference ant nest cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. A flat walkable dirt ground strip along the whole bottom fifth for characters to stand on. Safe, peaceful frontier settlement mood, warm lantern light. No people, no characters, no creatures, no text, no letters, no signs with writing, no crosses.",
+   "width": 528,
+   "height": 224,
+   "no_background": false,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 8251
+  }
+ },
+ {
+  "key": "D",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "a cozy village on terraced dirt ledges around a huge round burrow, rope lifts and wooden pulley cranes, lanterns hanging on ropes, small market stalls with cloth awnings, giant mushrooms forming a canopy overhead, roots hanging from the earthen ceiling, warm evening glow. Side-scrolling 2D game background, wide panorama, detailed 16-bit pixel art in the same art style, palette mood and lighting as the reference ant nest cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. A flat walkable dirt ground strip along the whole bottom fifth for characters to stand on. Safe, peaceful frontier settlement mood, warm lantern light. No people, no characters, no creatures, no text, no letters, no signs with writing, no crosses.",
+   "width": 528,
+   "height": 224,
+   "no_background": false,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 8253
+  }
+ }
+]

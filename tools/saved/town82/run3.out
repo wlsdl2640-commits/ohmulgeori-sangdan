@@ -1,0 +1,33 @@
+[오후 10:46:58] 보냄 Aw b2b5b387-f220-4da6-b53e-8568842e0b24
+[오후 10:46:58] 보냄 Bw a96d5f8c-c816-433a-8e79-a6c0b17f5a3c
+[오후 10:46:58] 보냄 As 1aa9c27f-c575-4d75-833d-3c19c67bc2f1
+[오후 10:47:31] !! As 실패 1: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:47:31] !! Aw 실패 1: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:47:31] !! Bw 실패 1: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:47:38] 보냄 Bw 459a7986-3554-4518-a7b0-18758c825217
+[오후 10:47:38] 보냄 As baf454c6-91d5-40ae-a30b-22d623c308fc
+[오후 10:47:39] 보냄 Aw 26e47cc6-6dfe-45b3-a4f5-af83e55e8c79
+[오후 10:48:11] !! Aw 실패 2: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:48:12] !! As 실패 2: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:48:18] 보냄 As 33956026-fc76-47b0-834d-89b966161bf8
+[오후 10:48:18] 보냄 Aw a1e0d6da-5b48-48e4-8a4e-624e2135bfbd
+[오후 10:48:22] !! Bw 실패 2: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:48:28] 보냄 Bw fe06e14a-f63d-4ecb-8d5d-55324757e2e3
+[오후 10:48:51] !! Aw 실패 3: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:48:57] 보냄 Bs 7c8d0611-fc5b-4dcd-ae47-00e8081ccc35
+[오후 10:49:01] !! As 실패 3: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:49:01] !! Bw 실패 3: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:49:08] 보냄 Ds 31240c9d-199e-4677-9074-bd360c8f9af4
+[오후 10:49:08] 보냄 Dw cf2b51d7-92e6-40fe-ae61-bf6a1fb9706b
+[오후 10:49:41] !! Ds 실패 1: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:49:41] !! Bs 실패 1: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:49:48] 보냄 Bs 51a89c6a-cf52-406a-8d0f-b4f7eb621c91
+[오후 10:49:48] 보냄 Ds 33a89af1-ae3c-4793-8574-1733cf405198
+[오후 10:50:21] !! Bs 실패 2: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:50:27] 보냄 Bs a3795e83-c46e-4992-af70-bb74a08d2e5b
+[오후 10:50:33] !! Ds 실패 2: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:50:39] 보냄 Ds 864a34ac-921d-47ab-8f7f-98296451f6b9
+[오후 10:50:44] 받음 Dw
+[오후 10:51:20] !! Bs 실패 3: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:51:20] !! Ds 실패 3: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:51:25] 끝 — 1 / 6

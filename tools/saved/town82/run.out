@@ -1,0 +1,23 @@
+[오후 10:35:06] 보냄 D 79d51ba1-cc3b-4722-a06b-1eafc9954908
+[오후 10:35:06] 보냄 B eaae7d82-faef-470d-b85b-9643b80132ed
+[오후 10:35:07] 보냄 A 4fcfebae-d8c9-41e9-9be5-93bbe9946d96
+[오후 10:35:07] 보냄 C 8bc2ce06-3ded-4c5d-8909-28be3e769fe2
+[오후 10:35:29] !! C 실패 1: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:35:29] !! A 실패 1: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:35:29] !! B 실패 1: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:35:29] !! D 실패 1: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:35:35] 보냄 B a15c3db0-4ce9-416e-86e5-469ea8d7d2c7
+[오후 10:35:35] 보냄 C 945bdafe-3945-42d0-b864-52ea9355dc8b
+[오후 10:35:35] 보냄 A e1d75f5b-3ea6-445f-bce1-a9fb2c260148
+[오후 10:35:35] 보냄 D 167e3029-1c6e-4060-88f5-558b5e3d27e7
+[오후 10:35:58] !! B 실패 2: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:35:58] !! A 실패 2: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:35:58] !! D 실패 2: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:36:04] 보냄 A f7edd5c0-36b4-4958-a048-0bcfa1e63a3d
+[오후 10:36:04] 보냄 D 543765db-ebb6-45f2-89c5-4f307f82c466
+[오후 10:36:04] 보냄 B ccac10a3-3143-481b-bf4a-e29fb476ad66
+[오후 10:36:27] !! D 실패 3: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:36:27] !! A 실패 3: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:36:27] !! B 실패 3: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 10:36:41] 받음 C
+[오후 10:36:41] 끝 — 1 / 4

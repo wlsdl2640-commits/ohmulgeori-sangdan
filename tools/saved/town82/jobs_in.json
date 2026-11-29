@@ -1,0 +1,54 @@
+[
+ {
+  "key": "A",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Grotben, a frontier village carved into a huge earthen cliff at the mouth of a giant ant tunnel: timber-framed houses built into the dirt wall, wooden scaffolds and ladders, mushroom drying racks, glowing lanterns on poles, a supply depot with stacked crates and sacks, the giant round ant tunnel entrance in the background closed by a sturdy wooden gate. Side-scrolling 2D game background, wide panorama, detailed 16-bit pixel art in the same art style, palette mood and lighting as the reference ant nest cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. A flat walkable dirt ground strip along the whole bottom fifth for characters to stand on. Safe, peaceful frontier settlement mood, warm lantern light. No people, no characters, no creatures, no text, no letters, no signs with writing, no crosses.",
+   "width": 528,
+   "height": 224,
+   "no_background": false,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 8200
+  }
+ },
+ {
+  "key": "B",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Grotben, an underground mushroom-gatherers' village inside a vast earthen cavern near an ant nest: small houses made of packed clay and hollowed giant mushroom caps, tidy mushroom garden beds, little wooden bridges, warm lamplight in round windows, glowing blue-green mushrooms, ant tunnel openings high in the earthen walls. Side-scrolling 2D game background, wide panorama, detailed 16-bit pixel art in the same art style, palette mood and lighting as the reference ant nest cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. A flat walkable dirt ground strip along the whole bottom fifth for characters to stand on. Safe, peaceful frontier settlement mood, warm lantern light. No people, no characters, no creatures, no text, no letters, no signs with writing, no crosses.",
+   "width": 528,
+   "height": 224,
+   "no_background": false,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 8201
+  }
+ },
+ {
+  "key": "C",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Grotben, a fortified frontier outpost at the entrance of a giant ant nest: palisade of sharpened logs reinforced with huge ant carapace plates, a wooden watchtower, a guild supply tent, a tall beacon pole topped with a glowing amber crystal, small mushroom gatherers' huts, the dark ant nest tunnel mouth on the right. Side-scrolling 2D game background, wide panorama, detailed 16-bit pixel art in the same art style, palette mood and lighting as the reference ant nest cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. A flat walkable dirt ground strip along the whole bottom fifth for characters to stand on. Safe, peaceful frontier settlement mood, warm lantern light. No people, no characters, no creatures, no text, no letters, no signs with writing, no crosses.",
+   "width": 528,
+   "height": 224,
+   "no_background": false,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 8202
+  }
+ },
+ {
+  "key": "D",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Grotben, a cozy village on terraced dirt ledges around a huge round burrow hole, rope lifts and pulley cranes, hanging lanterns on ropes, small merchant stalls with awnings, giant mushrooms forming a canopy overhead, roots hanging from the earthen ceiling, evening glow. Side-scrolling 2D game background, wide panorama, detailed 16-bit pixel art in the same art style, palette mood and lighting as the reference ant nest cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. A flat walkable dirt ground strip along the whole bottom fifth for characters to stand on. Safe, peaceful frontier settlement mood, warm lantern light. No people, no characters, no creatures, no text, no letters, no signs with writing, no crosses.",
+   "width": 528,
+   "height": 224,
+   "no_background": false,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 8203
+  }
+ }
+]
