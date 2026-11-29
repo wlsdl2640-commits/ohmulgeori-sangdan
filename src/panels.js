@@ -1098,10 +1098,10 @@ function ledgerChartURL(rows) {
     const x = left + i * bw, hi = Math.round(r.inc / mx * 70), ho = Math.round(r.out / mx * 70);
     R(g, x + 2, base - hi, Math.max(2, Math.floor(bw / 2) - 2), hi, r.now ? '#9ad8a0' : '#7bd36a');
     R(g, x + 2 + Math.floor(bw / 2), base - ho, Math.max(2, Math.floor(bw / 2) - 3), ho, r.now ? '#f08a8a' : '#e0503f');
-    const p = dateParts(r.day * DAY_SEC); g.fillStyle = '#747d8e'; g.font = '9px sans-serif'; g.fillText(`${p.d}`, x + 3, H - 6);
+    const p = dateParts(r.day * DAY_SEC); g.fillStyle = '#747d8e'; g.font = '12px Galmuri11, sans-serif'; g.fillText(`${p.d}`, x + 3, H - 6);
   });
   R(g, left, base, W - left - 4, 1, '#46526a');
-  g.fillStyle = '#747d8e'; g.font = '9px sans-serif'; g.fillText(fmt(mx), 2, 24); g.fillText('0', 6, base + 3);
+  g.fillStyle = '#747d8e'; g.font = '12px Galmuri11, sans-serif'; g.fillText(fmt(mx), 2, 24); g.fillText('0', 6, base + 3);
   return cv.toDataURL();
 }
 function ledgerBox() {

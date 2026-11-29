@@ -52,11 +52,12 @@ def subset_font(path):
     return buf.getvalue()
 
 faces = ''
-for file, weight in [('Galmuri11.woff2', 400), ('Galmuri11-Bold.woff2', 700)]:
+# 라비린토스 폰트 키트: 12px 줄 = 갈무리11(보통 · 굵게) · 15px 줄 = 갈무리14
+for file, fam, weight in [('Galmuri11.woff2', 'Galmuri11', 400), ('Galmuri11-Bold.woff2', 'Galmuri11', 700), ('Galmuri14.woff2', 'Galmuri14', 400)]:
     data = subset_font(FONTS / file)
     print(f'{file}: {len(data) // 1024} KB')
-    faces += ('@font-face{font-family:"Galmuri11";font-weight:%d;font-style:normal;font-display:swap;'
-              'src:url(data:font/woff2;base64,%s) format("woff2")}\n' % (weight, base64.b64encode(data).decode()))
+    faces += ('@font-face{font-family:"%s";font-weight:%d;font-style:normal;font-display:swap;'
+              'src:url(data:font/woff2;base64,%s) format("woff2")}\n' % (fam, weight, base64.b64encode(data).decode()))
 
 style = '<style>\n' + faces + css + '\n</style>'
 body = markup + '\n<script>\n' + script + '\n</script>\n'

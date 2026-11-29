@@ -243,10 +243,10 @@ PANELS.assoc = () => {
 #talk82 .tk-art{position:absolute;left:-30%;top:0;width:160%;height:auto;image-rendering:pixelated}
 #talk82 .tk-art.mir{transform:scaleX(-1)}
 #talk82 .tk-box{background:#f1e2c0;color:#3a2614;border-top:4px solid #8a5a2a;border-bottom:4px solid #8a5a2a;padding:12px max(18px,env(safe-area-inset-left)) 14px;min-height:96px;display:grid;gap:6px;box-shadow:0 -3px 0 #5a3a1a}
-#talk82 .tk-name{font-weight:700;font-size:15px;color:#7a2a14}
+#talk82 .tk-name{font-weight:700;font-size:15px;font-family:var(--font15);color:#7a2a14}
 #talk82 .tk-name.r{text-align:right}
-#talk82 .tk-txt{font-size:16px;line-height:1.6}
-#talk82 .tk-foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#7a5a3a}
+#talk82 .tk-txt{font-size:15px;font-family:var(--font15);line-height:1.6}
+#talk82 .tk-foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#7a5a3a}
 #talk82 .tk-pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ov-b.talk{background:#8a2a14;color:#fff4d0;cursor:pointer}
 .card.chr .chr-art{width:96px;height:auto;image-rendering:pixelated;margin-right:10px;align-self:flex-start}

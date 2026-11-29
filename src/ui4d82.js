@@ -61,7 +61,7 @@ ACT.ui4go = d => { UI.expTab = +d.id || d.id; UI.ui4g = 'now'; const p = findP(U
 (function () {
   if (typeof document === 'undefined' || !document.head) return;
   const st = document.createElement('style'); st.textContent = `
-.ui4wait{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;margin-bottom:6px;background:#5a2414;color:#ffe8b0;border:2px solid #c8783a;border-radius:4px;font-size:13px}
+.ui4wait{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;margin-bottom:6px;background:#5a2414;color:#ffe8b0;border:2px solid #c8783a;border-radius:4px;font-size:12px}
 .tabs.ui4t{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0}
 .ui4two{display:grid;grid-template-columns:1fr;gap:10px}
 .ui4two .ui4det{display:none}.ui4two.det .ui4list{display:none}.ui4two.det .ui4det{display:block}
@@ -69,7 +69,7 @@ ACT.ui4go = d => { UI.expTab = +d.id || d.id; UI.ui4g = 'now'; const p = findP(U
 .ui4p.on{border-color:#e8b84a;background:#3a2a1a}.ui4p.wait{box-shadow:inset 4px 0 0 #c8402a}
 .ui4p .n{font-weight:700}.ui4p .n i{color:#ff7a5a;font-style:normal}.ui4p .s{font-size:12px;opacity:.85}
 .ui4p .hpb{height:5px;background:#1a1410;border-radius:2px;overflow:hidden}.ui4p .hpb i{display:block;height:100%;background:#5ac85a}
-details.ui4c>summary{cursor:pointer;font-size:15px;padding:4px 0}
+details.ui4c>summary{cursor:pointer;font-size:15px;font-family:var(--font15);padding:4px 0}
 body.ui4w .win{width:min(1100px,78%)!important}
 body.ui4w .ui4two{grid-template-columns:minmax(220px,30%) 1fr}
 body.ui4w .ui4two .ui4list,body.ui4w .ui4two .ui4det{display:block}
@@ -99,7 +99,7 @@ advCard = function (a) {   // eslint-disable-line no-func-assign
   if (typeof document === 'undefined' || !document.head) return;
   const st = document.createElement('style'); st.textContent = `
 .ui4tile .por{width:64px;height:64px}.ui4tile .bar{width:100%}.ui4tile .eqs{justify-content:center}
-.ui4row{display:grid;grid-template-columns:36px minmax(90px,1.3fr) 1fr auto 1fr 90px;align-items:center;gap:8px;width:100%;padding:4px 8px;margin-bottom:3px;background:#2a2018;border:1px solid #6a4428;border-radius:3px;color:#f2dca4;text-align:left;cursor:pointer;font-size:13px}
+.ui4row{display:grid;grid-template-columns:36px minmax(90px,1.3fr) 1fr auto 1fr 90px;align-items:center;gap:8px;width:100%;padding:4px 8px;margin-bottom:3px;background:#2a2018;border:1px solid #6a4428;border-radius:3px;color:#f2dca4;text-align:left;cursor:pointer;font-size:12px}
 .ui4row .por{width:32px;height:32px}.ui4row .n{font-weight:700}.ui4row .b{display:grid;gap:2px}
 .ui4adv .eqs{margin-top:3px}`;
   document.head.appendChild(st);

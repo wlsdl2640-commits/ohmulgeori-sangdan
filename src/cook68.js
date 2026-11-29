@@ -155,7 +155,7 @@ function ckDraw(now) {
   if (fx) {
     let html = '';
     for (const a of CKV.anims) { const e = now - a.t0 - (a.type === 'plop' ? CK_T.pop + CK_T.hang + CK_T.fall : 0); if (e >= 0 && e < 0.62) html += `<div class="ckpop" style="left:${(cx + a.dx) * sc}px;top:${((a.type === 'plop' ? 34 : 30) - e * 22) * sc}px;opacity:${e > 0.4 ? 1 - (e - 0.4) / 0.22 : 1}">${a.type === 'plop' ? '퐁당!' : '쏙!'}</div>`; }
-    if (cooking) html += `<div class="ckpop" style="left:${cx * sc}px;top:${(26 - ((now - CKV.cook.t0) % 0.5) * 6) * sc}px;font-size:15px">보글보글…</div>`;
+    if (cooking) html += `<div class="ckpop" style="left:${cx * sc}px;top:${(26 - ((now - CKV.cook.t0) % 0.5) * 6) * sc}px;font-size:15px;font-family:var(--font15)">보글보글…</div>`;
     if (html !== fx.dataset.h) { fx.innerHTML = html; fx.dataset.h = html; }
   }
   let fly = document.getElementById('ck-fly');

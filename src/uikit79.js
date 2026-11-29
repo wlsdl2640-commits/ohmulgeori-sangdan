@@ -37,10 +37,10 @@ const TITLE79_CSS = (() => {
   .t-bg.px { image-rendering: pixelated; object-fit: cover; object-position: 50% 100%; }
   .t-logo.img .game-sub, .t-logo.img .game-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .t-logo.img .t-logo-img { display: block; width: min(62vw, 260px); margin: 0 auto; }
-  .t-main .credit { grid-row: 3; text-align: center; font-size: 9px; opacity: .7; }
+  .t-main .credit { grid-row: 3; text-align: center; font-size: 12px; opacity: .7; }
   .t-menu { grid-template-columns: 1fr 1fr; width: min(74vw, 290px); gap: 6px; margin-bottom: 0; }
-  .t-menu .tbtn.main { grid-column: 1 / -1; font-size: 18px; height: 48px; }
-  .t-menu .tbtn:not(.main) { font-size: 13px; height: 40px; }
+  .t-menu .tbtn.main { grid-column: 1 / -1; font-size: 15px; font-family: var(--font15); height: 48px; }
+  .t-menu .tbtn:not(.main) { font-size: 12px; height: 40px; }
 }`; })();
 (() => { const st = document.createElement('style'); st.id = 'title79'; st.textContent = TITLE79_CSS; document.head.appendChild(st); })();
 function title79Art() {

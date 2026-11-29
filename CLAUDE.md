@@ -1570,3 +1570,12 @@
 - **자동 판매 설정**(`src/autosell82.js`): 창고 창 위 「⚙ 자동 판매 설정」 → `autoSellBox`(UI.invSet — 모든 부속품 자동 판매 S.autoSellAll · 협회 의뢰 몫 남기기 S.autoSellReq · 물건마다 켬/끔(S.autoSellNo) · 남길 수 ±5 · 지금 돌아오면 팔릴 수 · 값). econ.js `autoSellRun`을 덮어씀(`autoSellPlan`) — 돌아오면 모험가 협회에 판다.
 - 확인 `scratchpad/ui79/talk82.mjs`(자동 판매 · 만남 멈춤 · 대화 · 단계 · 인물 탭 · 파티 퀘스트 칸) — 오류 0.
 - **UI 4단계 시안 — 파티 창**(`src/ui4d82.js`, 게임에는 꺼 둠 · window.UI4D = 'A' | 'B' | 'C'일 때만 PANELS.exp를 새로 그림 · body.ui4w = 창 넓히기): 지금 파티 카드(`_partyCard82`)를 묶음으로 나눔(`ui4Split` — 현황 · 개입 / 편성 · 출발 / 방침 · 비콘, 원정 중이면 편성은 안내만) · 위쪽 결정 대기 띠 `ui4Wait`(던전 입구 · 이야기) · A 세 묶음 탭 · B 왼쪽 파티 목록(`ui4Summary` — 위치 · HP 막대 · 짐 · 대기 표시) + 오른쪽 탭(좁으면 목록 → 상세) · C 한 화면 + 접기. 찍기 `scratchpad/ui79/ui4.mjs <m|pc>`(모바일 가로 844×390 · 컴퓨터 1366×768). 첫 길드원 이름도 루카스 브란트 · 엘리너 하퍼 · 보리스 크레인으로(예전 브람 · 리네 · 도르). **길드원 창 목록 시안**: window.UI4D_ADV = A 간결 카드(스킬 나열 · 능력치 뺌 — 성까지 이름 · 직업 Lv · 자격증 · 차수 · 상태 · HP · MP · 장비 칸) · B 카드 격자(좁으면 2칸 · 넓으면 4칸, .ui4grid — 패널 안쪽이 한 칸 그리드라 감싸야 흐름) · C 표 한 줄. 찍기 `scratchpad/ui79/ui4adv.mjs <m|pc>`.
+
+## 라비린토스 폰트 키트 적용 (빌드 69, 11-30 대표님 「우리가만든 라빈린토스 폰트 키트로 작업할 거니까 폰트부터 완성해봐」)
+- 키트 원본 `tools/saved/labyrinth_font_kit/`(README — 12px 갈무리11 · 15px 갈무리14만 · 색 9종 · B2 숫자 그림 · 도장). 그 전에는 키트가 게임에 하나도 안 들어가 있었고 글자 크기가 9 ~ 50px로 섞여 점이 번졌다.
+- 글꼴: `fonts/Galmuri14.woff2`를 더해 build.py가 갈무리11(보통 · 굵게) · 갈무리14 셋을 넣는다(쓰인 글자 + 한글 2,350자로 줄임, 갈무리14 161KB). style.css `--font15`(갈무리14) · body 12px · line-height 18px · `-webkit-font-smoothing: none` · `font-kerning: none` · `font-synthesis: none`(갈무리14는 굵게 파일이 없어 합성 굵게를 끔).
+- 크기 맞추기 `tools/font83_apply.py`(style.css + data- 아닌 src/*.js의 font-size · letter-spacing — 다시 돌려도 같음): 14px 이하 → 12px · 15 ~ 20px → 15px 갈무리14 · 22 ~ 24px → 24px(갈무리11 ×2) · 42 ~ 50 → 45px 갈무리14(×3) · em 자간 → 정수 px. **새 CSS를 쓸 때도 12 · 15px(과 그 정수배)만 쓴다.**
+- 손으로 고친 것: 창 제목(.win-h h2)은 12px 굵게(리본이 UI 키트마다 금 · 나무라 얇은 15px가 묻힘) · 첫 화면 게임 이름 48px 굵게(갈무리11 ×4) · 첫 화면 단추(.tbtn) 12px 굵게 · 요리 숫자(.ckpop) · 화면 글자(.scrfx-t) 24px · 장부 그래프 캔버스 글자 12px 갈무리11 · 원정대 탭 작은 글은 두 줄로(말줄임 없앰). 15px 갈무리14로 올린 제목: 카드 제목 .h · 파티 탭 이름 · 영웅 창 직업 이름표 · 대화 상자 · 도감 이름 · 대장간 이름.
+- 키트 색: style.css 끝에 `.c-gold` · `.c-ivory` · `.c-silver` · `.c-bronze` · `.c-white` · `.c-crimson` · `.c-prism`(줄마다 같은 세로 그라데이션 + 1px 그림자 — 키트 CSS와 같은 값). 지금 게임에 붙인 곳은 어두운 카드 제목(.card .h = 상아)뿐 — 금 · 베이지 판 위 글자에는 쓰지 않는다(묻힌다).
+- 아직: B2 숫자 그림(UI 숫자 · 데미지 숫자 — 전투 숫자는 아직 3×5 점 글자 drawNum, 「면역」 · 「약점」 같은 한글은 drawNum에 글자가 없어 안 보인다) · 강화 도장 · 다른 색 자리.
+- 찍기: 세션 작업 폴더 `ui79/font83.mjs <m|pc> <before|after>`(첫 화면 + 창 아홉).

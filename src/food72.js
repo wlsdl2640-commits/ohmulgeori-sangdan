@@ -133,5 +133,5 @@ STORY.kitchen = [
    첫 화면 단추 아래에 시험 구간을 한 줄로 적는다. 땅 · 직업 · 전직 · 저장 열쇠 막기는 core.js(isUnlocked · LAB_IDS · makeAdv) · map.js(labTiers) · econ.js(promoWhy · SAVE_KEY). */
 if (TEST_SCOPE && typeof document !== 'undefined') {
   const host = document.getElementById('t-main');
-  if (host) { const d = document.createElement('div'); d.id = 't-scope'; d.style.cssText = 'margin-top:10px;padding:6px 10px;font-size:11px;line-height:1.5;color:#f4e6c0;background:rgba(20,12,6,.72);border:1px solid #8a6a3a;border-radius:6px;text-align:center;max-width:300px'; d.textContent = `시험판${BUILD_NO ? ` (빌드 ${BUILD_NO})` : ''} · ${TEST_SCOPE.label} · 저장은 시험판 전용`; host.appendChild(d); }
+  if (host) { const d = document.createElement('div'); d.id = 't-scope'; d.style.cssText = 'margin-top:10px;padding:6px 10px;font-size:12px;line-height:1.5;color:#f4e6c0;background:rgba(20,12,6,.72);border:1px solid #8a6a3a;border-radius:6px;text-align:center;max-width:300px'; d.textContent = `시험판${BUILD_NO ? ` (빌드 ${BUILD_NO})` : ''} · ${TEST_SCOPE.label} · 저장은 시험판 전용`; host.appendChild(d); }
 }
