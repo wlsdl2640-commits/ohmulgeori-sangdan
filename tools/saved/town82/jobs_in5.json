@@ -1,0 +1,41 @@
+[
+ {
+  "key": "B1",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "a small cave village of round clay cottages whose roofs are shaped like large mushroom caps, tidy garden beds of mushrooms, little wooden bridges over a stream, warm lamplight in round windows, soft blue-green glowing mushrooms, round tunnel openings high in the earthen walls. Side-scrolling 2D game background, wide panorama, detailed 16-bit pixel art in the same art style, palette mood and lighting as the reference cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. A flat walkable dirt path along the whole bottom fifth. Peaceful frontier settlement, warm lantern light. Empty scene without any figures or writing.",
+   "width": 456,
+   "height": 256,
+   "no_background": false,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 9300
+  }
+ },
+ {
+  "key": "B2",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "a cozy underground hamlet: round cottages with domed red-and-cream mushroom-style roofs, wooden fences around mushroom gardens, hanging lanterns, a small well, a stone path, earthen cavern walls with roots and glowing fungi. Side-scrolling 2D game background, wide panorama, detailed 16-bit pixel art in the same art style, palette mood and lighting as the reference cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. A flat walkable dirt path along the whole bottom fifth. Peaceful frontier settlement, warm lantern light. Empty scene without any figures or writing.",
+   "width": 456,
+   "height": 256,
+   "no_background": false,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 9307
+  }
+ },
+ {
+  "key": "B3",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "a quiet village inside a huge earthen cave where houses are built beneath giant mushrooms, wooden stairs and porches, drying racks, lanterns, a market cart, glowing teal mushrooms on the walls. Side-scrolling 2D game background, wide panorama, detailed 16-bit pixel art in the same art style, palette mood and lighting as the reference cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. A flat walkable dirt path along the whole bottom fifth. Peaceful frontier settlement, warm lantern light. Empty scene without any figures or writing.",
+   "width": 456,
+   "height": 256,
+   "no_background": false,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 9314
+  }
+ }
+]
