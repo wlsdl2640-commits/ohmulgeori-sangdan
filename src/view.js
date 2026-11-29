@@ -1086,8 +1086,10 @@ function events(e, pos, t, team, p) {
       else if (s && !mot && (s.kind === 'mdmg' || s.kind === 'heal' || s.kind === 'regen')) V.atk['a' + x.s] = t;
       const c81 = cast && aq ? fx81Of(ma, x.id) : null;   // 빌드 81: 강화 · 치유 · 보호막의 픽셀랩 효과 (쓴 사람 자리)
       if (cast && aq && hud82Of(ma, x.id)) hud82Push(x.id, x.s, t + 0.2);   // 빌드 82: 버프 스킬 머리 위 아이콘
+      const wr82 = cast && aq && typeof WRAP82 !== 'undefined' && WRAP82[x.id];   // 빌드 82: 몸 감싸는 빛 (파티 강화면 동료도)
+      if (wr82) { wrap82Push(x.id, x.s, t + 0.15); if (s.tgt === 'party') team.forEach(m => { if (!m.down && m.id !== x.s) wrap82Push(x.id, m.id, t + 0.3); }); }
       if (c81 && c81.D.mode === 'self') fx81Push(c81, x.s, t + 0.35, 0, null, null, null, V.dir || 1);
-      else if (cast && sk && sk.cast && aq) V.fx.push({ k: 'skc', id: x.id, x: aq[0], y: aq[1], z: zAt(aq[1]), dir: V.dir || 1, t0: t, d: 1.6, tg: sk.party ? team.filter(m => !m.down && m.id !== x.s).map(m => at('a' + m.id)).filter(Boolean).map(q => [q[0], q[1], zAt(q[1])]) : [] });
+      else if (cast && sk && sk.cast && aq && !wr82) V.fx.push({ k: 'skc', id: x.id, x: aq[0], y: aq[1], z: zAt(aq[1]), dir: V.dir || 1, t0: t, d: 1.6, tg: sk.party ? team.filter(m => !m.down && m.id !== x.s).map(m => at('a' + m.id)).filter(Boolean).map(q => [q[0], q[1], zAt(q[1])]) : [] });
     } else if (x.type === 'buff') {
       const s = SKILLS[x.id], col = x.pet ? BUFF_C[x.pet === 'song' ? 'atk' : 'def'] : s && s.kind === 'taunt' ? '#ff5a4a' : BUFF_C[s && s.stat] || '#e8e2d0';
       if (x.pet) { const pq = at('a' + x.s); if (pq) callout(pq[0], pq[1] - 18, PET_ACT_NAME[x.pet] + '!', 'buff'); }

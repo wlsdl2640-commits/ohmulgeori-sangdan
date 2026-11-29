@@ -48,8 +48,8 @@ function drawAdv(ctx, a, t, o = {}) {
   const [pose, fr] = advPoseOf(t, o), rs = rideOn(a, pose, o) ? rideComp(a, pose, fr, !!o.side) : null;
   const hs = !rs && hdWarOn(a) ? hdWarSpr(a, pose, fr, t, o) : null;   // 빌드 70: 전사 1차 리마스터 장 (hd70.js — 동작 13가지 × 16장)
   const s = hs || rs || (o.side ? pxsAdvSprite(a, pose, fr) : pxAdvSprite(a, pose, fr)), z = hs ? 1.5 * (o.hk || 1) : o.z || 1, lift = rs ? rs.lift : 0;   // 리마스터 그림은 늘 1.5배 (깊이 배율로 늘리지 않는다): 그림 자료가 hs 1.5라 그림 한 칸 = 논리 1칸 = 화면 2픽셀 (11-20 「40으로 하자」 — 초상은 ui.js가 hdBust로 따로 그린다)
-  if (z === 1 && !lift) { pxBlit(ctx, s); return; }
-  ctx.save(); ctx.scale(z, z); if (lift) ctx.translate(0, -lift); pxBlit(ctx, s); ctx.restore();
+  if (z === 1 && !lift) { pxBlit(ctx, s); if (hs && typeof wrap82Draw === 'function') wrap82Draw(ctx, a, hs, t); return; }
+  ctx.save(); ctx.scale(z, z); if (lift) ctx.translate(0, -lift); pxBlit(ctx, s); if (hs && typeof wrap82Draw === 'function') wrap82Draw(ctx, a, hs, t); ctx.restore();   // 빌드 82: 몸 감싸는 빛 (fx81.js)
 }
 function drawAdvHi(ctx, a, t, o = {}) { drawAdv(ctx, a, t, o); }
 
