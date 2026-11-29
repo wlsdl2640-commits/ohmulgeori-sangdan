@@ -17,6 +17,8 @@ for (const k of ['A', 'B', 'C']) {
   if (typeof CY82_WALK !== 'undefined') HD_BG_WALK[id] = CY82_WALK[id];
 }
 
+if (typeof FO82_WALK !== 'undefined') Object.assign(HD_BG_WALK, FO82_WALK);   // 숲 풍경 넷: 흙길을 넓힌 땅 (data-fo82.js — 11-29 대표님 3/6 「A」)
+
 // 그 칸의 풍경 id
 function fieldBgId(F, e, st) {
   if (e.area === 'dungeon') return F.dungeon.bg;

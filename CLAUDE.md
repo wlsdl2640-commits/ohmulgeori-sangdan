@@ -1518,4 +1518,5 @@
 - 확인(시험 묶음 아님): 세션 작업 폴더 `scratchpad/ui79/cy82.mjs`(MODE walk = 2-7 끝 ~ 2-8 처음 걸음마다 · fight = 2-3 · 10 · 17 싸움 · pip = 작은 창) — 오류 0.
 - **쏘는 몬스터는 멈춰서 쏜다**(11-29 대표님 「A 멈춰서 쏘기인데, 거리가 너무 멀다 싶으면 다시 앞으로 조금 걸어옴」): canyon82.js `foeRanged(f)`(동작 갈래 fx.atk.p가 있거나 MONS.ranged — 허수아비 무리 · 점박이 버섯 · 에테르 반딧불 · 빛가루 나방 · 에테르 버섯 장로 · 만드라고라 · 고블린 궁수) · `RNG_FAR` 118 · `RNG_NEAR` 96 — view.js fieldScene 싸움 걸음: 노리는 길드원과 가로 거리가 RNG_FAR를 넘으면 걸어와 RNG_NEAR에서 멈춤(`mv.rng` — 사이에서는 그대로), 근접 길드원이 붙어도 제자리.
 - 같이 고친 것: 싸움 첫 장에 몬스터 · 길드원의 걸음 자리(mv.cur)가 없으면 목표 자리로 바로 옮겨져 몬스터가 순간 이동했다 → 나온 자리부터 걷는다. 확인 세션 작업 폴더 `scratchpad/ui79/rng82.mjs`(평원 1-20 허수아비).
+- **숲 풍경 넷의 흙길 넓힘**(11-29 대표님 3/6 「A」): 원시림 · 깊은 숲 · 세계수 밑동 · 뿌리굴의 땅 겹(gr)을 data-hd70.js에서 꺼내 길 가운데에 52줄을 끼워 픽셀랩으로 그림(`tools/saved/plx82/forest_layers/` extend82.py — 조각 일곱 + 이음 여섯, 협곡에서 배운 그대로 한 번에) → `export_fo82.py <src/data-fo82.js>`(gr 그림을 바꾸고 back · mid · gr를 26칸 올림 · `FO82_WALK` 걸을 땅 띠 — canyon82.js가 HD_BG_WALK에 넣는다). build.py에서 data-cy82 다음(hd80.js hdLoad 앞). 그림은 255색 팔레트 PNG로(RGBA 그대로면 네 배 — data-cy82.js도 같이 줄임 438 → 155KB).
 

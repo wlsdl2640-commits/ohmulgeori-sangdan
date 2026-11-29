@@ -15,7 +15,7 @@ CUT = {'A': 166, 'B': 130, 'C': 138}        # 땅 겹이 시작하는 줄 (수�
 WALK = {'A': [134, 186], 'B': [130, 186], 'C': [132, 186]}
 BAY = np.array([0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]).reshape(4, 4)
 def url(im):
-    b = io.BytesIO(); im.save(b, 'PNG', optimize=True); return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()
+    b = io.BytesIO(); im.quantize(colors=255, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(b, 'PNG', optimize=True); return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()   # 255색 팔레트 (원래 그림처럼 — RGBA 그대로면 네 배 크다)
 D, WK = {}, {}
 for v in 'ABC':
     ext = np.array(Image.open(os.path.join(H, f'ext_{v}.png')).convert('RGBA')); Hx = ext.shape[0]
