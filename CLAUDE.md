@@ -1569,3 +1569,4 @@
   - 원정대 파티 카드 아래 `sqPartyBox`(받은 퀘스트 · 받기 · 놓기 · 자동 수락) · 협회 창 탭 「인물」 `charBox`(전신 일러스트 · 소개 · 호감도 ♥ 3칸 · 퀘스트 · 지난 대화 다시 보기 ACT talkre).
 - **자동 판매 설정**(`src/autosell82.js`): 창고 창 위 「⚙ 자동 판매 설정」 → `autoSellBox`(UI.invSet — 모든 부속품 자동 판매 S.autoSellAll · 협회 의뢰 몫 남기기 S.autoSellReq · 물건마다 켬/끔(S.autoSellNo) · 남길 수 ±5 · 지금 돌아오면 팔릴 수 · 값). econ.js `autoSellRun`을 덮어씀(`autoSellPlan`) — 돌아오면 모험가 협회에 판다.
 - 확인 `scratchpad/ui79/talk82.mjs`(자동 판매 · 만남 멈춤 · 대화 · 단계 · 인물 탭 · 파티 퀘스트 칸) — 오류 0.
+- **UI 4단계 시안 — 파티 창**(`src/ui4d82.js`, 게임에는 꺼 둠 · window.UI4D = 'A' | 'B' | 'C'일 때만 PANELS.exp를 새로 그림 · body.ui4w = 창 넓히기): 지금 파티 카드(`_partyCard82`)를 묶음으로 나눔(`ui4Split` — 현황 · 개입 / 편성 · 출발 / 방침 · 비콘, 원정 중이면 편성은 안내만) · 위쪽 결정 대기 띠 `ui4Wait`(던전 입구 · 이야기) · A 세 묶음 탭 · B 왼쪽 파티 목록(`ui4Summary` — 위치 · HP 막대 · 짐 · 대기 표시) + 오른쪽 탭(좁으면 목록 → 상세) · C 한 화면 + 접기. 찍기 `scratchpad/ui79/ui4.mjs <m|pc>`(모바일 가로 844×390 · 컴퓨터 1366×768). 첫 길드원 이름도 루카스 브란트 · 엘리너 하퍼 · 보리스 크레인으로(예전 브람 · 리네 · 도르).

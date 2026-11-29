@@ -38,9 +38,9 @@ function starterGear(a) { a.eq.weapon = makeGear(weaponOf(a.cls, 0), 0, 0); cons
 function assocOpen() { for (const id of ASSOC_BLD) if ((S.bld[id] || 0) < BUILDINGS[id].max) { const was = S.bld[id] || 0; S.bld[id] = BUILDINGS[id].max; if (id === 'temple' && !was && !S.bless) blessRoll(); } }   // 협회 시설을 모두 연다 (새 게임 · 불러올 때마다)
 function newGame(company) {
   S = blankState(company); assocOpen();
-  const w = makeAdv({ cls: 'warrior', name: '브람', bio: '라비린토스에서 나고 자란 덩치. 당신의 첫 길드원이다.' });
-  const ar = makeAdv({ cls: 'archer', name: '리네', bio: '평원 마을에서 올라온 궁수. 빚을 갚을 때까지 일하기로 했다.' });
-  const cl = makeAdv({ cls: 'porter', name: '도르', bio: '부두에서 짐을 나르던 짐꾼. 갈무리 솜씨가 좋다.' });   // 빌드 72 (11-21 11:30): 처음 파티는 전사 · 궁수 · 짐꾼 (갈무리에 짐꾼이 있어야 해서)
+  const w = makeAdv({ cls: 'warrior', name: '루카스', bio: '라비린토스에서 나고 자란 덩치. 당신의 첫 길드원이다.' }); w.sur = '브란트';   // 빌드 82: 첫 길드원도 진짜 이름처럼 (11-29 밤 대표님 — 예전 브람 · 리네 · 도르)
+  const ar = makeAdv({ cls: 'archer', name: '엘리너', bio: '평원 마을에서 올라온 궁수. 빚을 갚을 때까지 일하기로 했다.' }); ar.sur = '하퍼';
+  const cl = makeAdv({ cls: 'porter', name: '보리스', bio: '부두에서 짐을 나르던 짐꾼. 갈무리 솜씨가 좋다.' }); cl.sur = '크레인';   // 빌드 72 (11-21 11:30): 처음 파티는 전사 · 궁수 · 짐꾼 (갈무리에 짐꾼이 있어야 해서)
   [w, ar, cl].forEach(starterGear);
   S.advs.push(w, ar, cl);
   S.parties.push(newParty('1팀', [w.id, ar.id, cl.id]));
