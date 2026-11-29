@@ -70,7 +70,7 @@
 - 전투 통계: core.js `ev()`가 `bstat(e, who, k, v, sid)`로 `e.stats[who] = {dealt, taken, healed, kills, sk}`를 쌓는다. 출처는 hit 사건의 `sid`(스킬 id) 또는 `b`(basic)/`ctr`/`pet`/`k:'pet'`(companion)/`dot`; 지속 피해·상태이상 틱은 `by/sid`를 들고 다닌다(f.dot.by, f.sta[k].by, inflictFoe의 by/sid 인자). 처치는 `e.lastHit[uid]`. 그리기는 skillinfo.js `bstatRows(stats, names)`; 전투 창 `#bw-stats`(V.bstats, renderBattle이 `box.dataset.h`로 기록/통계를 바꿔 그린다), 원정대 카드는 `p.last.stats/names`(arrive가 넣는다).
 - 업적 `src/achv.js`: `ACHV`(id·cat·need·get()·rw{gold,fame,item}), `achvTick()`(arrive·onNewDay·panels 클릭 핸들러에서 부른다), `S.achv[id] = 날짜+1`, PANELS.achv, 상단 창 subBtn('achv'). 카운터 `S.stats.bosses`(kill)·`S.stats.raids`(stepRaid)·`S.stats.waves`(waveEnd).
 - 세트 효과(빌드 65에서 없앰): data-gear.js `SET_BONUS`·`setInfo(a)`·`setBonusText`; core.js derive가 `P`에 더했다. 재감정: `REAPPRAISE`, core.js `rollBonus(t, q)`(makeGear도 쓴다, ×0.8~1.3 무작위), econ.js `reappraiseWhy/reappraise`, 창고 장비 설명 ACT `reapp`.
-- 같은 이름 스킬: taunt '도전의 외침'(11-29까지 도발 1), provoke '결투 신청'(도발 2) — 11-29 대표님 「도발은 상태이상 · 효과로만, 스킬 이름에서 뺀다」, ar_cheer '관중의 응원', awk_cleric '신의 기적'. 새 스킬 이름은 `scratchpad/datamod2.js` 방식으로 겹침 확인.
+- 같은 이름 스킬: taunt '우렁찬 외침'(11-29까지 도발 1), provoke '결투 신청'(도발 2) — 11-29 대표님 「도발은 상태이상 · 효과로만, 스킬 이름에서 뺀다」, ar_cheer '관중의 응원', awk_cleric '신의 기적'. 새 스킬 이름은 `scratchpad/datamod2.js` 방식으로 겹침 확인.
 - 시험: `scratchpad/skills/sk2test.py`(논리), `scratchpad/skills/ui23.py`(화면·캡처).
 
 ## 의뢰 자동 전달·알림 넘기기 (빌드 24)

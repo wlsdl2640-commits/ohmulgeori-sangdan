@@ -122,7 +122,7 @@ const skillUpCost = (id, lv) => { const s = SKILLS[id], L = s.lv0 || s.lv; retur
 // haste: 강화 스킬이 함께 주는 공격 속도 배율, passive.spdPct/cdr: 공격 속도·스킬 재사용 감소 (빌드 69 밤부터 공격 속도 = 기본 공격 실행(휘둘러 맞히기까지)을 줄인다)
 const SKILLS = {
   bash:       { name: '강타',       cls: ['warrior'], lv: 1,  cost: { mp: 6 },    cd: 4,  kind: 'dmg',  mult: 1.8, tgt: 'front', desc: '앞의 적을 세게 내리친다.' },
-  taunt:      { name: '도전의 외침', cls: ['warrior'], lv: 5,  cost: { mp: 8 },    cd: 12, kind: 'taunt', dur: 6, desc: '거칠게 외쳐 6초 동안 모든 적을 도발한다 — 적이 자신만 노린다.' },
+  taunt:      { name: '우렁찬 외침', cls: ['warrior'], lv: 5,  cost: { mp: 8 },    cd: 12, kind: 'taunt', dur: 6, desc: '거칠게 외쳐 6초 동안 모든 적을 도발한다 — 적이 자신만 노린다.' },
   ironwall:   { name: '철벽',       cls: ['warrior'], lv: 10, cost: { mp: 12 },   cd: 16, kind: 'buff', stat: 'def', mult: 2, dur: 6, tgt: 'self', desc: '6초 동안 방어력이 두 배가 된다.' },
   sweep:      { name: '휩쓸기',     cls: ['warrior'], lv: 15, cost: { mp: 14 },   cd: 8,  kind: 'dmg',  mult: 1.1, tgt: 'all', desc: '모든 적을 베어 낸다.' },
   berserk:    { name: '광폭화',     cls: ['warrior'], lv: 22, cost: { hp: 0.15 }, cd: 20, kind: 'buff', stat: 'atk', mult: 1.6, haste: 1.25, dur: 8, tgt: 'self', desc: 'HP를 깎아 8초 동안 공격력과 공격 속도를 크게 올린다.' },
