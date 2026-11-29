@@ -122,7 +122,7 @@ const skillUpCost = (id, lv) => { const s = SKILLS[id], L = s.lv0 || s.lv; retur
 // haste: 강화 스킬이 함께 주는 공격 속도 배율, passive.spdPct/cdr: 공격 속도·스킬 재사용 감소 (빌드 69 밤부터 공격 속도 = 기본 공격 실행(휘둘러 맞히기까지)을 줄인다)
 const SKILLS = {
   bash:       { name: '강타',       cls: ['warrior'], lv: 1,  cost: { mp: 6 },    cd: 4,  kind: 'dmg',  mult: 1.8, tgt: 'front', desc: '앞의 적을 세게 내리친다.' },
-  taunt:      { name: '도발 1',     cls: ['warrior'], lv: 5,  cost: { mp: 8 },    cd: 12, kind: 'taunt', dur: 6, desc: '6초 동안 모든 적이 자신만 노리게 한다.' },
+  taunt:      { name: '도전의 외침', cls: ['warrior'], lv: 5,  cost: { mp: 8 },    cd: 12, kind: 'taunt', dur: 6, desc: '거칠게 외쳐 6초 동안 모든 적을 도발한다 — 적이 자신만 노린다.' },
   ironwall:   { name: '철벽',       cls: ['warrior'], lv: 10, cost: { mp: 12 },   cd: 16, kind: 'buff', stat: 'def', mult: 2, dur: 6, tgt: 'self', desc: '6초 동안 방어력이 두 배가 된다.' },
   sweep:      { name: '휩쓸기',     cls: ['warrior'], lv: 15, cost: { mp: 14 },   cd: 8,  kind: 'dmg',  mult: 1.1, tgt: 'all', desc: '모든 적을 베어 낸다.' },
   berserk:    { name: '광폭화',     cls: ['warrior'], lv: 22, cost: { hp: 0.15 }, cd: 20, kind: 'buff', stat: 'atk', mult: 1.6, haste: 1.25, dur: 8, tgt: 'self', desc: 'HP를 깎아 8초 동안 공격력과 공격 속도를 크게 올린다.' },
@@ -193,7 +193,7 @@ const SKILLS = {
   colosseum:   { name: '콜로세움', cls: ['champion'], lv: 95, own: 1, cost: { mp: 60 }, cd: 20, kind: 'dmg', mult: 4.0, crit: 0.3, tgt: 'all', desc: '경기장 전체를 휩쓰는 전설의 기술.' },
   // 기사 → 성기사 (탱커: 도발·엄호·받는 피해 감소·보호막)
   shieldbash:  { name: '방패 치기', cls: ['knight'], lv: 1, cost: { mp: 6 }, cd: 4, kind: 'dmg', mult: 1.6, tgt: 'front', sta: { k: 'stun', p: 0.15, d: 1.5, m: 0 }, desc: '방패로 앞의 적을 후려친다. 잠깐 기절시킬 수 있다.' },
-  provoke:     { name: '도발 2', cls: ['knight'], lv: 22, own: 1, cost: { mp: 10 }, cd: 10, kind: 'taunt', dur: 8, desc: '8초 동안 모든 적이 자신만 노리게 한다.' },
+  provoke:     { name: '결투 신청', cls: ['knight'], lv: 22, own: 1, cost: { mp: 10 }, cd: 10, kind: 'taunt', dur: 8, desc: '칼끝을 겨눠 결투를 청한다. 8초 동안 모든 적을 도발한다 — 적이 자신만 노린다.' },
   fortress:    { name: '요새', cls: ['knight'], lv: 28, own: 1, cost: { mp: 14 }, cd: 16, kind: 'buff', stat: 'def', mult: 2.2, dur: 10, tgt: 'self', desc: '10초 동안 방어력이 두 배 넘게 오른다.' },
   rally:       { name: '결집', cls: ['knight'], lv: 36, own: 1, cost: { mp: 18 }, cd: 18, kind: 'buff', stat: 'guard', add: 0.15, dur: 10, tgt: 'party', desc: '10초 동안 파티가 받는 피해가 15% 준다.' },
   lancecharge: { name: '돌격', cls: ['knight'], lv: 48, own: 1, cost: { mp: 24 }, cd: 12, kind: 'dmg', mult: 3.0, tgt: 'front', desc: '창을 꼬나쥐고 돌진한다.' },
