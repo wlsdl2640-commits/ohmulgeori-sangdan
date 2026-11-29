@@ -558,11 +558,14 @@ function fieldScene(w, t, p, e, lights, post, dark, bg) {
     const lo = lw0 !== undefined && lw0 !== did ? pxuLowOf(f.id, did) : null;   // 빌드 70: 문턱 여럿 (길드장 패턴) — 문턱마다 효과 lo.fx
     if (lo) V.fx.push({ k: 'skh', id: lo.fx || 'u:low:tear', x: x + 9 * z * dir, y: y - 13 * z, fy: y, h: 21 * z, t0: t, pre: 0, d: 1.2, big: 1, last: 1, dir: -dir, ax: x });
     if (fmo) post.push(g => fmotFx(g, f, fmo, x, y + jy, z, dir));
+    const em = f.emerge && fighting ? emerge82(V.em82 || (V.em82 = {}), f, t) : null, emW = eW(f) * z / ZE, emH = eH(f) * z / ZE;   // 빌드 82: 문지기 개미가 굴문에서 빠져나온다 (ant82.js)
+    if (em != null) post.push(g => emerge82Dirt(g, x, y, emW, emH, em, t, dir));
     draws.push({ y, f: g => {
       g.save(); g.translate(x + lg, y);
-      shadowAt(g, 0, 0, Math.min(46, eW(f) * 0.45 * z / ZE) * (jy < -6 ? 0.7 : 1));
+      if (em == null || em >= 1) shadowAt(g, 0, 0, Math.min(46, eW(f) * 0.45 * z / ZE) * (jy < -6 ? 0.7 : 1));
       if (jy) g.translate(0, jy);
       g.scale(-dir, 1);
+      if (em != null) { const ox = emerge82Draw(g, emW, emH, em, t); if (ox) g.translate(ox, 0); }
       FLASH = !f.giant && (V.flash['f' + f.uid] || 0) > t && (V.flash0['f' + f.uid] || 0) <= t ? '#ffffff' : null;   // 레이드 몬스터는 번쩍이지 않는다
       if (f.adv) drawAdv(g, f.adv, t, { hk: HK(), side: 1, z, ph: i * 0.5, atk: lg ? 1 : 0 });   // 투기장 상대: 길드원 옆모습
       else { const hl = PXU[did] && PXU[did].hitLook, h0 = V.flash0['f' + f.uid], dd = hl && h0 != null && t >= h0 && t < h0 + (PXU[did].hitT || 0.4) ? hl : did;   // 맞으면 잠깐 다른 모습 (빌드 53: 켈피는 물로 풀렸다 돌아온다)

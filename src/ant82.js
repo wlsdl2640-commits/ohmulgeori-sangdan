@@ -79,3 +79,38 @@ if (PLOG79.antnest) PLOG79.antnest[1] = '권장 Lv28 ~ 40 · 버섯 정원과 �
 // 계층 순서: 2층 점토 협곡 → 3층 개미굴 → 4 ~ 8층 원시림
 if (!ALL_FIELDS.includes('antnest')) ALL_FIELDS.splice(ALL_FIELDS.indexOf('canyon') + 1, 0, 'antnest');
 FIELDS.canyon.next = 'antnest';
+// 문지기 개미 등장 (회의 c1 · 11-25 대표님 「녀석이 막고 있던 구멍에서 빠져나오면서 전투로 들어가는 출현 기믹」):
+//   굴문(어두운 구멍) 앞을 머리로 막고 있다가 흙을 떨어뜨리며 몸을 빼낸다. 그동안(ANT82_EMERGE초) 첫 행동이 늦다. 한 싸움에 한 번.
+const ANT82_EMERGE = { ant_gatekeeper: 1.8 };
+const _fieldBoss82 = fieldBoss;
+fieldBoss = function (F, stage, lv) {   // eslint-disable-line no-func-assign
+  const f = _fieldBoss82(F, stage, lv), d = f && ANT82_EMERGE[f.id];
+  if (d) { f.cd = (f.cd || 0) + d; f.emerge = d; }
+  return f;
+};
+// 화면: k = 0 ~ 1 빠져나옴 · 1 ~ 1.6 굴문이 옅어짐 (처음 그린 때부터 잰다). 끝나면 null
+function emerge82(S, f, t) {
+  if (!f.emerge) return null; if (S[f.uid] == null) S[f.uid] = t;
+  const k = (t - S[f.uid]) / f.emerge; return k < 1.6 ? k : null;
+}
+const EM82_E = k => { const a = Math.min(1, k); return 1 - Math.pow(1 - a, 2.2) + (a < 0.85 ? 0.018 * Math.sin(a * 40) : 0); };   // 몸을 꿈틀대며 빼낸다
+function emerge82Draw(g, W, H, k, t) {   // 몬스터 쪽(scale(-dir) 뒤 — +x가 파티 쪽) 좌표. 굴문을 그리고 클립을 건다, 몸을 옮길 x를 돌려줌
+  const cx = -W * 0.18, rx = W * 0.62, ry = H * 0.82, al = k < 1 ? 1 : Math.max(0, 1 - (k - 1) / 0.6);
+  g.save(); g.globalAlpha = al;
+  for (let yy = 0; yy < ry; yy += 1) { const hw = rx * Math.sqrt(Math.max(0, 1 - (yy / ry) ** 2)), x0 = Math.round(cx - hw), w = Math.max(1, Math.round(hw * 2));
+    R(g, x0 - 2, -yy - 1, 2, 1, '#6a4a30'); R(g, x0 + w, -yy - 1, 2, 1, '#4a3222'); R(g, x0, -yy - 1, w, 1, yy > ry - 3 ? '#4a3222' : yy > ry - 7 ? '#2a1a10' : '#170e09');
+    if (yy <= ry - 7 && w > 8) { R(g, x0, -yy - 1, 3, 1, '#2a1a10'); R(g, x0 + w - 3, -yy - 1, 3, 1, '#2a1a10'); } }   // 굴 안쪽 테두리를 조금 밝게
+  for (let i = 0; i < 7; i++) { const a = Math.PI * (0.08 + i * 0.14), sx = Math.round(cx - Math.cos(a) * (rx + 1)), sy = -Math.round(Math.sin(a) * (ry + 1)); R(g, sx - 2, sy - 2, 5, 4, '#5a3e28'); R(g, sx - 1, sy - 2, 3, 1, '#8a6a48'); }   // 굴문 가장자리 흙덩이
+  R(g, Math.round(cx - rx * 0.7), -Math.round(ry) - 2, Math.round(rx * 1.4), 2, '#7a5a3a');
+  g.restore();
+  if (k >= 1) return 0;
+  g.beginPath(); g.rect(cx, -H * 3, W * 4, H * 3 + 6); g.ellipse(cx, 0, rx, ry, 0, Math.PI, Math.PI * 2); g.clip();
+  return (cx - W * 0.55) * (1 - EM82_E(k));
+}
+function emerge82Dirt(g, x, y, W, H, k, t, dir) {   // 세상 좌표 — 굴문 위에서 흙이 떨어지고, 다 빠져나오면 먼지
+  const cx = x - dir * W * 0.18, rx = W * 0.62, ry = H * 0.82;
+  if (k < 1.1) for (let i = 0; i < 9; i++) { const ph = (t * 1.4 + i * 0.37) % 1, px = Math.round(cx + (((i * 7) % 9) / 8 - 0.5) * rx * 1.3), py = Math.round(y - ry + ph * ry); R(g, px, py, 2, 2, i % 3 ? '#7a5a3a' : '#a8845a'); }
+  if (k > 0.85 && k < 1.5) { const q = (k - 0.85) / 0.65, a = 1 - q; g.save(); g.globalAlpha = 0.7 * a;
+    for (let i = 0; i < 6; i++) { const r = 3 + q * 10 + (i % 3) * 2, px = Math.round(x - dir * (i - 2.5) * W * 0.12), py = Math.round(y - 3 - q * 6 - (i % 2) * 3); R(g, px - r, py - Math.round(r / 2), r * 2, r, i % 2 ? '#b89a72' : '#9a7a56'); }
+    g.restore(); }
+}
