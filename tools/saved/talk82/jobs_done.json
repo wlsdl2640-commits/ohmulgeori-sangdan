@@ -1,0 +1,30 @@
+{
+ "archer_0": {
+  "id": "bd109627-f960-4599-b224-b5b99ec79caa",
+  "fail": 1
+ },
+ "warrior_0": {
+  "id": "039ab33e-69c0-4bc0-a39e-3cc9efd04934",
+  "fail": 1
+ },
+ "warrior_1": {
+  "id": "043bee5a-4bc5-4a25-b78b-7a9317d6220c",
+  "fail": 1
+ },
+ "archer_1": {
+  "id": "af4bce98-1cb7-4929-8e28-4f167347ea24",
+  "fail": 1
+ },
+ "mage_1": {
+  "id": "36f7d2e6-c3c4-44f7-b99d-58d2077e8c1e"
+ },
+ "mage_0": {
+  "id": "d7bd47cf-2154-44e1-9048-88b1add07f2f"
+ },
+ "cleric_0": {
+  "id": "ad18b1da-2d97-4834-9858-5542223efb50"
+ },
+ "cleric_1": {
+  "id": "5ee31030-5311-4aeb-84dc-8e801c31cb5c"
+ }
+}

@@ -1,0 +1,36 @@
+[오후 11:39:11] 보냄 archer_0 ff744224-ad0b-4653-be4f-93802f926b26
+[오후 11:39:11] 보냄 warrior_0 c3d0a77b-d787-46fd-ad92-40e36cface4c
+[오후 11:39:11] 보냄 warrior_1 28092188-bbe3-419a-8b8c-7b9c9eb26e15
+[오후 11:39:11] 보냄 archer_1 e845defc-ba79-405c-9df0-70ba447544ba
+[오후 11:39:45] !! warrior_0 실패 1: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 11:39:45] !! archer_0 실패 1: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 11:39:51] 보냄 warrior_0 f7b6ac86-4816-4251-bea7-6a0b770a5d16
+[오후 11:39:52] 보냄 archer_0 ba072adf-d6ef-45cb-a55b-7b5dfaf1ca7d
+[오후 11:39:55] !! warrior_1 실패 1: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 11:39:55] !! archer_1 실패 1: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 11:40:02] 보냄 archer_1 bbd8b814-e06a-4b9b-82c4-9b89a97779ca
+[오후 11:40:02] 보냄 warrior_1 9c7a941d-b7a7-4bc9-aeef-8ff7cedefec6
+[오후 11:40:24] !! archer_0 실패 2: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 11:40:24] !! warrior_0 실패 2: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 11:40:30] 보냄 warrior_0 039ab33e-69c0-4bc0-a39e-3cc9efd04934
+[오후 11:40:30] 보냄 archer_0 bd109627-f960-4599-b224-b5b99ec79caa
+[오후 11:40:34] !! warrior_1 실패 2: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 11:40:41] 보냄 warrior_1 043bee5a-4bc5-4a25-b78b-7a9317d6220c
+[오후 11:40:45] !! archer_1 실패 2: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 11:40:51] 보냄 archer_1 af4bce98-1cb7-4929-8e28-4f167347ea24
+[오후 11:41:02] !! archer_0 실패 3: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 11:41:02] !! warrior_0 실패 3: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 11:41:08] 보냄 mage_1 67c55aff-256e-4ef3-9105-2afd150a2220
+[오후 11:41:09] 보냄 mage_0 e38c475e-5a17-4018-b67e-d192bc0fc270
+[오후 11:41:13] !! warrior_1 실패 3: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 11:41:19] 보냄 cleric_0 eb10a947-b14b-4388-b068-9f82a7338e9e
+[오후 11:41:33] !! archer_1 실패 3: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 11:41:39] 보냄 cleric_1 265b776e-e8b6-47c4-a98b-ea5e7c097b6d
+[오후 11:41:40] !! mage_0 실패 1: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 11:41:47] 보냄 mage_0 d7bd47cf-2154-44e1-9048-88b1add07f2f
+[오후 11:41:51] !! mage_1 실패 1: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 11:41:51] !! cleric_0 실패 1: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 11:41:57] 보냄 mage_1 36f7d2e6-c3c4-44f7-b99d-58d2077e8c1e
+[오후 11:41:57] 보냄 cleric_0 ad18b1da-2d97-4834-9858-5542223efb50
+[오후 11:42:11] !! cleric_1 실패 1: 받기 410 {"detail":"failed: Generation failed (Generation failed because it is against policy. Try a different description or reference image.). This job_id is gone; run the create tool again."}
+[오후 11:42:17] 보냄 cleric_1 5ee31030-5311-4aeb-84dc-8e801c31cb5c

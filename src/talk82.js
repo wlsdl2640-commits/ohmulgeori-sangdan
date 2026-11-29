@@ -1,0 +1,256 @@
+/* 빌드 82 — 인물 대화 · 원정 퀘스트 · 인물 탭 (11-30 대표님)
+   「퀘스트도 원정 출발 전 받아서 가게 · 자동 수락 설정」 「등장인물들과 모험가들이 대화하는 형식의 이벤트 — 우리 파티가 말할 때는 대화창 바로 위 왼쪽에 일러스트 상체,
+   등장인물은 오른쪽에 상체 · 1차 직업별 · 등장인물 전신 일러스트」 「알게 된 인물들의 정보 · 퀘스트 · 호감도 탭 · 전체 일러스트」
+   「인물과 조우하거나 스토리가 진행될 때는 작은 원정창에 표시(잠시 멈춤) — 플레이어가 들어가면 스토리나 대화가 진행」
+   · 퀘스트(sq82.js SQ82)는 파티가 받는다(st.party). 파티 방침 p.qAuto(기본 켬) = 출발할 때 · 원정 중 만났을 때 저절로 받음. 처치 수는 받은 파티가 잡은 것만(st.cnt).
+   · 칸 닿기 · 처치 단계는 원정 중 받은 파티가 해내면 그 자리에서 멈추고(e.wait 'talk') 작은 원정창에 「대화」 — 그 파티 창을 열면 대화가 나오고 끝나면 다시 간다.
+     납품 단계는 길드에서(협회 창 이야기 탭) — 보고하면 대화가 나온다. 마지막 대화 끝에서 스킬북을 골라 받는다(길드 창고로).
+   · 일러스트: data-talk82.js TALK82_ART(픽셀랩 전신 — tools/saved/talk82). 상체는 위쪽만 보이게 잘라 쓴다. 오른쪽을 보게 그렸고, 등장인물(오른쪽 자리)은 좌우를 뒤집는다.
+   · 호감도 0 ~ 3: 단계 하나를 마칠 때마다 +1(최대 3). 본 대화는 인물 탭에서 다시 볼 수 있다. */
+const CHAR82 = {
+  arnold:  { q: 'gerben',  name: '아르놀트 그레이',    tag: '다른 길드 궁수 · 1층',          bio: '잃어버린 짐까지 꼼꼼히 기록하는 다른 길드의 궁수. 말수가 적고, 떠난 동료의 사격 기록을 아직 품고 다닌다.' },
+  elarien: { q: 'silvaen', name: '엘라리엔 실바노어',  tag: '엘프 묘목지기 · 2층',            bio: '세계수 왕실에 보낼 묘목을 돌보는 엘프. 협곡의 젖은 흙 턱에 묘목을 잠시 맡겨 둘 자리를 찾는다.' },
+  tom:     { q: 'forden',  name: '톰 하빅',            tag: '굴턱 마을 버섯 채집꾼 · 3층',     bio: '일개미가 버섯밭을 비우는 때를 아는 굴턱 마을 채집꾼. 웃음이 많고 손이 크다.' },
+  hermina: { q: 'assoc1',  name: '헤르미나 블랙우드',  tag: '모험가 협회 접수원',              bio: '라비린토스 모험가 협회의 접수원. 새 길드의 첫 의뢰를 맡겼다. 서류에는 엄격하고 사람에게는 다정하다.' }
+};
+const CHAR_OF_Q = {}; for (const k in CHAR82) CHAR_OF_Q[CHAR82[k].q] = k;
+// 대화: [말하는 쪽 'n'(인물) | 'p'(우리 파티), 글] — {p}는 우리 쪽 말하는 모험가 이름, {g}는 길드 이름
+const TALK82 = {
+  gerben: {
+    meet: [['n', '거기, 잠깐. 처음 보는 길드구나. 나는 아르놀트 그레이. 다른 길드 궁수다.'], ['p', '{p}입니다. 무슨 일이세요?'], ['n', '이 밀밭 어딘가에 동료의 화살통이 떨어져 있다. 지난 원정에서 돌아오지 못한 녀석 거야.'], ['n', '허수아비 무리 사이를 지나갈 거라면… 눈여겨봐 줄 수 있겠나.'], ['p', '찾아볼게요. 지나는 길이니까요.']],
+    steps: [
+      [['p', '아르놀트 씨, 화살통을 찾았어요. 그런데 안이 비어 있어요.'], ['n', '…이빨 자국이군. 들늑대가 물어 간 거다.'], ['n', '화살은 상관없어. 녀석의 활 조각이 그 안에 있었을 거야. 늑대 굴을 쫓아 줄 수 있겠나.']],
+      [['p', '늑대 굴 앞에서 이걸 찾았어요. 부러진 활 조각이요.'], ['n', '……'], ['n', '고맙다. 들판 끝 돌무더기에 함께 묻어 주고 싶다. 같이 가 주겠나.']],
+      [['n', '여기면 바람이 잘 지나간다. 녀석도 좋아할 거야.'], ['p', '좋은 동료였나 봐요.'], ['n', '사격 기록을 남기던 놈이었지. 우리 길드엔 이제 이걸 쓸 사람이 없다. 너희가 가져가라.']]] },
+  silvaen: {
+    meet: [['n', '어머, 사람이네요. 놀라게 했다면 미안해요. 저는 엘라리엔 실바노어.'], ['n', '세계수 왕실에 보낼 묘목을 돌보고 있어요. 그런데 이 아이가 지쳐서… 잠시 쉬게 할 흙을 찾고 있답니다.'], ['p', '{p}예요. 저희가 도울 일이 있을까요?'], ['n', '물이 스미는 흙 턱이 있다고 들었어요. 함께 봐 주실래요?']],
+    steps: [
+      [['n', '흙은 좋아요. 촉촉하고 따뜻해요. 그런데…'], ['p', '박쥐들이 어린잎을 뜯어 먹고 있네요.'], ['n', '네. 저 아이들을 조금만 멀리 보내 주시겠어요? 다치게 하지는 말고요… 아니, 어려우려나요.']],
+      [['p', '박쥐들이 물러났어요.'], ['n', '보세요, 잎을 폈어요! 고마워요.'], ['n', '마지막으로 뿌리에 감아 줄 약초가 필요해요. 길드 창고에 있다면 조금만 나눠 주실 수 있을까요?']],
+      [['n', '이름표에 길드 이름도 함께 적었어요. 숲은 도와준 이를 잊지 않거든요.'], ['p', '영광이에요.'], ['n', '왕실 서고에서 옮겨 온 책이 있어요. 여행에 쓸모가 있을 거예요.']]] },
+  forden: {
+    meet: [['n', '오오, 새 얼굴이구먼! 굴턱 마을에 온 걸 환영하네. 나는 톰 하빅, 버섯 따는 사람이지.'], ['p', '{p}입니다. 마을이 조용하네요.'], ['n', '일개미들이 채집길까지 밀려 나와서 말이야. 버섯 정원에 들어가질 못하고 있다네.'], ['n', '정원 안쪽에서 개미들이 언제 자리를 비우는지 좀 봐 주겠나? 해 질 녘이 수상하거든.']],
+    steps: [
+      [['p', '해 질 녘이면 일개미들이 알방으로 돌아가요.'], ['n', '역시! 그때를 노리면 되겠구먼. 하지만 채집길에 남은 녀석들이 문제야.'], ['n', '길을 막은 일개미들을 좀 밀어내 주게. 다치지 않게 조심하고!']],
+      [['n', '길이 뚫렸어! 이제 마을 사람들도 버섯을 따러 갈 수 있겠어.'], ['p', '표지를 세우면 길을 잃지 않겠네요.'], ['n', '그렇지! 정원 끝까지 새 길목 표지를 세우러 같이 가세.']],
+      [['n', '여기가 끝이야. 표지 하나 더 박고…'], ['n', '자, 이건 굴턱 마을 채집꾼이 대대로 물려 온 기술서일세. 자네들이 더 잘 쓸 것 같아.'], ['p', '소중히 쓸게요, 톰 씨.']]] },
+  assoc1: {
+    meet: [['n', '{g} 여러분, 기다리고 있었어요. 접수원 헤르미나 블랙우드입니다.'], ['n', '굴턱 마을에서 약초가 제때 자라지 않고, 채집길에 마물이 늘었다는 보고가 왔어요.'], ['n', '새 길드의 첫 납품 의뢰예요. 먼저 약초를 모아 보내 주세요.'], ['p', '맡겨 주세요.']],
+    steps: [
+      [['n', '약초가 굴턱 마을에 잘 닿았어요. 고마워요.'], ['n', '그런데 원인이 버섯 정원 깊은 곳에 있대요. 알방으로 가는 굴문을 문지기 개미가 막고 있다고요.'], ['p', '그 문지기를 넘어야겠네요.']],
+      [['p', '굴문을 열었어요. 안쪽에서 소리가 들려요.'], ['n', '여왕방이에요. 정원을 지키는 굴의 여왕개미… 조심하세요. 협회도 여러분을 믿고 있어요.']],
+      [['n', '채집길이 돌아왔다는 소식이 왔어요! 협회 기록에 「첫 납품을 마친 길드」로 올렸답니다.'], ['p', '모두 함께 해낸 일이에요.'], ['n', '협회에서 드리는 보상이에요. 하나를 골라 주세요.']]] }
+};
+const TALK82_ART = typeof TALK82_ARTDATA !== 'undefined' ? TALK82_ARTDATA : {};
+// ── 퀘스트 받기 (파티) ──
+const sqFree = id => { const st = sqState()[id]; return st && !st.done && !st.party; };
+function sqTake(p, id) { const st = sqState()[id]; if (!st || st.done) return ''; st.party = p.id; st.cnt = 0; changed(); return ''; }
+function sqDrop(id) { const st = sqState()[id]; if (st) { st.party = null; st.cnt = 0; } changed(); }
+const sqOfParty = p => Object.keys(SQ82).filter(id => { const st = sqState()[id]; return st && !st.done && st.party === p.id; });
+// sq82.js 단계 판정을 파티 처치 수로
+sqStepOk = function (id) {   // eslint-disable-line no-func-assign
+  const Q = SQ82[id], st = sqState()[id]; if (!st || st.done || st.wait) return false; const s = Q.steps[st.s]; if (!s) return false;
+  if (s.t === 'reach') return !!st.reach || (!st.party && ((S.fields[s.f] && S.fields[s.f].best) || 0) >= s.st);
+  if (s.t === 'kill') return (st.cnt || 0) >= s.n;
+  if (s.t === 'deliver') return (S.inv[s.it] || 0) >= s.n;
+  return false;
+};
+sqProg = function (id) {   // eslint-disable-line no-func-assign
+  const Q = SQ82[id], st = sqState()[id], s = Q.steps[st.s]; if (!s) return '';
+  const who = st.party ? (findP(st.party) || {}).name : null, tk = who ? ` · ${who}이(가) 받음` : ' · 받은 파티 없음 (원정대 창에서 받기)';
+  if (s.t === 'reach') return `${fno(FIELDS[s.f])}-${s.st}까지${s.t !== 'deliver' ? tk : ''}`;
+  if (s.t === 'kill') return `${MONS[s.m].name} ${Math.min(s.n, st.cnt || 0)}/${s.n}${tk}`;
+  return `${ITEMS[s.it].name} 창고 ${S.inv[s.it] || 0}/${s.n} · 협회에서 납품`;
+};
+// 만남: 원정 중이면 멈추고 대화 (sq82.js sqMeet 대신)
+sqMeet = function (p, e) {   // eslint-disable-line no-func-assign
+  for (const id in SQ82) { const Q = SQ82[id]; if (sqState()[id] || e.field !== Q.f || e.stage < Q.meet) continue;
+    const st = sqState()[id] = { s: 0, day: today(), aff: 0, seen: [] };
+    if (p.qAuto !== false) { st.party = p.id; st.cnt = 0; }
+    talkQueue(p, e, id, 'meet');
+    log(`${p.name}이(가) ${Q.who}을(를) 만났다. 원정 창을 열면 이야기가 이어져요.`, 'good'); }
+};
+function talkQueue(p, e, q, kind) {
+  (e.talks = e.talks || []).push({ q, kind });
+  if (e.wait !== 'gate') e.wait = 'talk';
+  if (typeof HOOKS !== 'undefined' && HOOKS.toast) HOOKS.toast(`${p.name}: ${SQ82[q].who} — 이야기`);
+}
+// 원정 중 단계 달성 → 멈추고 대화
+function talkCheck(p, e) {
+  if (!e || e.area !== 'field' || e.foes.length || e.camp) return;
+  for (const id of sqOfParty(p)) { const Q = SQ82[id], st = sqState()[id], s = Q.steps[st.s]; if (!s || st.wait) continue;
+    let ok = false;
+    if (s.t === 'reach' && e.field === s.f && e.stage >= s.st) { st.reach = 1; ok = true; }
+    if (s.t === 'kill' && (st.cnt || 0) >= s.n) ok = true;
+    if (ok) { st.wait = 1; talkQueue(p, e, id, 'step'); } }
+}
+const _kill82t = kill;
+kill = function (p, e, f) {   // eslint-disable-line no-func-assign
+  const r = _kill82t(p, e, f);
+  if (p && f && !f.sum) for (const id of sqOfParty(p)) { const s = SQ82[id].steps[sqState()[id].s]; if (s && s.t === 'kill' && s.m === f.id) sqState()[id].cnt = (sqState()[id].cnt || 0) + 1; }
+  return r;
+};
+const _stepExp82t = stepExp;
+stepExp = function (p, dt) {   // eslint-disable-line no-func-assign
+  const e = p && p.exp;
+  if (e && e.wait === 'talk' && !e.foes.length) { if (!(e.talks && e.talks.length)) e.wait = null; else return; }
+  const r = _stepExp82t(p, dt);
+  if (p.exp && !p.exp.wait) talkCheck(p, p.exp);
+  return r;
+};
+// 출발할 때 받을 수 있는 퀘스트를 저절로
+const _startExp82t = startExp;
+startExp = function (p, fid, o) {   // eslint-disable-line no-func-assign
+  const r = _startExp82t(p, fid, o);
+  if (p.exp && p.qAuto !== false) for (const id in SQ82) if (sqFree(id)) sqTake(p, id);
+  return r;
+};
+// ── 대화 창 ──
+const TK = { q: null, kind: null, lines: [], i: 0, p: null, done: null };
+function talkSpeaker(p) {
+  const team = p ? teamOf(p).filter(a => !a.down) : S.advs.slice(0, 1);
+  return team[0] || S.advs[0] || null;
+}
+function talkArt(key, mirror) {
+  const u = TALK82_ART[key]; if (!u) return '';
+  return `<img class="tk-art${mirror ? ' mir' : ''}" src="${u}" alt="">`;
+}
+function talkOpen(q, kind, p, onDone) {
+  const Q = SQ82[q], st = sqState()[q], T = TALK82[q]; if (!T) { if (onDone) onDone(); return; }
+  const lines = kind === 'meet' ? T.meet : (T.steps[kind] || []);
+  Object.assign(TK, { q, kind, lines, i: 0, p, done: onDone, a: talkSpeaker(p) });
+  if (st && st.seen && !st.seen.includes(String(kind))) st.seen.push(String(kind));
+  talkDraw();
+}
+function talkDraw() {
+  let box = document.getElementById('talk82');
+  if (!box) { box = document.createElement('div'); box.id = 'talk82'; (document.getElementById('app') || document.body).appendChild(box);
+    box.addEventListener('click', ev => { const b = ev.target.closest('[data-tk]'); if (!b) { talkNext(); return; } ev.stopPropagation(); if (b.dataset.tk === 'book') talkReward(b.dataset.b); else if (b.dataset.tk === 'skip') { TK.i = TK.lines.length - 1; talkNext(); } }); }
+  const L = TK.lines[TK.i]; if (!L) { box.hidden = true; return; }
+  const ck = CHAR_OF_Q[TK.q], C = CHAR82[ck], a = TK.a, me = L[0] === 'p';
+  const nm = me ? (a ? (typeof fullName82 === 'function' ? fullName82(a) : a.name) : '길드') : C.name;
+  const txt = L[1].replace(/\{p\}/g, a ? a.name : '길드').replace(/\{g\}/g, (S.company || '우리 길드'));
+  const last = TK.i === TK.lines.length - 1, Q = SQ82[TK.q], st = sqState()[TK.q], reward = last && TK.kind === Q.steps.length - 1 && st && !st.done && st.s === Q.steps.length - 1;
+  const myArt = a ? talkArt(jobBase(a.cls), false) : '', npcArt = talkArt(ck, true);
+  box.hidden = false;
+  box.innerHTML = `<div class="tk-stage"><div class="tk-l${me ? ' on' : ''}">${myArt}</div><div class="tk-r${me ? '' : ' on'}">${npcArt}</div></div>
+    <div class="tk-box"><div class="tk-name ${me ? 'l' : 'r'}">${esc(nm)}</div><div class="tk-txt">${esc(txt)}</div>
+    ${reward ? `<div class="tk-pick"><span>스킬북 하나를 고르세요 · ${fmt(Q.gold)}G</span>${Q.books.map(b => `<button type="button" class="btn sm gold" data-tk="book" data-b="${b}">${esc(SKILLS[b].name)} <small>${esc(skTag(b))}</small></button>`).join('')}</div>`
+      : `<div class="tk-foot"><button type="button" class="btn sm" data-tk="skip">넘기기</button><span class="tk-next">${last ? '끝 ▸' : '다음 ▸'}</span></div>`}</div>`;
+}
+function talkNext() {
+  if (!TK.q) return;
+  const Q = SQ82[TK.q], st = sqState()[TK.q], last = TK.i >= TK.lines.length - 1;
+  if (last && TK.kind === Q.steps.length - 1 && st && !st.done) return;   // 마지막은 보상을 골라야 닫힌다
+  if (!last) { TK.i++; talkDraw(); return; }
+  talkClose();
+}
+function talkClose() { const box = document.getElementById('talk82'); if (box) box.hidden = true; const f = TK.done; TK.q = null; if (f) f(); renderPanel && renderPanel(true); saveGame(); }
+function talkReward(book) {
+  const id = TK.q, st = sqState()[id];
+  st.wait = 0; const m = sqReport(id, book);
+  if (m) { say(m); return; }
+  st.aff = Math.min(3, (st.aff || 0) + 1);
+  talkClose();
+}
+// 단계 대화가 끝나면 단계를 넘긴다 (원정 중 · 납품)
+function talkStepDone(id) {
+  const st = sqState()[id], Q = SQ82[id]; if (!st || st.done) return;
+  st.wait = 0; st.reach = 0;
+  const s = Q.steps[st.s]; if (s && s.t === 'deliver') { if ((S.inv[s.it] || 0) < s.n) return; addTo(S.inv, s.it, -s.n); }
+  log(`[${Q.who}] ${s.done}`, 'good');
+  st.s++; st.cnt = 0; st.aff = Math.min(3, (st.aff || 0) + 1); changed();
+}
+// 원정 창을 열면 기다리는 대화를 차례로
+function talkPlay(p) {
+  const e = p && p.exp; if (!e || !e.talks || !e.talks.length || TK.q) return false;
+  const t = e.talks[0], Q = SQ82[t.q], st = sqState()[t.q];
+  const kind = t.kind === 'meet' ? 'meet' : st.s;
+  talkOpen(t.q, kind, p, () => {
+    e.talks.shift();
+    if (t.kind !== 'meet' && st && !st.done && st.s < Q.steps.length - 1) talkStepDone(t.q);
+    if (!e.talks.length && e.wait === 'talk') e.wait = null;
+    if (e.talks.length) setTimeout(() => talkPlay(p), 200);
+  });
+  return true;
+}
+const _openWin82t = openWin;
+openWin = function (id, o) {   // eslint-disable-line no-func-assign
+  const r = _openWin82t(id, o);
+  if (id === 'battle') { const p = typeof viewParty === 'function' ? viewParty() : null; if (p && p.exp && p.exp.wait === 'talk') setTimeout(() => talkPlay(p), 150); }
+  return r;
+};
+const _updateOverlay82t = updateOverlay;
+updateOverlay = function () {   // eslint-disable-line no-func-assign
+  _updateOverlay82t();
+  const p = viewParty(), B = document.getElementById('ov-b'); if (!p || !p.exp || !B) return;
+  if (p.exp.wait === 'talk') { B.hidden = false; const t = p.exp.talks && p.exp.talks[0]; B.textContent = `이야기 · ${t ? SQ82[t.q].who.split(' ·')[0] : ''} — 눌러서 보기`; B.classList.add('talk'); }
+  else B.classList.remove('talk');
+};
+// ── 길드에서 납품 보고 = 대화 → 단계 넘김 (sq82.js sqReport의 납품 단계 앞에) ──
+ACT.sq82 = d => {
+  const id = d.q, Q = SQ82[id], st = sqState()[id]; if (!st || st.done) return;
+  if (!sqStepOk(id)) { say('아직 끝나지 않았어요.'); return; }
+  if (st.s === Q.steps.length - 1) { talkOpen(id, st.s, null, null); return; }   // 마지막: 대화 끝에서 스킬북 고르기
+  talkOpen(id, st.s, null, () => talkStepDone(id));
+};
+ACT.sqtake = d => { const p = findP(+d.p) || findP(d.p); if (p) say(sqTake(p, d.q)); };
+ACT.sqdrop = d => sqDrop(d.q);
+ACT.sqauto = d => { const p = findP(+d.p) || findP(d.p); if (p) { p.qAuto = p.qAuto === false; changed(); } };
+ACT.talkre = d => talkOpen(d.q, d.k === 'meet' ? 'meet' : +d.k, null, null);
+// ── 원정대 창: 이야기 퀘스트 받기 ──
+function sqPartyBox(p) {
+  const mine = sqOfParty(p), free = Object.keys(SQ82).filter(sqFree);
+  if (!mine.length && !free.length) return '';
+  const row = (id, own) => { const Q = SQ82[id], st = sqState()[id], s = Q.steps[st.s];
+    return `<div class="li"><div class="grow stack"><span>${esc(Q.who)} <span class="muted">· ${st.s + 1}/${Q.steps.length}</span></span><span class="sub">${esc(s ? s.txt : '')}</span></div>${own ? `<button type="button" class="btn sm" data-act="sqdrop" data-q="${id}">놓기</button>` : `<button type="button" class="btn sm gold" data-act="sqtake" data-p="${p.id}" data-q="${id}">받기</button>`}</div>`; };
+  return `<div class="card"><div class="sec" style="margin-top:0"><b>이야기 퀘스트</b><span>받은 ${mine.length}개</span></div>
+    <div class="btns"><button type="button" class="btn sm${p.qAuto !== false ? ' on gold' : ''}" data-act="sqauto" data-p="${p.id}">자동 수락 ${p.qAuto !== false ? '켬' : '끔'}</button></div>
+    <div class="list">${mine.map(id => row(id, true)).join('')}${free.map(id => row(id, false)).join('')}</div></div>`;
+}
+const _partyCard82t = partyCard;
+partyCard = function (p) { return _partyCard82t(p) + sqPartyBox(p); };   // eslint-disable-line no-func-assign
+// ── 협회 창 「인물」 탭 ──
+function charBox() {
+  const known = Object.keys(CHAR82).filter(k => sqState()[CHAR82[k].q]);
+  if (!known.length) return '<div class="sub muted">아직 알게 된 인물이 없어요. 원정에서 만나면 여기에 적혀요.</div>';
+  return known.map(k => { const C = CHAR82[k], Q = SQ82[C.q], st = sqState()[C.q], aff = st.aff || 0;
+    const seen = (st.seen || []).map(s => `<button type="button" class="btn sm" data-act="talkre" data-q="${C.q}" data-k="${s}">${s === 'meet' ? '첫 만남' : `${+s + 1}단계`}</button>`).join('');
+    return `<div class="card chr"><div class="row">${TALK82_ART[k] ? `<img class="chr-art" src="${TALK82_ART[k]}" alt="${esc(C.name)} 전신">` : ''}<div class="grow stack">
+      <div class="h">${esc(C.name)} <small>${esc(C.tag)}</small></div><div class="sub">${esc(C.bio)}</div>
+      <div class="sub">호감도 <b class="aff">${'♥'.repeat(aff)}${'♡'.repeat(3 - aff)}</b> · 만난 날 ${(st.day || 0) + 1}일째</div>
+      <div class="sub">${st.done ? '<span class="ok-t">이야기를 마쳤어요</span>' : `퀘스트 ${st.s + 1}/${Q.steps.length} · ${esc(Q.steps[st.s].txt)}`}</div>
+      ${seen ? `<div class="btns"><span class="sub muted">지난 대화</span>${seen}</div>` : ''}</div></div></div>`; }).join('');
+}
+ASSOC79_TABS.splice(2, 0, ['chars', '인물']);
+const _assocPanel82t = PANELS.assoc;
+PANELS.assoc = () => {
+  if (UI.assocTab !== 'chars') return _assocPanel82t();
+  UI.assocTab = 'log'; const h = _assocPanel82t(); UI.assocTab = 'chars';
+  const i = h.indexOf('<div class="sec"><b>개척 일지</b>'), head = (i > 0 ? h.slice(0, i) : h).replace(/(<button type="button" class="tab) on(" data-act="as79tab" data-t="log")/, '$1$2').replace(/(<button type="button" class="tab)(" data-act="as79tab" data-t="chars")/, '$1 on$2');
+  return head + `<div class="sec"><b>알게 된 인물</b><span>호감도 · 퀘스트 · 지난 대화</span></div>` + charBox();
+};
+// ── 모양 ──
+(function () {
+  if (typeof document === 'undefined' || !document.head || document.getElementById('talk82css')) return;
+  const st = document.createElement('style'); st.id = 'talk82css';
+  st.textContent = `#talk82{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;flex-direction:column;align-items:stretch;pointer-events:auto}
+#talk82[hidden]{display:none}
+#talk82 .tk-stage{position:relative;height:min(36vh,280px);pointer-events:none}
+#talk82 .tk-l,#talk82 .tk-r{position:absolute;bottom:0;width:min(40vw,260px);height:100%;overflow:hidden;opacity:.45;filter:brightness(.6);transition:opacity .15s}
+#talk82 .tk-l{left:4%} #talk82 .tk-r{right:4%}
+#talk82 .on{opacity:1;filter:none}
+#talk82 .tk-art{position:absolute;left:-30%;top:0;width:160%;height:auto;image-rendering:pixelated}
+#talk82 .tk-art.mir{transform:scaleX(-1)}
+#talk82 .tk-box{background:#f1e2c0;color:#3a2614;border-top:4px solid #8a5a2a;border-bottom:4px solid #8a5a2a;padding:12px max(18px,env(safe-area-inset-left)) 14px;min-height:96px;display:grid;gap:6px;box-shadow:0 -3px 0 #5a3a1a}
+#talk82 .tk-name{font-weight:700;font-size:15px;color:#7a2a14}
+#talk82 .tk-name.r{text-align:right}
+#talk82 .tk-txt{font-size:16px;line-height:1.6}
+#talk82 .tk-foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#7a5a3a}
+#talk82 .tk-pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ov-b.talk{background:#8a2a14;color:#fff4d0;cursor:pointer}
+.card.chr .chr-art{width:96px;height:auto;image-rendering:pixelated;margin-right:10px;align-self:flex-start}
+.card.chr .aff{color:#c8304a;letter-spacing:2px}`;
+  document.head.appendChild(st);
+})();
+if (typeof document !== 'undefined') document.addEventListener('click', ev => { if (ev.target && ev.target.id === 'ov-b' && ev.target.classList.contains('talk')) { const p = viewParty(); if (p) { if (typeof openWin === 'function') openWin('battle'); } } });

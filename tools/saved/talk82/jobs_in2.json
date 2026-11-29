@@ -1,0 +1,322 @@
+[
+ {
+  "key": "warrior_0",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "The same character as the reference sprite: a warrior with a round steel kettle helmet, red scarf, brown leather armor, short sword and a round wooden shield. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "reference_images": [
+    {
+     "url": "upload:b5c67f52-f3a8-4cf3-abff-1118583cdee3",
+     "usage": "exact character design: outfit, colors, hair, equipment, proportions"
+    }
+   ],
+   "seed": 8900
+  }
+ },
+ {
+  "key": "warrior_1",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "The same character as the reference sprite: a warrior with a round steel kettle helmet, red scarf, brown leather armor, short sword and a round wooden shield. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "reference_images": [
+    {
+     "url": "upload:b5c67f52-f3a8-4cf3-abff-1118583cdee3",
+     "usage": "exact character design: outfit, colors, hair, equipment, proportions"
+    }
+   ],
+   "seed": 8901
+  }
+ },
+ {
+  "key": "archer_0",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "The same character as the reference sprite: a archer with a green feathered hat with a red feather, long brown braided hair, green hooded cloak, wooden longbow. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "reference_images": [
+    {
+     "url": "upload:22cec8a5-f956-4470-b8af-7c42214b9275",
+     "usage": "exact character design: outfit, colors, hair, equipment, proportions"
+    }
+   ],
+   "seed": 8902
+  }
+ },
+ {
+  "key": "archer_1",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "The same character as the reference sprite: a archer with a green feathered hat with a red feather, long brown braided hair, green hooded cloak, wooden longbow. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "reference_images": [
+    {
+     "url": "upload:22cec8a5-f956-4470-b8af-7c42214b9275",
+     "usage": "exact character design: outfit, colors, hair, equipment, proportions"
+    }
+   ],
+   "seed": 8903
+  }
+ },
+ {
+  "key": "mage_0",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "The same character as the reference sprite: a mage with a tall pointed blue hat, silver hair, dark blue robe, holding a staff topped with a glowing violet crystal. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "reference_images": [
+    {
+     "url": "upload:1daf3ea2-1b9a-40b4-830e-4673b8000e8b",
+     "usage": "exact character design: outfit, colors, hair, equipment, proportions"
+    }
+   ],
+   "seed": 8904
+  }
+ },
+ {
+  "key": "mage_1",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "The same character as the reference sprite: a mage with a tall pointed blue hat, silver hair, dark blue robe, holding a staff topped with a glowing violet crystal. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "reference_images": [
+    {
+     "url": "upload:1daf3ea2-1b9a-40b4-830e-4673b8000e8b",
+     "usage": "exact character design: outfit, colors, hair, equipment, proportions"
+    }
+   ],
+   "seed": 8905
+  }
+ },
+ {
+  "key": "cleric_0",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "The same character as the reference sprite: a priestess with a white hood, brown hair, white and blue robe, holding a short holy scepter. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "reference_images": [
+    {
+     "url": "upload:8021f776-b5d7-4e89-80b6-1b08bae43700",
+     "usage": "exact character design: outfit, colors, hair, equipment, proportions"
+    }
+   ],
+   "seed": 8906
+  }
+ },
+ {
+  "key": "cleric_1",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "The same character as the reference sprite: a priestess with a white hood, brown hair, white and blue robe, holding a short holy scepter. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "reference_images": [
+    {
+     "url": "upload:8021f776-b5d7-4e89-80b6-1b08bae43700",
+     "usage": "exact character design: outfit, colors, hair, equipment, proportions"
+    }
+   ],
+   "seed": 8907
+  }
+ },
+ {
+  "key": "rogue_0",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "The same character as the reference sprite: a rogue with a dark hood and face mask, black leather armor, red sash, twin daggers. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "reference_images": [
+    {
+     "url": "upload:ff96287c-0899-457a-be32-56305c765cfb",
+     "usage": "exact character design: outfit, colors, hair, equipment, proportions"
+    }
+   ],
+   "seed": 8908
+  }
+ },
+ {
+  "key": "rogue_1",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "The same character as the reference sprite: a rogue with a dark hood and face mask, black leather armor, red sash, twin daggers. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "reference_images": [
+    {
+     "url": "upload:ff96287c-0899-457a-be32-56305c765cfb",
+     "usage": "exact character design: outfit, colors, hair, equipment, proportions"
+    }
+   ],
+   "seed": 8909
+  }
+ },
+ {
+  "key": "porter_0",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "The same character as the reference sprite: a sturdy male porter with a red headband, rolled-up sleeves, big backpack with gear, holding a small lantern. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "reference_images": [
+    {
+     "url": "upload:355817b7-8873-48e7-a4a8-ab7839648983",
+     "usage": "exact character design: outfit, colors, hair, equipment, proportions"
+    }
+   ],
+   "seed": 8910
+  }
+ },
+ {
+  "key": "porter_1",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "The same character as the reference sprite: a sturdy male porter with a red headband, rolled-up sleeves, big backpack with gear, holding a small lantern. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "reference_images": [
+    {
+     "url": "upload:355817b7-8873-48e7-a4a8-ab7839648983",
+     "usage": "exact character design: outfit, colors, hair, equipment, proportions"
+    }
+   ],
+   "seed": 8911
+  }
+ },
+ {
+  "key": "arnold_0",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Fantasy RPG character Arnold Gray, a archer from another guild in his thirties: short ash-grey hair, tidy trimmed beard, calm serious eyes, worn dark-green travel coat, leather bracer, a quiver, a small notebook tied to his belt, longbow on his back. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "style_image_url": "upload:22cec8a5-f956-4470-b8af-7c42214b9275",
+   "seed": 8912
+  }
+ },
+ {
+  "key": "arnold_1",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Fantasy RPG character Arnold Gray, a archer from another guild in his thirties: short ash-grey hair, tidy trimmed beard, calm serious eyes, worn dark-green travel coat, leather bracer, a quiver, a small notebook tied to his belt, longbow on his back. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "style_image_url": "upload:22cec8a5-f956-4470-b8af-7c42214b9275",
+   "seed": 8913
+  }
+ },
+ {
+  "key": "elarien_0",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Fantasy RPG character Elarien Silvanor, an elf sapling keeper: long pale-gold hair, pointed ears, moss-green and cream layered dress with a leaf-pattern shawl, carrying a small potted sapling in a wicker basket. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "style_image_url": "upload:22cec8a5-f956-4470-b8af-7c42214b9275",
+   "seed": 8914
+  }
+ },
+ {
+  "key": "elarien_1",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Fantasy RPG character Elarien Silvanor, an elf sapling keeper: long pale-gold hair, pointed ears, moss-green and cream layered dress with a leaf-pattern shawl, carrying a small potted sapling in a wicker basket. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "style_image_url": "upload:22cec8a5-f956-4470-b8af-7c42214b9275",
+   "seed": 8915
+  }
+ },
+ {
+  "key": "tom_0",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Fantasy RPG character Tom Havik, a cheerful mushroom gatherer from an underground village: round face, thick brown beard, wide-brimmed straw hat, patched earth-brown work clothes, big woven basket full of mushrooms on his back, a small hand sickle. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "style_image_url": "upload:22cec8a5-f956-4470-b8af-7c42214b9275",
+   "seed": 8916
+  }
+ },
+ {
+  "key": "tom_1",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Fantasy RPG character Tom Havik, a cheerful mushroom gatherer from an underground village: round face, thick brown beard, wide-brimmed straw hat, patched earth-brown work clothes, big woven basket full of mushrooms on his back, a small hand sickle. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "style_image_url": "upload:22cec8a5-f956-4470-b8af-7c42214b9275",
+   "seed": 8917
+  }
+ },
+ {
+  "key": "hermina_0",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Fantasy RPG character Hermina Blackwood, the adventurers association receptionist: neat dark-brown hair in a bun, round spectacles, burgundy uniform jacket with brass buttons and a small association badge, holding a clipboard of request papers. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "style_image_url": "upload:22cec8a5-f956-4470-b8af-7c42214b9275",
+   "seed": 8918
+  }
+ },
+ {
+  "key": "hermina_1",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Fantasy RPG character Hermina Blackwood, the adventurers association receptionist: neat dark-brown hair in a bun, round spectacles, burgundy uniform jacket with brass buttons and a small association badge, holding a clipboard of request papers. Full-length standing character portrait in a relaxed three-quarter pose, facing toward the right side of the image, the whole figure from head to boots visible with a little space around. Detailed high-resolution 16-bit pixel art in the same art style, outline and palette mood as the reference sprite: bold dark outlines, 3-4 step cel shading, crisp stepped pixel edges, no blur, no anti-aliasing. Transparent background, no text, no letters, no crosses, no frame.",
+   "width": 224,
+   "height": 300,
+   "no_background": true,
+   "style_image_url": "upload:22cec8a5-f956-4470-b8af-7c42214b9275",
+   "seed": 8919
+  }
+ }
+]

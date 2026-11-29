@@ -1,0 +1,50 @@
+{
+ "archer_0": {
+  "id": "7eb9b60a-f3ef-440b-bd0e-0f2618ab15e6",
+  "fail": 1
+ },
+ "archer_1": {
+  "id": "e299a0ca-7945-4ee0-ad24-e5c072bb03ed",
+  "ok": 1
+ },
+ "warrior_0": {
+  "id": "013cafb9-5d5e-49e9-8c75-057cbfd02902",
+  "ok": 1
+ },
+ "warrior_1": {
+  "id": "dfde1946-1ae3-4b3b-ba6b-b34d48a9c523",
+  "ok": 1
+ },
+ "mage_0": {
+  "id": "72991813-4366-4905-8a8b-5111e8778363",
+  "ok": 1
+ },
+ "mage_1": {
+  "id": "1d0b3462-bbd3-47ef-b62f-1ecab22301cb",
+  "ok": 1
+ },
+ "cleric_1": {
+  "id": "9a6945a6-d062-43d7-8789-f7927095cf72",
+  "fail": 1
+ },
+ "rogue_1": {
+  "id": "bd10fd11-d3db-4e07-989d-3e0d7db9315e",
+  "fail": 1
+ },
+ "porter_0": {
+  "id": "58630c32-169a-4333-a892-0e5c8cbd44ee",
+  "ok": 1
+ },
+ "porter_1": {
+  "id": "7d04c678-f53f-4cdc-9fbd-95e8bd99ea7c",
+  "fail": 1
+ },
+ "arnold_1": {
+  "id": "e02acec8-3d15-45b0-a698-30a9173fde04",
+  "ok": 1
+ },
+ "tom_0": {
+  "id": "addf7c89-5710-40e3-af4f-f7123172f856",
+  "ok": 1
+ }
+}

@@ -1,0 +1,6 @@
+warrior upload:b5c67f52-f3a8-4cf3-abff-1118583cdee3
+archer upload:22cec8a5-f956-4470-b8af-7c42214b9275
+mage upload:1daf3ea2-1b9a-40b4-830e-4673b8000e8b
+cleric upload:8021f776-b5d7-4e89-80b6-1b08bae43700
+rogue upload:ff96287c-0899-457a-be32-56305c765cfb
+porter upload:355817b7-8873-48e7-a4a8-ab7839648983
