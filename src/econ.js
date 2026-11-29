@@ -159,7 +159,7 @@ function migrate5() {
     a.skills = (a.skills || []).filter(id => SKILLS[id] && canLearn(a, id));
     const inn = CLASSES[a.cls].innate;
     if (!a.skills.includes(inn)) a.skills.unshift(inn);
-    a.skills = a.skills.slice(0, skillSlots(a));
+    sk82Fix(a);
     if (a.post && !isHealer(a.cls)) a.post = null;
     SLOTS.forEach(([sl]) => { const g = a.eq && a.eq[sl]; if (g) g.runes = g.runes || []; });
   });
@@ -464,14 +464,15 @@ function learnSkill(aid, sid) {
   if (a.skills.includes(sid)) return '이미 배운 스킬이에요.';
   if (s.tier && jobTier(a.cls) < s.tier) return `${s.name}은(는) ${s.tier}차 전직 후에 배울 수 있어요.`;
   if (!canLearn(a, sid)) return `${s.name}은(는) ${skJobTxt(sid)} · Lv${s.lv} 이상만 배울 수 있어요.`;   // 빌드 68: 계열 · 직업 글
-  if (a.skills.length >= skillSlots(a)) { const nx = SKILL_SLOT_LV.find(l => a.lv < l); return `스킬 칸 ${skillSlots(a)}개가 꽉 찼어요. 하나를 잊거나${nx ? ` Lv${nx}에 칸이 늘어나면` : ''} 배울 수 있어요.`; }
-  if (skillNeedsBook(sid) && !((S.inv['book_' + sid] || 0) > 0)) return `스킬북 「${s.name}」이 없어요.${s.own ? ' 2차 · 3차 고유 스킬도 이제 스킬북으로 배워요 (빛바랜 · 신비한 스킬북).' : ''}`;   // 빌드 63
-  const fee = learnFee(s);
+  if (skillNeedsBook(sid, a) && !((S.inv['book_' + sid] || 0) > 0)) return `스킬북 「${s.name}」이 없어요.${s.own ? ' 2차 · 3차 고유 스킬도 이제 스킬북으로 배워요 (빛바랜 · 신비한 스킬북).' : ''}`;   // 빌드 63
+  const fee = sk82TrainFee(a, sid) || learnFee(s);   // 빌드 82: 교관 수업은 차수마다 정한 값
   if (S.gold < fee) return '수업료가 모자라요.';
-  if (skillNeedsBook(sid)) addTo(S.inv, 'book_' + sid, -1);
+  if (skillNeedsBook(sid, a)) addTo(S.inv, 'book_' + sid, -1);
   S.gold -= fee;
-  a.skills.push(sid); clampVitals(a);
-  log(`${a.name}이(가) 스킬 「${s.name}」을(를) 배웠다. (${skTag(sid)})`, 'good');
+  a.skills.push(sid);
+  const full = skEquipped(a).length > skillSlots(a); if (full) { a.skoff = a.skoff || {}; a.skoff[sid] = 1; }   // 빌드 82: 칸이 차 있으면 배워서 빼 둔다
+  clampVitals(a);
+  log(`${a.name}이(가) 스킬 「${s.name}」을(를) 배웠다. (${skTag(sid)})${full ? ' 스킬 칸이 차서 빼 두었다.' : ''}`, 'good');
   changed();
   return '';
 }
@@ -483,8 +484,8 @@ function skillUpWhy(a, id) {
   if (a.status !== 'idle') return '길드에 있을 때만';
   const lv = skLv(a, id);
   if (lv >= SK_LV_MAX) return `최고 단계(Lv${SK_LV_MAX})예요`;
-  if (skillNeedsBook(id) && !((S.inv['book_' + id] || 0) > 0)) return `스킬북 「${s.name}」이 한 권 더 필요해요`;
-  if (S.gold < skillUpCost(id, lv + 1)) return `${fmt(skillUpCost(id, lv + 1))}G가 필요해요`;
+  if (skillNeedsBook(id, a) && !((S.inv['book_' + id] || 0) > 0)) return `스킬북 「${s.name}」이 한 권 더 필요해요`;
+  if (S.gold < skillUpCost(id, lv + 1, a)) return `${fmt(skillUpCost(id, lv + 1, a))}G가 필요해요`;
   return '';
 }
 function skillUp(aid, id) {
@@ -492,8 +493,8 @@ function skillUp(aid, id) {
   if (!a) return '';
   if (why) return why + '.';
   const lv = skLv(a, id) + 1;
-  if (skillNeedsBook(id)) addTo(S.inv, 'book_' + id, -1);
-  S.gold -= skillUpCost(id, lv);
+  if (skillNeedsBook(id, a)) addTo(S.inv, 'book_' + id, -1);
+  S.gold -= skillUpCost(id, lv, a);
   a.sl = a.sl || {}; a.sl[id] = lv;
   log(`${a.name}의 「${SKILLS[id].name}」이(가) Lv${lv}이 됐다. (위력 +${Math.round(SK_LV_POW * (lv - 1) * 100)}% · 재사용 -${Math.round(SK_LV_CD * (lv - 1) * 100)}%)`, 'good');
   clampVitals(a); changed();
@@ -504,6 +505,7 @@ function skillToggle(aid, id, what) {
   const a = advById(aid); if (!a || !a.skills.includes(id)) return '';
   const key = what === 'pri' ? 'skpri' : 'skoff';
   a[key] = a[key] || {};
+  if (what === 'off' && a.skoff[id] && skEquipped(a).length >= skillSlots(a)) return `스킬 칸 ${skillSlots(a)}개가 꽉 찼어요. 다른 스킬을 하나 빼고 끼워요.`;   // 빌드 82: 끼우기 · 빼기
   if (a[key][id]) delete a[key][id]; else a[key][id] = 1;
   if (what === 'pri' && a.skpri[id] && a.skoff) delete a.skoff[id];
   if (what === 'off' && a.skoff[id] && a.skpri) delete a.skpri[id];
@@ -941,7 +943,7 @@ function promote(aid, cls) {
   a.cls = cls;
   rideEnsure(a);   // 빌드 65: 용기수가 되면 와이번 (모습 A)
   const jt = jobTraitOf(cls); if (jt) { a.traits = (a.traits || []).filter(t => !(TRAITS[t] && TRAITS[t].job && jobTier(TRAITS[t].job) === jobTier(cls))); a.traits.push(jt); }   // 직업 특성
-  a.skills = [C1.innate, ...a.skills.filter(id => id !== C1.innate)].slice(0, skillSlots(a));
+  a.skills = [C1.innate, ...a.skills.filter(id => id !== C1.innate)]; sk82Fix(a);   // 빌드 82: 배운 스킬은 그대로 · 새 기본 스킬 2개 · 칸을 넘으면 빼 둠
   if (a.post && !isHealer(cls)) a.post = null;
   SLOTS.forEach(([sl]) => { const g = a.eq[sl]; if (g && !gearFits(a, g)) { S.gear.push(g); a.eq[sl] = null; } });
   if (needsArrows(a) && !a.eq.ammo) { a.eq.ammo = makeGear('arrows', arrowTierOf(a.lv), 0); log(`${a.name}이(가) 활을 쏘게 되어 화살을 받았다.`); }
@@ -1241,7 +1243,7 @@ function loadGame() {
 function loadFrom(v) {
   try {
     if (!v || !Array.isArray(v.advs)) return false;
-    if (v.v === 1) { migrate(v); runeRename(); cut69(); heal69(); raid69(); sal69(); concept70(); slot69(); ms72(); scare78(); scroll78(); migrate3(); migrate4(); notes6(); migrate5(); migrateS(); notesB(); notes22(); notes23(); notes25(); notes28(); notes29(); migrate6(); notes30(); migrate7(); notes31(); notes34(); migrate8(); notes36(); notes37(); migrate9(); migrate10(); migrate11(); migrate12(); migrate13(); notes38(); notes39(); notes40(); notes41(); notes42(); notes43(); notes44(); notes45(); notes46(); notes48(); notes49(); notes50(); notes51(); notes52(); notes53(); notes55(); notes56(); notes57(); notes58(); notes59(); notes60(); notes61(); notes62(); notes63(); notes63b(); notes63c(); notes64(); refit65(); migrate14(); notes65(); migrate15(); lowJob66(); migrate16(); notes68(); notes67(); notes68b(); notes69(); notes69b(); notes69c(); notes69d(); notes69e(); notes69f(); notes69g(); notes69h(); notes70(); notes71(); saveGame(); return true; }
+    if (v.v === 1) { migrate(v); runeRename(); cut69(); heal69(); raid69(); sal69(); concept70(); slot69(); ms72(); scare78(); scroll78(); skill82(); migrate3(); migrate4(); notes6(); migrate5(); migrateS(); notesB(); notes22(); notes23(); notes25(); notes28(); notes29(); migrate6(); notes30(); migrate7(); notes31(); notes34(); migrate8(); notes36(); notes37(); migrate9(); migrate10(); migrate11(); migrate12(); migrate13(); notes38(); notes39(); notes40(); notes41(); notes42(); notes43(); notes44(); notes45(); notes46(); notes48(); notes49(); notes50(); notes51(); notes52(); notes53(); notes55(); notes56(); notes57(); notes58(); notes59(); notes60(); notes61(); notes62(); notes63(); notes63b(); notes63c(); notes64(); refit65(); migrate14(); notes65(); migrate15(); lowJob66(); migrate16(); notes68(); notes67(); notes68b(); notes69(); notes69b(); notes69c(); notes69d(); notes69e(); notes69f(); notes69g(); notes69h(); notes70(); notes71(); saveGame(); return true; }
     if (typeof v.v !== 'number' || v.v < 2 || v.v > SAVE_V) return false;   // 판을 올릴 때는 SAVE_V만 올린다
     S = v;
     S.modals = S.modals || []; S.flags = S.flags || {}; S.gear = S.gear || []; S.stats = S.stats || {}; S.pets = S.pets || []; S.pen = S.pen || { inc: [] }; S.bld.pen = S.bld.pen || 0;
@@ -1260,7 +1262,7 @@ function loadFrom(v) {
     if (S.bld.warehouse == null) S.bld.warehouse = 1;
     assocOpen();   // 빌드 72: 창고 건물 (옛 저장은 1단계)
     concept70();                  // 빌드 70 미궁도시 개편 첫 단계: 길드 이름 꼬리 · 경쟁 길드 이름 · 성문 방어전 없앰 (불러올 때마다)
-    slot69(); ms72(); scare78(); scroll78();          // 빌드 69 장비 9칸: 룬은 3칸까지 — 넘친 룬(· 마석)을 빼서 창고로 (불러올 때마다, 넘친 게 없으면 아무것도 안 함)
+    slot69(); ms72(); scare78(); scroll78(); skill82();          // 빌드 69 장비 9칸: 룬은 3칸까지 — 넘친 룬(· 마석)을 빼서 창고로 (불러올 때마다, 넘친 게 없으면 아무것도 안 함)
     if (old < 4) { migrate3(); migrate4(); saveGame(); }
     S.unlocked = S.unlocked || []; S.rank = S.rank || 0;
     notes6();
@@ -1440,7 +1442,7 @@ function migrate12() {
     delete a.hero; delete a.hero2;
     if (Array.isArray(a.skills)) a.skills = a.skills.filter(id => !AWK(id) && SKILLS[id]);
     for (const k of ['sl', 'skoff', 'skpri']) if (a[k]) for (const id of Object.keys(a[k])) if (AWK(id)) delete a[k][id];
-    if (Array.isArray(a.skills) && CLASSES[a.cls] && a.skills.length > skillSlots(a)) a.skills = a.skills.slice(0, skillSlots(a));
+    if (Array.isArray(a.skills) && CLASSES[a.cls]) sk82Fix(a);
   });
   (S.hall || []).forEach(x => { delete x.hero; delete x.hero2; });   // 명예의 전당 용사 배율도 없앴다
   // 빌드 64: 장비 강화(+1~+10)를 없앴다 — 내 장비(창고 · 창고 1~10 · 모험가 · 원정 짐)의 강화 단계를 지우고 성공한 단계만큼 재료 · 돈을 돌려준다. 남의 것(암시장 · 경매 · 투기장 상대 · 손님)은 지우기만

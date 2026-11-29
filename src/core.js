@@ -70,7 +70,8 @@ function runeSum(a, st) {
 }
 function passives(a) {
   const p = {};
-  for (const id of a.skills || []) { const P = SKILLS[id] && SKILLS[id].passive; if (P) { const L = skLvMul(a, id); for (const k in P) p[k] = (p[k] || 0) + P[k] * L; } }   // 스킬 레벨만큼 커진다
+  for (const id of a.skills || []) { if (a.skoff && a.skoff[id]) continue; const P = SKILLS[id] && SKILLS[id].passive;   // 빌드 82: 빼 둔 수동 스킬은 꺼짐
+    if (P) { const L = skLvMul(a, id); for (const k in P) p[k] = (p[k] || 0) + P[k] * L; } }   // 스킬 레벨만큼 커진다
   const MF = mastFx(a); for (const k in MF) p[k] = (p[k] || 0) + MF[k];   // 숙련 (초급·중급·상급)
   return p;
 }
@@ -1385,7 +1386,7 @@ function kill(p, e, f) {
   if (!f.regen) { const gk = f.fb ? 'fb' : f.boss ? 'boss' : 0; if (rnd() < (gk ? GEAR_DROP[gk] : inD ? GEAR_DROP.dungeon : GEAR_DROP.field) * ap) lootGear(p, e, makeGear(dropBase(gt), gt, rollGrade(gt, gk))); }   // 빌드 63 다섯째 묶음: 드랍 줄임 · 레어도는 rollGrade
   { const ea = GEAR_DROP_ON && elemArrowOf(f.id); if (ea && rnd() < (f.boss || f.fb ? 0.3 : 0.012) * ap) lootGear(p, e, makeGear(ea, gt, 0)); }   // 속성 화살: 그 속성 몬스터한테서
   // 스킬북: 빌드 63부터 모든 몬스터가 스킬북 단계를 떨어뜨린다 — 확률은 예전 그대로(bookRate), 어느 책인지는 그 땅의 단계로(우두머리 · 주인은 한 줄 위) · 감정 연구 · 전리품 운이 확률을 올린다
-  if (!f.regen && rnd() < Math.min(1, bookRate(f, e.area) * ap * (1 + luck + hunt + petLuck) * (1 + (foodFx(e).book || 0)))) { const tb = tierBookFor(F.treasure ? raidTier(e.lvo || 10) : F.tier != null ? F.tier : tierOfLv(f.lv), f.boss || f.fb); if (tb) loot(p, e, tb, 1); }   // 꽝이면 없음
+  if (!f.regen) { const bk = sk82Drop(f, (1 + luck + hunt + petLuck) * (1 + (foodFx(e).book || 0)) * ap); if (bk && ITEMS[bk]) loot(p, e, bk, 1); }   // 빌드 82: 스킬마다 정해진 몬스터가 그 스킬북을 (skill82.js SK82_MON) — 무작위 단계 책은 없앰
   bossParts(p, e, f, inD);
   stoneDrops(p, e, f, luck);
   mapDrops(p, e, f, luck);

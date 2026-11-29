@@ -113,8 +113,8 @@ const skLv = (a, id) => (a && a.sl && a.sl[id]) || 1;
 const skLvMul = (a, id) => 1 + SK_LV_POW * (skLv(a, id) - 1);
 // 스킬을 lv단계로 올리는 값: 책이 있는 스킬은 책 한 권 + 돈, 고유·기본·각성 스킬은 돈만
 const isInnate = id => Object.values(CLASSES).some(c => c.innate === id);
-const skillNeedsBook = id => { const s = SKILLS[id]; return !!s && !s.awk && !isInnate(id); };   // 빌드 63: 2차 · 3차 고유 스킬(own)도 스킬북으로 (직업 기본 스킬 · 각성기만 책 없이)
-const skillUpCost = (id, lv) => { const s = SKILLS[id], L = s.lv0 || s.lv; return Math.round((skillNeedsBook(id) ? Math.max(60, L * 30) : Math.max(150, L * 40)) * lv); };   // 빌드 64: 값은 예전 배우는 레벨(lv0)로
+const skillNeedsBook = (id, a) => { const s = SKILLS[id]; return !!s && !s.awk && !isInnate(id) && !(a && typeof sk82Free === 'function' && sk82Free(a, id)); };   // 빌드 82: 기본 · 교관 스킬은 책 없이 (skill82.js)   // 빌드 63: 2차 · 3차 고유 스킬(own)도 스킬북으로 (직업 기본 스킬 · 각성기만 책 없이)
+const skillUpCost = (id, lv, a) => { const s = SKILLS[id], L = s.lv0 || s.lv; return Math.round((skillNeedsBook(id, a) ? Math.max(60, L * 30) : Math.max(150, L * 40)) * lv); };   // 빌드 64: 값은 예전 배우는 레벨(lv0)로
 
 /* ───────── 스킬 ───────── */
 // cls: 배울 수 있는 직업 (all = 모두), lv: 배울 수 있는 레벨, cost: { mp } 또는 { hp: 최대 HP 비율 }

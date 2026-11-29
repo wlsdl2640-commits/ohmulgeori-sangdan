@@ -9,7 +9,7 @@ const HD80_CFG = {
     sk: { bash: 'downcut', taunt: 'taunt', ironwall: 'brace', sweep: 'sweep', berserk: 'warcry', earthsplit: 'earth', warcry: 'warcry', titanblow: 'leap', resolve: 'resolve', riposte: 'counter', shockwave: 'quake' },
     of: { block: 'block', parry: 'block', guard: 'brace', ready: 'counter', raise: 'resolve', salute: 'resolve', taunt: 'taunt' } },
   archer: { id: 'A', def: 'shoot', time: ['buff'],
-    sk: { aimed: 'power', double: 'quick', poisonarrow: 'mana', rain: 'sky', piercing: 'power', tripleshot: 'triple', stormarrows: 'sky', flasharrow: 'mana', scatterarrow: 'power' } },
+    sk: { aimed: 'power', double: 'quick', poisonarrow: 'mana', rain: 'sky', piercing: 'power', tripleshot: 'triple', stormarrows: 'sky', flasharrow: 'mana', scatterarrow: 'power', poisonrain: 'sky' } },
   porter: { id: 'T', def: 'shoot', time: ['shout', 'canteen', 'lighten'],
     sk: { throwjunk: 'throw', shout: 'shout', shieldbag: 'lighten', avalanche: 'avalanche', shockwave: 'quake', medkit: 'canteen', rations: 'shout' } },
   rogue: { id: 'R', def: 'stab', time: ['smoke'],
