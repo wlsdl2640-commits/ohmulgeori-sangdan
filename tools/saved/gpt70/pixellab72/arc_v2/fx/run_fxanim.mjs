@@ -42,7 +42,7 @@ async function one(j) {
       const dir = path.join(H, 'anim', j.key); fs.mkdirSync(dir, { recursive: true });
       for (let i = 0; i <= (j.frames || 16); i++) { const r = await fetch(`https://api.pixellab.ai/mcp/images/${id}/download?index=${i}`); if (r.status !== 200) throw new Error('장 ' + i); fs.writeFileSync(path.join(dir, String(i).padStart(2, '0') + '.png'), Buffer.from(await r.arrayBuffer())); }
       done[j.key].ok = 1; save(); log(`받음 ${j.key}`); return;
-    } catch (e) { log(`!! ${j.key} 실패 ${k + 1}: ${String(e.message).slice(0, 200)}`); await sleep(/limit|concurrent|429/i.test(e.message) ? 60000 : 5000); }
+    } catch (e) { UP = null; log(`!! ${j.key} 실패 ${k + 1}: ${String(e.message).slice(0, 200)}`); await sleep(/limit|concurrent|429/i.test(e.message) ? 60000 : 5000); }
   }
   done[j.key] = { ...(done[j.key] || {}), fail: 1 }; save();
 }

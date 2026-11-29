@@ -1,0 +1,66 @@
+[오후 7:32:55] 보냄 aimed_a_out 27495c65-4eb6-47cc-ade9-edd80fccdbbf
+[오후 7:32:55] 보냄 double_a_out 29f35d91-8850-4701-9abd-0894c85ce737
+[오후 7:32:55] 보냄 double_a_in e8b8a4ee-2ca5-473b-8571-c60f7eafd4b2
+[오후 7:32:55] 보냄 aimed_a_in 283b6152-8697-4f41-8145-f244ec67f807
+[오후 7:34:32] 받음 double_a_in
+[오후 7:34:33] 보냄 poison_a_out 248717b7-38da-4624-9d7f-a6ae6cf6a754
+[오후 7:34:52] 받음 aimed_a_in
+[오후 7:34:53] 보냄 poison_a_in b613af04-33b9-4cf2-98c4-3fe4ffaba079
+[오후 7:35:28] 받음 double_a_out
+[오후 7:35:29] 보냄 rain_c_out b4c205ef-e5b4-4830-a304-8fa439cbd409
+[오후 7:36:13] 받음 aimed_a_out
+[오후 7:36:14] 보냄 rain_c_in 188af81e-36a2-46b9-a86b-7e940632d5c0
+[오후 7:36:28] 받음 poison_a_in
+[오후 7:36:30] 보냄 pierce_out e88713d6-7745-4521-94a3-1605e2b25ce8
+[오후 7:36:43] 받음 poison_a_out
+[오후 7:36:44] 보냄 pierce_in 62a002e8-6b90-4c25-854f-dc6f3cace238
+[오후 7:37:55] 받음 rain_c_in
+[오후 7:37:56] 보냄 triple_c_out 037c922c-4fd9-4a32-ba9a-525661813615
+[오후 7:38:40] 받음 pierce_out
+[오후 7:38:41] 보냄 triple_c_in d16333ba-19f8-4b18-8bce-eb4ca073ec14
+[오후 7:38:46] 받음 pierce_in
+[오후 7:38:47] 보냄 stormmix_out be67cf87-633d-44cb-9694-95ee11209530
+[오후 7:40:43] 받음 triple_c_in
+[오후 7:40:44] 보냄 stormmix_in 2d85c9cc-3500-49d4-a759-6dfd1f925954
+[오후 7:41:15] 받음 triple_c_out
+[오후 7:41:16] 보냄 flash_a_out 03e60e1d-629b-49e6-811c-665a07ad3731
+[오후 7:41:24] 받음 stormmix_out
+[오후 7:41:26] 보냄 flash_a_in ce1a6cef-ee0f-4492-9fd3-83468fcab57d
+[오후 7:41:56] !! rain_c_out 실패 1: 장 36
+[오후 7:41:57] !! stormmix_in 실패 1: 받기 503
+[오후 7:41:57] !! flash_a_in 실패 1: 받기 503
+[오후 7:42:01] !! flash_a_out 실패 1: 받기 503
+[오후 7:42:03] !! rain_c_out 실패 2: 작업 번호 없음 error: (psycopg.OperationalError) connection failed: connection to server at "52.209.89.87", port 6543 failed: FATAL:  terminating connection due to administrator command
+Multiple connection 
+[오후 7:42:04] !! flash_a_in 실패 2: 작업 번호 없음 error: (psycopg.OperationalError) connection failed: connection to server at "108.128.216.176", port 6543 failed: FATAL:  terminating connection due to administrator command
+Multiple connecti
+[오후 7:42:27] !! flash_a_out 실패 2: terminated
+[오후 7:42:27] !! stormmix_in 실패 2: terminated
+[오후 7:47:08] !! rain_c_out 실패 3: fetch failed
+[오후 7:47:23] !! flash_c_out 실패 1: Unexpected token '<', "<html>
+<h"... is not valid JSON
+[오후 7:47:27] !! flash_a_in 실패 3: fetch failed
+[오후 7:47:29] !! flash_c_out 실패 2: Unexpected token '<', "<html>
+<h"... is not valid JSON
+[오후 7:47:32] !! flash_a_out 실패 3: fetch failed
+[오후 7:47:33] !! flash_c_in 실패 1: Unexpected token '<', "<html>
+<h"... is not valid JSON
+[오후 7:47:33] !! stormmix_in 실패 3: fetch failed
+[오후 7:47:34] !! flash_c_out 실패 3: Unexpected token '<', "<html>
+<h"... is not valid JSON
+[오후 7:47:37] !! hitimp_out 실패 1: Unexpected token '<', "<html>
+<h"... is not valid JSON
+[오후 7:47:39] !! hitimp_in 실패 1: Unexpected token '<', "<html>
+<h"... is not valid JSON
+[오후 7:47:39] !! flash_c_in 실패 2: Unexpected token '<', "<html>
+<h"... is not valid JSON
+[오후 7:47:43] !! hitimp_out 실패 2: Unexpected token '<', "<html>
+<h"... is not valid JSON
+[오후 7:47:44] !! flash_c_in 실패 3: Unexpected token '<', "<html>
+<h"... is not valid JSON
+[오후 7:47:48] !! hitimp_out 실패 3: Unexpected token '<', "<html>
+<h"... is not valid JSON
+[오후 7:47:54] !! hitimp_in 실패 2: Unexpected token '<', "<html>
+<h"... is not valid JSON
+[오후 7:47:59] !! hitimp_in 실패 3: 올리기 {"detail":"this upload URL has expired (they last 15 minutes) — call get_upload_url for a new one"}
+[오후 7:48:04] 끝 — 12 / 20

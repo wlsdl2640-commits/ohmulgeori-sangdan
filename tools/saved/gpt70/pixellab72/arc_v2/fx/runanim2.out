@@ -1,0 +1,25 @@
+[오후 7:48:15] !! rain_c_out 실패 1: Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 7:48:15] !! stormmix_in 실패 1: Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 7:48:15] !! flash_a_out 실패 1: Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 7:48:21] !! rain_c_out 실패 2: Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 7:48:21] !! flash_a_out 실패 2: Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 7:48:21] !! stormmix_in 실패 2: Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 7:48:57] !! rain_c_out 실패 3: Cannot read properties of null (reading '0')
+[오후 7:48:57] !! flash_a_out 실패 3: Cannot read properties of null (reading '0')
+[오후 7:48:57] !! stormmix_in 실패 3: Cannot read properties of null (reading '0')
+[오후 7:49:03] !! flash_c_out 실패 1: Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 7:49:03] !! flash_c_in 실패 1: Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 7:49:34] !! flash_a_in 실패 1: Cannot read properties of null (reading '0')
+[오후 7:49:39] !! flash_c_out 실패 2: Cannot read properties of null (reading '0')
+[오후 7:49:39] !! flash_c_in 실패 2: Cannot read properties of null (reading '0')
+[오후 7:49:44] !! flash_c_out 실패 3: Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 7:49:44] !! flash_c_in 실패 3: Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 7:49:49] !! hitimp_in 실패 1: Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 7:49:49] !! hitimp_out 실패 1: Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 7:50:09] !! flash_a_in 실패 2: Cannot read properties of null (reading '0')
+[오후 7:50:25] !! hitimp_in 실패 2: Cannot read properties of null (reading '0')
+[오후 7:50:25] !! hitimp_out 실패 2: Cannot read properties of null (reading '0')
+[오후 7:50:44] !! flash_a_in 실패 3: Cannot read properties of null (reading '0')
+[오후 7:51:00] !! hitimp_in 실패 3: Cannot read properties of null (reading '0')
+[오후 7:51:00] !! hitimp_out 실패 3: Cannot read properties of null (reading '0')
+[오후 7:51:05] 끝 — 12 / 20

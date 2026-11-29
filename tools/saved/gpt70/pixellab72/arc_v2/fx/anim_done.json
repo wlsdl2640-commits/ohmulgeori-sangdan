@@ -1,0 +1,74 @@
+{
+ "aimed_a_out": {
+  "id": "27495c65-4eb6-47cc-ade9-edd80fccdbbf",
+  "ok": 1
+ },
+ "double_a_out": {
+  "id": "29f35d91-8850-4701-9abd-0894c85ce737",
+  "ok": 1
+ },
+ "double_a_in": {
+  "id": "e8b8a4ee-2ca5-473b-8571-c60f7eafd4b2",
+  "ok": 1
+ },
+ "aimed_a_in": {
+  "id": "283b6152-8697-4f41-8145-f244ec67f807",
+  "ok": 1
+ },
+ "poison_a_out": {
+  "id": "248717b7-38da-4624-9d7f-a6ae6cf6a754",
+  "ok": 1
+ },
+ "poison_a_in": {
+  "id": "b613af04-33b9-4cf2-98c4-3fe4ffaba079",
+  "ok": 1
+ },
+ "rain_c_in": {
+  "id": "188af81e-36a2-46b9-a86b-7e940632d5c0",
+  "ok": 1
+ },
+ "pierce_out": {
+  "id": "e88713d6-7745-4521-94a3-1605e2b25ce8",
+  "ok": 1
+ },
+ "pierce_in": {
+  "id": "62a002e8-6b90-4c25-854f-dc6f3cace238",
+  "ok": 1
+ },
+ "triple_c_out": {
+  "id": "037c922c-4fd9-4a32-ba9a-525661813615",
+  "ok": 1
+ },
+ "triple_c_in": {
+  "id": "d16333ba-19f8-4b18-8bce-eb4ca073ec14",
+  "ok": 1
+ },
+ "stormmix_out": {
+  "id": "be67cf87-633d-44cb-9694-95ee11209530",
+  "ok": 1
+ },
+ "rain_c_out": {
+  "fail": 1
+ },
+ "flash_a_out": {
+  "fail": 1
+ },
+ "stormmix_in": {
+  "fail": 1
+ },
+ "flash_c_out": {
+  "fail": 1
+ },
+ "flash_c_in": {
+  "fail": 1
+ },
+ "flash_a_in": {
+  "fail": 1
+ },
+ "hitimp_in": {
+  "fail": 1
+ },
+ "hitimp_out": {
+  "fail": 1
+ }
+}

@@ -91,14 +91,17 @@ def pack(eff, pk, mode, place, dx=0, dy=0, name=''):
         if b: bb = b if bb is None else (min(bb[0], b[0]), min(bb[1], b[1]), max(bb[2], b[2]), max(bb[3], b[3]))
     eff = [e.crop(bb) for e in eff]; w, h = eff[0].size
     pb = eff[pk].getbbox() or (0, 0, w, h)
-    if mode == 'fly': ax, ay = core(eff[pk])
+    if mode == 'fly' and place == 'tip':   # 궁수 화살 줄기: 화살촉(오른쪽 끝)이 닻 — 줄기가 뒤로 끌린다, lx = 줄기 왼쪽 끝
+        ax, ay = pb[2] - 1, core(eff[pk])[1]
+    elif mode == 'fly': ax, ay = core(eff[pk])
+    elif place == 'k': ax, ay = core(eff[pk])   # 빛 덩어리 가운데 (산탄 화살 — 화살대가 왼쪽에 붙어 있어 상자 가운데가 아니다)
     elif place == 'c': ax, ay = (pb[0] + pb[2]) / 2, (pb[1] + pb[3]) / 2
     elif place == 'bl': ax, ay = pb[0], pb[3]   # 왼쪽 아래 (대지 가르기 — 쓴 사람 발 앞에서 적 쪽으로 갈라진다)
     else: ax, ay = (pb[0] + pb[2]) / 2, pb[3]
     strip = Image.new('RGBA', (w * len(eff), h))
     for i, e in enumerate(eff): strip.alpha_composite(e, (i * w, 0))
     if PRE: strip.save(os.path.join(PRE, name + '.png'))
-    return {'w': w, 'h': h, 'n': len(eff), 'pk': pk, 'mode': mode, 'place': place, 'ax': round(ax, 1), 'ay': round(ay, 1), 'dx': dx, 'dy': dy, 'url': png_url(strip)}
+    return {'w': w, 'h': h, 'n': len(eff), 'pk': pk, 'mode': mode, 'place': place, 'ax': round(ax, 1), 'ay': round(ay, 1), 'dx': dx, 'dy': dy, 'lx': pb[0], 'url': png_url(strip)}
 
 FX = {}
 # 마법사 (줄 이름 = hd80 동작 줄 — 게임 스킬은 HD80_CFG.mage.sk가 줄로 바꾼다)
@@ -183,6 +186,30 @@ for i in range(5):
     c = Image.new('RGBA', apk.size); c.alpha_composite(Image.fromarray(a2), (round(acx - acx * s), round(aby - aby * s))); agrow.append(c)
 FX['porter']['avalanche'] = pack(agrow + [apk] * 2 + aseq, 5, 'tgt', 'b', 0, 0, 'porter_avalanche'); print('porter avalanche', FX['porter']['avalanche']['n'])
 FX['porter']['quake'] = FX['warrior']['quake']
+
+# 궁수 (11-29 대표님 「조준 사격 1 · 연사 1 · 독화살 1 · 화살비 3 · 관통 사격 2 · 삼연사 3 · 폭풍 화살 = 1의 작은 토네이도 + 3 · 섬광 화살 1 ·
+#   섬광 3 = 새 스킬 산탄 화살 · 화살 맞음은 1 맨 끝 타격만 · 기본 사격은 활시위에 올라가는 그 화살 크기로」 — arc_v2/fx/KEEP.md)
+#   줄 이름 = 게임 스킬 id (같은 동작 줄을 나눠 쓰는 스킬이 많아 fx81Of가 스킬 id를 먼저 본다) · 기본 사격은 def 줄 shoot.
+AD = os.path.join(PL, 'arc_v2', 'fx')
+def arc_frames(k, tin, stretch=1):
+    smooth = load_smooth(AD); cwd = os.getcwd(); os.chdir(AD)
+    try: eff, pk = smooth(k, stretch_out=stretch)
+    finally: os.chdir(cwd)
+    pre = eff[:pk]; idx = [round(i * (len(pre) - 1) / max(1, tin - 1)) for i in range(tin)] if pre else []
+    return [pre[i] for i in idx] + eff[pk:], len(idx)
+ARC = {'aimed': ('aimed_a', 'fly', 'tip', 4), 'double': ('double_a', 'fly', 'tip', 4), 'poisonarrow': ('poison_a', 'fly', 'tip', 4),
+       'piercing': ('pierce', 'fly', 'tip', 4), 'tripleshot': ('triple_c', 'fly', 'tip', 4),
+       'rain': ('rain_c', 'tgt', 'b', 8), 'stormarrows': ('stormmix', 'tgt', 'b', 10), 'flasharrow': ('flash_a', 'tgt', 'c', 5), 'scatterarrow': ('flash_c', 'tgt', 'k', 5)}
+FX['archer'] = {}
+for row, (k, mode, place, tin) in ARC.items():
+    if not (os.path.isdir(os.path.join(AD, 'anim', k + '_in')) and os.path.isdir(os.path.join(AD, 'anim', k + '_out'))): print('skip', k); continue
+    eff, pk = arc_frames(k, tin, 1 if mode == 'fly' else 2)
+    FX['archer'][row] = pack(eff, pk, mode, place, 0, 0, 'archer_' + row); print('archer', row, FX['archer'][row]['n'], FX['archer'][row]['w'], FX['archer'][row]['h'])
+# 기본 사격: 활시위 위 화살(arrow_small.png — 동작 그림 shoot 7장의 화살) 그대로 날아가 맞으면 화살 맞음(① 맨 끝 타격 hitimp) 장
+if os.path.isdir(os.path.join(AD, 'anim', 'hitimp_out')):
+    arw2 = Image.open(os.path.join(AD, 'arrow_small.png')).convert('RGBA')   # 동작 그림 칸(156)과 같은 크기 — pack이 동작 그림(hd80 export)처럼 절반으로 줄인다
+    ieff, ipk = arc_frames('hitimp', 3, 1); ieff = [psc(e, 0.6) for e in ieff[ipk:]]
+    FX['archer']['shoot'] = pack(center([arw2] + ieff), 0, 'fly', 'c', 0, 0, 'archer_shoot'); print('archer shoot', FX['archer']['shoot']['n'])
 
 js = '/* 빌드 81: 고른 픽셀랩 스킬 효과 (마법사 · 사제 · 도적 · 전사 · 짐꾼 1차) — tools/saved/fx81/export_fx81.py로 뽑는다, 손으로 고치지 말 것. fx81.js가 그린다 */\nconst FX81_DATA = ' + json.dumps(FX, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(OUT, 'w', encoding='utf-8', newline='\n').write(js)

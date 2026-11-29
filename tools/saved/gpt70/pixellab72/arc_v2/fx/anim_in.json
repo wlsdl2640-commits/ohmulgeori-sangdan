@@ -1,0 +1,182 @@
+[
+ {
+  "key": "aimed_a_out",
+  "src": "aimed_a/00.png",
+  "desc": "The wind spiral keeps turning and unwinds into thin wisps that drift backward and fade, the amber tip glint flares once and dims, until nothing remains. The motion is slow, continuous and smooth across every frame: nothing appears or disappears suddenly, everything fades gradually.",
+  "subject": "a slim arrow flying right wrapped in a pale green wind spiral with an amber glint at the tip",
+  "pose": "the effect at full brightness",
+  "frames": 40,
+  "seed": 7
+ },
+ {
+  "key": "aimed_a_in",
+  "src": "aimed_a/00.png",
+  "desc": "The wind spiral winds back inward toward the arrow tip and shrinks to a thin line that vanishes. Slow, continuous and smooth across every frame, nothing pops in or out suddenly.",
+  "subject": "a slim arrow flying right wrapped in a pale green wind spiral with an amber glint at the tip",
+  "pose": "the effect at full brightness",
+  "frames": 24,
+  "seed": 11
+ },
+ {
+  "key": "double_a_out",
+  "src": "double_a/00.png",
+  "desc": "The wind streaks thin out and drift backward as fading wisps, the small air puffs spread and dissolve, until nothing remains. The motion is slow, continuous and smooth across every frame: nothing appears or disappears suddenly, everything fades gradually.",
+  "subject": "two slim arrows flying right one after another with short pale wind streaks",
+  "pose": "the effect at full brightness",
+  "frames": 40,
+  "seed": 7
+ },
+ {
+  "key": "double_a_in",
+  "src": "double_a/00.png",
+  "desc": "The streaks retract toward the arrow tips and shrink to thin lines that vanish. Slow, continuous and smooth across every frame, nothing pops in or out suddenly.",
+  "subject": "two slim arrows flying right one after another with short pale wind streaks",
+  "pose": "the effect at full brightness",
+  "frames": 24,
+  "seed": 11
+ },
+ {
+  "key": "poison_a_out",
+  "src": "poison_a/00.png",
+  "desc": "The venom drops fall and pop into small green bubbles, the green trail thins and fades, until nothing remains. The motion is slow, continuous and smooth across every frame: nothing appears or disappears suddenly, everything fades gradually.",
+  "subject": "a slim arrow flying right with a dripping green venom tip and a trail of toxic drops",
+  "pose": "the effect at full brightness",
+  "frames": 40,
+  "seed": 7
+ },
+ {
+  "key": "poison_a_in",
+  "src": "poison_a/00.png",
+  "desc": "The venom trail retracts toward the arrow tip and the drops shrink back into the tip until it vanishes. Slow, continuous and smooth across every frame, nothing pops in or out suddenly.",
+  "subject": "a slim arrow flying right with a dripping green venom tip and a trail of toxic drops",
+  "pose": "the effect at full brightness",
+  "frames": 24,
+  "seed": 11
+ },
+ {
+  "key": "rain_c_out",
+  "src": "rain_c/00.png",
+  "desc": "The wind arcs swirl and unravel into fading wisps, the dust bursts spread low and settle, the arrows dim, until nothing remains. The motion is slow, continuous and smooth across every frame: nothing appears or disappears suddenly, everything fades gradually.",
+  "subject": "a volley of glowing green arrows falling diagonally to the ground with wind arcs and dust bursts",
+  "pose": "the effect at full brightness",
+  "frames": 40,
+  "seed": 7
+ },
+ {
+  "key": "rain_c_in",
+  "src": "rain_c/00.png",
+  "desc": "The arrows and wind arcs pull back up and away along their diagonal paths, shrinking and fading until nothing remains. Slow, continuous and smooth across every frame, nothing pops in or out suddenly.",
+  "subject": "a volley of glowing green arrows falling diagonally to the ground with wind arcs and dust bursts",
+  "pose": "the effect at full brightness",
+  "frames": 24,
+  "seed": 11
+ },
+ {
+  "key": "pierce_out",
+  "src": "pierce/00.png",
+  "desc": "The spiral rings keep spinning and widen as they fade, the lance thins from the back toward the tip into small fading sparks, until nothing remains. The motion is slow, continuous and smooth across every frame: nothing appears or disappears suddenly, everything fades gradually.",
+  "subject": "a long straight lance of pale wind energy with an arrow at its tip and spiral rings around the shaft",
+  "pose": "the effect at full brightness",
+  "frames": 40,
+  "seed": 7
+ },
+ {
+  "key": "pierce_in",
+  "src": "pierce/00.png",
+  "desc": "The lance retracts back toward the tip, the rings shrink into it, becoming a thin line that vanishes. Slow, continuous and smooth across every frame, nothing pops in or out suddenly.",
+  "subject": "a long straight lance of pale wind energy with an arrow at its tip and spiral rings around the shaft",
+  "pose": "the effect at full brightness",
+  "frames": 24,
+  "seed": 11
+ },
+ {
+  "key": "triple_c_out",
+  "src": "triple_c/00.png",
+  "desc": "The wind trails thin and curl backward into fading wisps, the air burst dissolves, the arrows dim, until nothing remains. The motion is slow, continuous and smooth across every frame: nothing appears or disappears suddenly, everything fades gradually.",
+  "subject": "three glowing green-gold arrows flying right in a narrow fan spread with a burst of air where they split",
+  "pose": "the effect at full brightness",
+  "frames": 40,
+  "seed": 7
+ },
+ {
+  "key": "triple_c_in",
+  "src": "triple_c/00.png",
+  "desc": "The three arrows converge back toward the split point and the trails shrink into it until it vanishes. Slow, continuous and smooth across every frame, nothing pops in or out suddenly.",
+  "subject": "three glowing green-gold arrows flying right in a narrow fan spread with a burst of air where they split",
+  "pose": "the effect at full brightness",
+  "frames": 24,
+  "seed": 11
+ },
+ {
+  "key": "stormmix_out",
+  "src": "stormmix/00.png",
+  "desc": "The vortex keeps spinning slowly while fading and dissolving, the tornado spins down and thins out, the falling arrows dim, the dust ring settles, until nothing remains. The motion is slow, continuous and smooth across every frame: nothing appears or disappears suddenly, everything fades gradually.",
+  "subject": "a swirling green-gold wind vortex in the sky raining glowing arrows down around a small pale tornado onto a ring of dust",
+  "pose": "the effect at full brightness",
+  "frames": 40,
+  "seed": 7
+ },
+ {
+  "key": "stormmix_in",
+  "src": "stormmix/00.png",
+  "desc": "The vortex spins smaller and smaller toward its center, the tornado shrinks into the ground and the arrows pull back up into the vortex until nothing remains. Slow, continuous and smooth across every frame, nothing pops in or out suddenly.",
+  "subject": "a swirling green-gold wind vortex in the sky raining glowing arrows down around a small pale tornado onto a ring of dust",
+  "pose": "the effect at full brightness",
+  "frames": 24,
+  "seed": 11
+ },
+ {
+  "key": "flash_a_out",
+  "src": "flash_a/00.png",
+  "desc": "The light burst softly expands a little and dims, the rays shorten and fade, the small motes drift outward and fade, until nothing remains. The motion is slow, continuous and smooth across every frame: nothing appears or disappears suddenly, everything fades gradually.",
+  "subject": "a bright golden-white burst of light with short radiating rays at an arrowhead",
+  "pose": "the effect at full brightness",
+  "frames": 40,
+  "seed": 7
+ },
+ {
+  "key": "flash_a_in",
+  "src": "flash_a/00.png",
+  "desc": "The light burst shrinks into a single bright point at the center and vanishes. Slow, continuous and smooth across every frame, nothing pops in or out suddenly.",
+  "subject": "a bright golden-white burst of light with short radiating rays at an arrowhead",
+  "pose": "the effect at full brightness",
+  "frames": 24,
+  "seed": 11
+ },
+ {
+  "key": "flash_c_out",
+  "src": "flash_c/00.png",
+  "desc": "The green ring expands and fades, the golden shards fly further forward and dim, the burst core shrinks, until nothing remains. The motion is slow, continuous and smooth across every frame: nothing appears or disappears suddenly, everything fades gradually.",
+  "subject": "an arrow exploding on impact into a green ring and a burst of golden shards flying forward",
+  "pose": "the effect at full brightness",
+  "frames": 40,
+  "seed": 7
+ },
+ {
+  "key": "flash_c_in",
+  "src": "flash_c/00.png",
+  "desc": "The burst collapses back into the arrow tip, the ring and shards shrinking into the center until it vanishes. Slow, continuous and smooth across every frame, nothing pops in or out suddenly.",
+  "subject": "an arrow exploding on impact into a green ring and a burst of golden shards flying forward",
+  "pose": "the effect at full brightness",
+  "frames": 24,
+  "seed": 11
+ },
+ {
+  "key": "hitimp_out",
+  "src": "hitimp/00.png",
+  "desc": "The spark burst flares slightly and shrinks, the embers fly outward and fade, until nothing remains. The motion is slow, continuous and smooth across every frame: nothing appears or disappears suddenly, everything fades gradually.",
+  "subject": "a small sharp orange-white impact spark burst with a few tiny embers",
+  "pose": "the effect at full brightness",
+  "frames": 40,
+  "seed": 7
+ },
+ {
+  "key": "hitimp_in",
+  "src": "hitimp/00.png",
+  "desc": "The spark burst shrinks into a single bright point at the center and vanishes. Slow, continuous and smooth across every frame, nothing pops in or out suddenly.",
+  "subject": "a small sharp orange-white impact spark burst with a few tiny embers",
+  "pose": "the effect at full brightness",
+  "frames": 24,
+  "seed": 11
+ }
+]

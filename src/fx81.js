@@ -8,7 +8,7 @@ const FX81_FPS = 14, FX81_FLY_POST = 3, FX81_POST_MAX = 1.6;   // 맞은 뒤 사
 function fx81Of(a, sid, basic) {
   if (typeof FX81_DATA === 'undefined' || !a || typeof hdWarOn !== 'function' || !hdWarOn(a)) return null;
   const c = jobBase(a.cls), C = typeof HDCFG !== 'undefined' && HDCFG[c], D = FX81_DATA[c]; if (!C || !D) return null;
-  const row = sid ? (C.sk && C.sk[sid]) || (D[sid] ? sid : null) : basic ? C.def : null;
+  const row = sid ? (D[sid] ? sid : (C.sk && C.sk[sid])) : basic ? C.def : null;   // 빌드 82: 스킬 id 효과가 먼저 (궁수는 동작 줄 하나를 여러 스킬이 나눠 씀)
   return row && D[row] ? { c, row, D: D[row] } : null;
 }
 function fx81Img(D) { if (!D.img) { D.img = new Image(); D.img.src = D.url; } return D.img.complete && D.img.naturalWidth ? D.img : null; }
@@ -22,8 +22,10 @@ function fx81Draw(g, f, t) {
   let i, x, y;
   if (D.mode === 'fly') {
     const t1 = f.T - f.fd;   // 떠나는 때
-    if (t < t1) { i = Math.floor(D.pk - (t1 - t) * FX81_FPS); x = f.x0; y = f.y0; }
-    else if (t < f.T) { const k = (t - t1) / Math.max(0.01, f.fd); i = D.pk; x = f.x0 + (f.x1 - f.x0) * k; y = f.y0 + (f.y1 - f.y0) * k; }
+    let x0 = f.x0;
+    if (D.place === 'tip') { x0 = f.x0 + (D.ax - D.lx) * f.hk * f.dir; if ((x0 - f.x1) * f.dir > 0) x0 = f.x1; }   // 빌드 82 궁수 화살 줄기: 줄기 뒤끝이 활에서 시작한다 (닻 = 화살촉)
+    if (t < t1) { i = Math.floor(D.pk - (t1 - t) * FX81_FPS); x = x0; y = f.y0; }
+    else if (t < f.T) { const k = (t - t1) / Math.max(0.01, f.fd); i = D.pk; x = x0 + (f.x1 - x0) * k; y = f.y0 + (f.y1 - f.y0) * k; }
     else { i = Math.floor(D.pk + (t - f.T) * FX81_FPS * f.sp); x = f.x1; y = f.y1; }
   } else {
     i = Math.floor(D.pk + (t - f.T) * FX81_FPS * (t > f.T ? f.sp : 1));
