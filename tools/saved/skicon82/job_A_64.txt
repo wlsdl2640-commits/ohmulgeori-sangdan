@@ -1,0 +1,24 @@
+status: review (64 candidates)
+id: ca2d82a0-c0b2-403e-9d04-926e1a87121c
+description: RPG skill icon, one clear emblem object centered, bold dark outline, readable at small size: a fantasy skill emblem
+
+frames (use these indices with select_object_frames):
+  https://backblaze.pixellab.ai/file/pixellab-characters/objects/497df63d-8856-4fdd-b280-743697dc4ed3/ca2d82a0-c0b2-403e-9d04-926e1a87121c/rotations/frame_{i}.png  i: 0-63
+
+hint: select_object_frames(object_id="ca2d82a0-c0b2-403e-9d04-926e1a87121c", indices=[0, 1])
+  or: dismiss_review(object_id="ca2d82a0-c0b2-403e-9d04-926e1a87121c")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
