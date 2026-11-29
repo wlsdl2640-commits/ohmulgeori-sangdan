@@ -1528,3 +1528,10 @@
 - 아직: 문지기가 굴문에서 빠져나오는 등장 연출 · 3-10 함정 · 3-12 비콘 · 선택 굴 「돌울림 굴」(데모 뒤) · 굴턱 마을.
 - 확인: 세션 작업 폴더 `scratchpad/ui79/ant82.mjs`(MODE fight ST=… · walk 3-9 → 3-10) — 오류 0.
 
+## 전사 · 짐꾼 스킬 효과 · 버프 머리 위 아이콘 (빌드 82, 11-29 대표님 「ㅇㅋ」 — 고른 기록 그대로, wip-70)
+- 고른 기록: 전사 = `tools/saved/gpt70/pixellab72/war_v2/fx3/KEEP.md`(11-25 ~ 26 「전사 1차 효과 모두 정해짐」) · 짐꾼 = 11-25 12:21 「석궁쏘기4 · 짐던지기4 · …」 뒤 11-27 16:04 「짐꾼 스킬효과는 1, 2, 2」 = 석궁 ① bolt_1 · 짐 던지기 ② junk_2 · 짐 사태 ② aval_2(움직임을 뽑아 둔 것이 그 셋 — por_v1/fx/anim).
+- `tools/saved/fx81/export_fx81.py`에 전사(slash ← slash_c · downcut · sweep ← sweep_a · counter · earth(닻 'bl') · leap · resolve ← resolve_a — 자리 · 생기는 장 · 늘이기는 mk_fx3.py P · 발 (120, 206) · 모두 self) · 충격파 quake(war_v2/vfx/gen/quake_anim 17장 — 전사 · 짐꾼 같이) · 짐꾼(shoot = 작은 볼트 + 맞은 불꽃 fly · throw = 작은 짐 + 원래 크기 fly · avalanche = 커지며 쏟아짐 tgt — mk_porfx_gif.py와 같은 자르기 · 크기). 줄 이름은 HD80_CFG.warrior/porter.sk가 바꾸는 동작 줄.
+- 넣지 않은 것: 두 번 베기 · 발굽 끊기 · 방패 착지 · 방패 셋(두드리기 ⑥ · 막기 ② · 밀치기 4) — 지금 게임 스킬에 그 동작 줄이 이어져 있지 않다(HD80_CFG.warrior.sk에 없음). 몸 감싸는 버프(자세 고정 B · 강철 피부 B · 도발 v4 · 돌격 함성 v5)는 효과 도구 그림에 전사 몸까지 들어 있어 그대로 못 얹는다 → 엔진의 몸 빛(skGhosts) + 머리 위 아이콘.
+- **버프 머리 위 아이콘**(11-25 대표님 「버프 스킬은 전부 머리 위에 관련 아이콘이 나왔다 사라지게」): `tools/saved/fx81/export_hud82.py` → `src/data-hud82.js`(war_v2/fx4/buffhud.py badge — 철벽 · 강철 피부 · 결의 · 돌격 함성 · 광폭화 · 수호 · 짐꾼의 함성 · 물통 돌리기 · 짐 덜어 주기, 도발은 진홍 「!」) · fx81.js `hud82Of/hud82Push/hud82Draw`(솟음 · 숨쉼 · 1.9초 · 옅어짐) · view.js skill 사건 · fx()의 'hud82'.
+- 확인: 세션 작업 폴더 `scratchpad/ui79/fx82.mjs`(전사 둘 · 짐꾼 · 사제 — 넣은 효과 · 아이콘 목록) — 오류 0.
+

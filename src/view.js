@@ -1082,6 +1082,7 @@ function events(e, pos, t, team, p) {
       else if (s && s.kind === 'dot' && mot && !x.pet) { const mk = motPick(ma, x.id, 0, s.fx || (s.magic ? 'magic' : 'melee')), sk2 = sk && sk.mot ? x.id : null; V.mot['a' + ma.id] = { t, sid: x.id, dot: 1, n: {}, q: [{ mk, t0: t, f0: 0, sk: sk2, T: motT(mk, sk2 && sk.hold, ma) }] }; }   // 지속 피해 스킬도 동작 (빌드 42)
       else if (s && !mot && (s.kind === 'mdmg' || s.kind === 'heal' || s.kind === 'regen')) V.atk['a' + x.s] = t;
       const c81 = cast && aq ? fx81Of(ma, x.id) : null;   // 빌드 81: 강화 · 치유 · 보호막의 픽셀랩 효과 (쓴 사람 자리)
+      if (cast && aq && hud82Of(ma, x.id)) hud82Push(x.id, x.s, t + 0.2);   // 빌드 82: 버프 스킬 머리 위 아이콘
       if (c81 && c81.D.mode === 'self') fx81Push(c81, x.s, t + 0.35, 0, null, null, null, V.dir || 1);
       else if (cast && sk && sk.cast && aq) V.fx.push({ k: 'skc', id: x.id, x: aq[0], y: aq[1], z: zAt(aq[1]), dir: V.dir || 1, t0: t, d: 1.6, tg: sk.party ? team.filter(m => !m.down && m.id !== x.s).map(m => at('a' + m.id)).filter(Boolean).map(q => [q[0], q[1], zAt(q[1])]) : [] });
     } else if (x.type === 'buff') {
@@ -1181,7 +1182,8 @@ function fx(g, t) {
   for (const f of V.fx) {
     const k = (t - f.t0) / f.d;
     if (k < 0) continue;
-    if (f.k === 'px81') { fx81Draw(g, f, t); continue; }   // 빌드 81: 픽셀랩 스킬 효과
+    if (f.k === 'px81') { fx81Draw(g, f, t); continue; }
+    if (f.k === 'hud82') { hud82Draw(g, f, t); continue; }   // 빌드 82: 버프 머리 위 아이콘   // 빌드 81: 픽셀랩 스킬 효과
     if (f.k === 'skh' || f.k === 'skw' || f.k === 'skq' || f.k === 'skc' || f.k === 'shk' || f.k === 'skp') { skDraw(g, f, t); continue; }   // 스킬 효과 (빌드 41) · 투사체 (빌드 43에서 바로잡음)
     if (f.k === 'ubat' || f.k === 'unova' || f.k === 'uspin' || f.k === 'urat' || f.k === 'ustorm' || f.k === 'ublizz' || f.k === 'usand' || f.k === 'ublade' || f.k === 'uflood' || f.k === 'ucoil' || f.k === 'umiasma' || f.k === 'urock' || f.k === 'ufire' || f.k === 'umeteor' || f.k === 'upillar' || f.k === 'ufang' || f.k === 'ulash' || f.k === 'utwist' || f.k === 'ufeath' || f.k === 'uzap' || f.k === 'uchain' || f.k === 'ugas') { fmotDraw(g, f, t); continue; }   // 몬스터 광역기 (빌드 43·44 · 48 번개 폭풍 · 49 눈보라 · 50 모래 해일 · 57 화산탄 비 · 불기둥 · 58 땅속 독니 · 가시 덩굴 채찍 · 59 회오리바람 · 깃털 폭풍 · 60 뇌전 숨결 · 번개 사슬)
     const L = f.x1 != null ? Math.hypot(f.x1 - f.x0, f.y1 - f.y0) || 1 : 1, AH = f.arc != null ? f.arc : f.k === 'arrow' ? 10 : 4;   // 포물선 높이 (사선으로 쏜 화살은 높이)

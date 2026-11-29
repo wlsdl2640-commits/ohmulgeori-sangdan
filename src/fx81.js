@@ -34,3 +34,18 @@ function fx81Draw(g, f, t) {
   g.save(); g.translate(Math.round(x * 2) / 2, Math.round(y * 2) / 2); g.scale(f.dir * f.hk, f.hk);
   g.drawImage(img, i * D.w, 0, D.w, D.h, -D.ax, -D.ay, D.w, D.h); g.restore();
 }
+
+// ───────── 빌드 82: 버프 스킬 머리 위 아이콘 (11-25 대표님 「버프 스킬은 전부 머리 위에 관련 아이콘이 나왔다 사라지게」 — war_v2/fx4/buffhud.py와 같은 움직임) ─────────
+//   그림 data-hud82.js(HUD82_DATA — export_hud82.py) · 픽셀랩 그림으로 싸우는 모험가만 · 시전 사건(view.js skill)에서 넣는다.
+//   아래에서 솟아(옅게 → 진하게) 살짝 넘쳤다 자리 잡고, 1칸 위아래로 숨 쉬다, HUD82_T초 동안 보이고 끝에서 옅어진다. 그림 두 칸 = 논리 한 칸 × 넓은 맵 배율.
+const HUD82_T = 1.9, HUD82_RISE = [[10, 0.35], [5, 0.7], [-2, 1], [1, 1], [0, 1]], HUD82_IMG = {};
+function hud82Of(a, sid) { return typeof HUD82_DATA !== 'undefined' && HUD82_DATA[sid] && a && typeof hdWarOn === 'function' && hdWarOn(a) ? HUD82_DATA[sid] : null; }
+function hud82Push(sid, aid, t) { V.fx.push({ k: 'hud82', sid, aid, t0: t, d: HUD82_T, hk: HK() }); }
+function hud82Draw(g, f, t) {
+  const D = HUD82_DATA[f.sid], q = V.last && V.last['a' + f.aid]; if (!D || !q) return;
+  let im = HUD82_IMG[f.sid]; if (!im) { im = HUD82_IMG[f.sid] = new Image(); im.src = D.url; } if (!im.complete || !im.naturalWidth) return;
+  const u = t - f.t0, n = Math.floor(u * 14); if (u < 0 || u > HUD82_T) return;
+  const [dy, al0] = n < HUD82_RISE.length ? HUD82_RISE[n] : [(n >> 2) % 2 ? -1 : 0, 1], al = al0 * Math.min(1, (HUD82_T - u) / 0.45);
+  const k = 0.5 * Math.max(0.75, f.hk), w = D.w * k, h = D.h * k, head = q[1] - (q.ru || 0) * f.hk - 62 * f.hk;
+  g.save(); g.globalAlpha = al; g.drawImage(im, Math.round((q[0] - w / 2) * 2) / 2, Math.round((head - h + dy * k) * 2) / 2, w, h); g.restore();
+}

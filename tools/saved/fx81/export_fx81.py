@@ -1,4 +1,4 @@
-"""빌드 81: 고른 픽셀랩 스킬 효과(마법사 · 사제 · 도적 1차) → src/data-fx81.js (손으로 고치지 말 것 — 이 스크립트로 다시 뽑는다)
+"""빌드 81: 고른 픽셀랩 스킬 효과(마법사 · 사제 · 도적 · 전사 · 짐꾼 1차) → src/data-fx81.js (손으로 고치지 말 것 — 이 스크립트로 다시 뽑는다)
    python export_fx81.py <src/data-fx81.js> [미리보기 폴더]
    효과 장 = 각 직업 fx 폴더의 smooth.py(생김 거꾸로 + 사라짐 · 사이 장 섞기 · 처음/끝 옅어짐) — 시안 판(mk_magfx_gif · mk_prifx_gif · mk_rogfx)과 같은 손질.
    마법사 · 사제: 생기는 장은 가장 밝은 장을 제자리에서 키운 9장(grow — 11-28 대표님 「엉뚱한 점에서 커짐」), 사라지며 어두워지는 장은 버리고 옅어지게.
@@ -93,6 +93,7 @@ def pack(eff, pk, mode, place, dx=0, dy=0, name=''):
     pb = eff[pk].getbbox() or (0, 0, w, h)
     if mode == 'fly': ax, ay = core(eff[pk])
     elif place == 'c': ax, ay = (pb[0] + pb[2]) / 2, (pb[1] + pb[3]) / 2
+    elif place == 'bl': ax, ay = pb[0], pb[3]   # 왼쪽 아래 (대지 가르기 — 쓴 사람 발 앞에서 적 쪽으로 갈라진다)
     else: ax, ay = (pb[0] + pb[2]) / 2, pb[3]
     strip = Image.new('RGBA', (w * len(eff), h))
     for i, e in enumerate(eff): strip.alpha_composite(e, (i * w, 0))
@@ -133,6 +134,56 @@ for row, (place, ax, ay, tin, lead) in ROG.items():
     mode = 'tgt' if row == 'needle' else 'self'
     FX['rogue'][row] = pack(eff, pk, mode, place, (ax - FXX) // 2, (ay - (GY + 6)) // 2, 'rogue_' + row); print('rogue', row, FX['rogue'][row]['n'])
 
-js = '/* 빌드 81: 고른 픽셀랩 스킬 효과 (마법사 · 사제 · 도적 1차) — tools/saved/fx81/export_fx81.py로 뽑는다, 손으로 고치지 말 것. fx81.js가 그린다 */\nconst FX81_DATA = ' + json.dumps(FX, ensure_ascii=False, separators=(',', ':')) + ';\n'
+# 전사 (11-25 ~ 26 대표님 고름 — war_v2/fx3/KEEP.md · 자리 · 생기는 장 · 늘이기는 미리보기 판 mk_fx3.py P 그대로, 발 (FX 120, GY 206))
+#   줄 이름 = HD80_CFG.warrior.sk가 바꾸는 동작 줄. 몸을 감싸는 버프(자세 고정 B · 강철 피부 B · 도발 v4 · 돌격 함성 v5)는 효과 도구 그림에 전사 몸까지 들어 있어 여기 넣지 않는다(게임이 몸 빛 + 머리 위 아이콘으로 그린다).
+WD = os.path.join(PL, 'war_v2', 'fx3'); WGY, WFX = 206, 120
+WAR = {'slash': ('slash_c', 'c', 205, WGY - 48, 4, 1, 2), 'downcut': ('downcut', 'b', 212, WGY + 3, 4, 1, 2), 'sweep': ('sweep_a', 'c', 215, WGY - 30, 4, 1, 2),
+       'counter': ('counter', 'c', 200, WGY - 48, 4, 1, 2), 'earth': ('earth', 'bl', 138, WGY + 3, 8, 0, 1), 'leap': ('leap', 'b', WFX, WGY + 4, 6, 0, 1),
+       'resolve': ('resolve_a', 'b', WFX, WGY + 4, 12, 0, 1)}
+def war_frames(k, tin, stretch):
+    smooth = load_smooth(WD); cwd = os.getcwd(); os.chdir(WD)
+    try: eff, pk = smooth(k, stretch_out=stretch)
+    finally: os.chdir(cwd)
+    pre = eff[:pk]; idx = [round(i * (len(pre) - 1) / max(1, tin - 1)) for i in range(tin)] if pre else []
+    return [pre[i] for i in idx] + eff[pk:], len(idx)
+FX['warrior'] = {}
+for row, (k, place, ax, ay, tin, lead, st) in WAR.items():
+    eff, pk = war_frames(k, tin, st)
+    FX['warrior'][row] = pack(eff, pk, 'self', place, (ax - WFX) // 2, (ay - WGY) // 2, 'warrior_' + row); print('warrior', row, FX['warrior'][row]['n'])
+# 충격파 (전사 · 짐꾼 같은 스킬 — 대표님 「그래 그거야」 · war_v2/vfx/gen/quake_anim 17장, 발밑)
+QA = [Image.open(os.path.join(PL, 'war_v2', 'vfx', 'gen', 'quake_anim', f'{i:02d}.png')).convert('RGBA') for i in range(17)]
+qpk = max(range(17), key=lambda i: (np.asarray(QA[i])[..., 3] > 0).sum() if i < 9 else -1)
+FX['warrior']['quake'] = pack(QA, qpk, 'self', 'b', 0, 3, 'warrior_quake'); print('warrior quake', FX['warrior']['quake']['n'])
+# 짐꾼 (11-25 · 11-27 대표님 「1, 2, 2」 — 석궁 쏘기 ① · 짐 던지기 ② · 짐 사태 ② / 충격파 ③ = 전사 것) · mk_porfx_gif.py와 같은 자르기 · 크기
+PD2 = os.path.join(PL, 'por_v1', 'fx')
+def pouts(k): d = os.path.join(PD2, 'anim', f'{k}_out'); return [Image.open(os.path.join(d, f)).convert('RGBA') for f in sorted(os.listdir(d))][1:]
+def ptail(peak, seq):
+    L0 = lum(peak); cut = next((i for i, e in enumerate(seq) if lum(e) < 0.6 * L0 or (np.asarray(e)[..., 3] > 0).sum() < 30), len(seq)); seq = seq[:cut]
+    last = seq[-1] if seq else peak
+    return seq + [Image.fromarray((lambda a: (a.__setitem__((..., 3), (a[..., 3] * (1 - (j + 1) / 9)).astype(np.uint8)), a)[1])(np.array(last))) for j in range(8)]
+def psc(im, k): return im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.NEAREST)
+def pfit(im, mh, mw):
+    b = im.getbbox(); s = min(1, mh / (b[3] - b[1]), mw / (b[2] - b[0])); return psc(im, s) if s < 1 else im
+def center(ims):   # 가운데를 맞춰 같은 칸에
+    bs = [i.getbbox() for i in ims]; W = max(b[2] - b[0] for b in bs) + 4; H = max(b[3] - b[1] for b in bs) + 4; out = []
+    for im, b in zip(ims, bs): c = Image.new('RGBA', (W, H)); c.alpha_composite(im.crop(b), ((W - (b[2] - b[0])) // 2, (H - (b[3] - b[1])) // 2)); out.append(c)
+    return out
+FX['porter'] = {}
+bpk = Image.open(os.path.join(PD2, 'bolt_1', '00.png')).convert('RGBA')
+bolt = psc(bpk.crop((127, 62, 223, 84)), 22 / 96); IMP = (186, 30, 256, 110)
+imp = [psc(bpk.crop(IMP), 0.55)] * 2 + [psc(e.crop(IMP), 0.55) for e in ptail(bpk, pouts('bolt_1'))]
+FX['porter']['shoot'] = pack(center([bolt] + imp), 0, 'fly', 'c', 0, 0, 'porter_shoot'); print('porter shoot', FX['porter']['shoot']['n'])
+jpk = pfit(Image.open(os.path.join(PD2, 'junk_2', '00.png')).convert('RGBA'), 70, 150)
+jseq = [pfit(e, 70, 150) for e in ptail(jpk, pouts('junk_2'))]
+FX['porter']['throw'] = pack(center([psc(jpk, 0.45)] + [jpk] * 2 + jseq), 0, 'fly', 'c', 0, 0, 'porter_throw'); print('porter throw', FX['porter']['throw']['n'])
+apk = pfit(Image.open(os.path.join(PD2, 'aval_2', 'anim_src.png')).convert('RGBA'), 110, 200); aseq = [pfit(e, 110, 200) for e in ptail(apk, pouts('aval_2'))]
+ab = apk.getbbox(); acx = (ab[0] + ab[2]) / 2; aby = ab[3]; agrow = []
+for i in range(5):
+    tt = (i + 1) / 6; s = 0.3 + 0.7 * tt; r = psc(apk, s); a2 = np.array(r); a2[..., 3] = (a2[..., 3] * (0.4 + 0.6 * tt)).astype(np.uint8)
+    c = Image.new('RGBA', apk.size); c.alpha_composite(Image.fromarray(a2), (round(acx - acx * s), round(aby - aby * s))); agrow.append(c)
+FX['porter']['avalanche'] = pack(agrow + [apk] * 2 + aseq, 5, 'tgt', 'b', 0, 0, 'porter_avalanche'); print('porter avalanche', FX['porter']['avalanche']['n'])
+FX['porter']['quake'] = FX['warrior']['quake']
+
+js = '/* 빌드 81: 고른 픽셀랩 스킬 효과 (마법사 · 사제 · 도적 · 전사 · 짐꾼 1차) — tools/saved/fx81/export_fx81.py로 뽑는다, 손으로 고치지 말 것. fx81.js가 그린다 */\nconst FX81_DATA = ' + json.dumps(FX, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(OUT, 'w', encoding='utf-8', newline='\n').write(js)
 print('size', len(js) // 1024, 'KB')
