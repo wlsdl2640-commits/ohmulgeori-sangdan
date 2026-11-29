@@ -80,3 +80,5 @@ const _advPanel82 = PANELS.adv;
 PANELS.adv = () => { const h = _advPanel82(); return advCatCur() === 'guest' ? h + tavernBox82() : h; };
 const _kitchenBox82 = BLD_BOX.kitchen;
 BLD_BOX.kitchen = () => _kitchenBox82() + `<div class="sec"><b>야영 양념</b><span>원정에 하나씩 저절로 챙겨 가요</span></div><div class="sub muted">도시락은 파티마다 최대 ${FOOD82.carry}개(하나는 예비) · 하나가 나아가는 길 싸움 ${FOOD82.fights}번. 야영 때 누가 지쳐 있으면 짐 속 마물육을 양념에 구워 먹어요(원정 ${FOOD82.meals}번 · 체력 · 마나 ${Math.round(FOOD82.mealHp * 100)}% · 숙면 피로 −${FOOD82.mealSleep}).</div><div class="list"><div class="li">${iconImg('camp_spice')}<div class="grow stack"><span>야영 양념 주머니 <span class="muted">· 창고 ${S.inv.camp_spice || 0}</span></span></div><button type="button" class="btn sm" data-act="buy82" data-k="camp_spice" data-p="${ITEMS.camp_spice.v}"${S.gold < ITEMS.camp_spice.v ? ' disabled' : ''}>${fmt(ITEMS.camp_spice.v)}G</button></div></div>`;
+// 2 · 3층 마물육(canyon79 · ant82가 뒤에 만든다)도 솥 재료로 — cook68.js COOK_MATS는 그 앞에서 만들어져 빠져 있었다
+FOOD_IDS.flatMap(id => Object.keys(FOODS[id].need)).forEach(k => { if (ITEMS[k] && !COOK_MATS.includes(k)) COOK_MATS.push(k); });
