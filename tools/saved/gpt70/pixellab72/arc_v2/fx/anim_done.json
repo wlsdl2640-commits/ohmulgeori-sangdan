@@ -47,28 +47,36 @@
   "id": "be67cf87-633d-44cb-9694-95ee11209530",
   "ok": 1
  },
- "rain_c_out": {
-  "fail": 1
- },
  "flash_a_out": {
-  "fail": 1
- },
- "stormmix_in": {
-  "fail": 1
- },
- "flash_c_out": {
-  "fail": 1
- },
- "flash_c_in": {
-  "fail": 1
+  "id": "a60adb6a-c124-44a2-b322-55e91dffcc74",
+  "ok": 1
  },
  "flash_a_in": {
-  "fail": 1
+  "id": "25f4655f-4c3e-4785-992a-4258719bd35c",
+  "ok": 1
  },
- "hitimp_in": {
-  "fail": 1
+ "flash_c_out": {
+  "id": "abe6592a-1de7-4d90-a65a-e9d7546bbdc3",
+  "ok": 1
+ },
+ "flash_c_in": {
+  "id": "51f426d9-35ae-4a5e-996c-4a483998b573",
+  "ok": 1
  },
  "hitimp_out": {
-  "fail": 1
+  "id": "517b21c8-987f-4e67-9d3c-6d062d898df1",
+  "ok": 1
+ },
+ "hitimp_in": {
+  "id": "03687f68-365a-4bd2-bad7-3318ea4ad1bc",
+  "ok": 1
+ },
+ "stormmix_in": {
+  "id": "0b81b383-5351-4480-ad39-1547b1c3b466",
+  "ok": 1
+ },
+ "rain_c_out": {
+  "id": "30ef31b0-b7a9-4d95-808c-4c63481191eb",
+  "ok": 1
  }
 }

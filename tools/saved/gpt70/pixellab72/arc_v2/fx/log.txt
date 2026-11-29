@@ -170,3 +170,61 @@ Multiple connecti
 [오후 7:51:00] !! hitimp_in 실패 3: Cannot read properties of null (reading '0')
 [오후 7:51:00] !! hitimp_out 실패 3: Cannot read properties of null (reading '0')
 [오후 7:51:05] 끝 — 12 / 20
+[오후 7:57:24] 오류 Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 8:00:25] 오류 Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 8:03:27] 오류 Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 8:06:29] !! rain_c_out 실패 1: Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 8:06:29] !! stormmix_in 실패 1: Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 8:07:05] !! rain_c_out 실패 2: Cannot read properties of null (reading '0')
+[오후 8:07:05] !! stormmix_in 실패 2: Cannot read properties of null (reading '0')
+[오후 8:07:12] !! rain_c_out 실패 3: Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 8:07:14] !! stormmix_in 실패 3: Cannot read properties of null (reading '0')
+[오후 8:07:47] !! flash_a_out 실패 1: Cannot read properties of null (reading '0')
+[오후 8:07:51] !! flash_a_in 실패 1: Cannot read properties of null (reading '0')
+[오후 8:08:22] !! flash_a_out 실패 2: Cannot read properties of null (reading '0')
+[오후 8:08:27] !! flash_a_in 실패 2: Cannot read properties of null (reading '0')
+[오후 8:08:58] !! flash_a_out 실패 3: Cannot read properties of null (reading '0')
+[오후 8:09:02] !! flash_a_in 실패 3: Cannot read properties of null (reading '0')
+[오후 8:09:33] !! flash_c_out 실패 1: Cannot read properties of null (reading '0')
+[오후 8:09:38] !! flash_c_in 실패 1: Cannot read properties of null (reading '0')
+[오후 8:09:43] !! flash_c_in 실패 2: Unexpected token 'S', "Service Unavailable" is not valid JSON
+[오후 8:10:08] !! flash_c_out 실패 2: Cannot read properties of null (reading '0')
+[오후 8:10:17] !! flash_c_out 실패 3: Cannot read properties of null (reading '0')
+[오후 8:10:21] !! flash_c_in 실패 3: Cannot read properties of null (reading '0')
+[오후 8:10:59] !! hitimp_out 실패 1: Cannot read properties of null (reading '0')
+[오후 8:11:03] !! hitimp_in 실패 1: Cannot read properties of null (reading '0')
+[오후 8:11:35] !! hitimp_out 실패 2: Cannot read properties of null (reading '0')
+[오후 8:11:39] !! hitimp_in 실패 2: Cannot read properties of null (reading '0')
+[오후 8:12:10] !! hitimp_out 실패 3: Cannot read properties of null (reading '0')
+[오후 8:12:16] !! hitimp_in 실패 3: Cannot read properties of null (reading '0')
+[오후 8:12:21] 끝 — 12 / 20
+[오후 8:15:53] !! rain_c_out 실패 1: Cannot read properties of null (reading '0')
+[오후 8:15:53] !! stormmix_in 실패 1: Cannot read properties of null (reading '0')
+[오후 8:16:32] !! rain_c_out 실패 2: Cannot read properties of null (reading '0')
+[오후 8:16:32] !! stormmix_in 실패 2: Cannot read properties of null (reading '0')
+[오후 8:17:09] !! rain_c_out 실패 3: Cannot read properties of null (reading '0')
+[오후 8:17:09] !! stormmix_in 실패 3: Cannot read properties of null (reading '0')
+[오후 8:17:23] !! flash_a_out 실패 1: terminated
+[오후 8:17:23] !! flash_a_in 실패 1: terminated
+[오후 8:17:32] 보냄 flash_a_out b35f5d7f-10b1-44bd-8d3c-0d1812299561
+[오후 8:17:32] 보냄 flash_a_in d0adfdd6-d4c8-4c0b-994b-be1a7b07d02a
+[오후 8:18:27] !! flash_a_in 실패 2: 받기 404
+[오후 8:18:27] !! flash_a_out 실패 2: 받기 502
+[오후 8:18:35] 보냄 flash_a_out a60adb6a-c124-44a2-b322-55e91dffcc74
+[오후 8:18:37] 보냄 flash_a_in 25f4655f-4c3e-4785-992a-4258719bd35c
+[오후 8:20:23] 받음 flash_a_in
+[오후 8:20:24] 보냄 flash_c_out abe6592a-1de7-4d90-a65a-e9d7546bbdc3
+[오후 8:21:00] 받음 flash_a_out
+[오후 8:21:01] 보냄 flash_c_in 51f426d9-35ae-4a5e-996c-4a483998b573
+[오후 8:22:36] 받음 flash_c_in
+[오후 8:22:37] 보냄 hitimp_out 517b21c8-987f-4e67-9d3c-6d062d898df1
+[오후 8:23:34] 받음 flash_c_out
+[오후 8:23:35] 보냄 hitimp_in 03687f68-365a-4bd2-bad7-3318ea4ad1bc
+[오후 8:24:49] 받음 hitimp_out
+[오후 8:25:07] 받음 hitimp_in
+[오후 8:25:07] 끝 — 18 / 20
+[오후 8:28:10] 보냄 stormmix_in 0b81b383-5351-4480-ad39-1547b1c3b466
+[오후 8:28:10] 보냄 rain_c_out 30ef31b0-b7a9-4d95-808c-4c63481191eb
+[오후 8:29:49] 받음 stormmix_in
+[오후 8:30:35] 받음 rain_c_out
+[오후 8:30:35] 끝 — 20 / 20
