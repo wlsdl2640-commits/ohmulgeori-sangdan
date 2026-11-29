@@ -1,6 +1,6 @@
 // 데모(1층 곡창지대 평원)에서 얻을 수 있는 것 / 쓰는 곳 맞대기
 const c = require('./load.js'), E = c.__E;
-const I = E('ITEMS'), M = E('MONS'), DEMO = ['plains', 'canyon'].filter(f => E('FIELDS')[f]), F = { mons: [], bosses: [], herbs: [] };   // 데모 층(11-28: 1 · 2층 — 3층은 넣으면 더함)
+const I = E('ITEMS'), M = E('MONS'), DEMO = ['plains', 'canyon', 'antnest'].filter(f => E('FIELDS')[f]), F = { mons: [], bosses: [], herbs: [] };   // 데모 층(11-28: 1 · 2층 — 3층은 넣으면 더함)
 DEMO.forEach(f => { const X = E('FIELDS')[f]; F.mons.push(...X.mons); F.bosses.push(...(X.bosses || []).filter(Boolean)); F.herbs.push(...(X.herbs || [])); });
 const F1 = [...new Set([...F.mons, ...F.bosses, ...Object.values(E('REGEN78')).map(R => R.mon)])];
 const src = {}; const add = (it, w) => { if (I[it]) (src[it] = src[it] || new Set()).add(w); };

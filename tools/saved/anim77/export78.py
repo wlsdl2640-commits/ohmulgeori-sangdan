@@ -30,7 +30,12 @@ CANYON79 = {'canyon_ledge_lizard': 'jawlizard', 'canyon_crack_beetle': 'wedgebee
             'canyon_clay_wasp': 'barrelwasp', 'canyon_bank_beetle': 'hornbug', 'canyon_bank_otter': 'otter', 'canyon_slab_toad': 'bigtoad', 'canyon_spire_hawk': 'hawk',
             'canyon_sluice_earwig': 'earwig', 'canyon_gate_crab': 'crab', 'canyon_cliff_bison': 'bison'}
 for gid, src in CANYON79.items(): PICK[gid] = _cy(src, gid)
+# 빌드 82 (11-29 대표님 「그대로 진행하고 둘 다 사용」): 3층 개미굴 — 동작은 anim74/clean(서 있기 · 움직임 · 공격, 11-25 고른 그림 plx74/pick)
+ANT82 = {'ant_soldier': 'soldier', 'ant_trapjaw': 'trapjaw', 'ant_honeypot': 'honeypot', 'ant_aphids': 'aphids', 'ant_pupa': 'pupa', 'ant_antlion': 'antlion',
+         'ant_fungus': 'fungusant', 'ant_mimic': 'mimicspider', 'ant_gatekeeper': 'gatekeeper', 'ant_queen': 'queen'}
+for gid, src in ANT82.items(): PICK[gid] = [(rn, f'../anim74/clean/{src}/{rn}') for rn in ('idle', 'walk', 'atk')]
 BIG = {'scare_c1', 'scare_c2', 'canyon_sluice_earwig', 'canyon_gate_crab', 'canyon_cliff_bison'}
+BIG |= {'ant_gatekeeper', 'ant_queen'}
 NF = {'idle': 12, 'walk': 12}   # 나머지 16
 
 def frames(mid, d, n):

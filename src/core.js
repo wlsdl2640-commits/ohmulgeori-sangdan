@@ -280,6 +280,7 @@ function makeNestFoe(f) {
 }
 const nestAt = fid => (typeof evActive === 'function' ? evActive('nest').find(x => x.at === fid) : null) || null;
 // 필드 보스: 10 스테이지마다. k = 1~5 (1-50은 그 필드의 주인)
+const midBossAt = (F, st) => !!(F && F.st20 && F.bosses && F.bosses[0] && MONS[F.bosses[0]] && st === BOSS_EVERY && st < fstages(F));   // 빌드 82: 20칸 층 X-10 중간 우두머리 (빌드 72에 10칸마다 우두머리를 없앤 뒤로 e10 · e11의 중간 우두머리가 안 나오고 있었다)
 function fieldBoss(F, stage, lv) {
   // 마지막 칸은 칸 수와 상관없이 주인(k 5) — 10단계 던전(세계수 뿌리굴)에서 round(10/10) = 1이 되어 라헨 대신 bosses[0]이 나오던 것을 고침(11-25)
   const k = stage >= fstages(F) ? 5 : Math.round(stage / BOSS_EVERY), pool = F.st20 ? F.mons.filter(id => (F.st20[id] || [1])[0] <= stage) : F.mons.filter(id => minStage(MONS[id]) <= stage);
@@ -304,7 +305,7 @@ function rollFoes(e, idx, extra = 0) {
   const F = FIELDS[e.field], A = areaDef(e);
   const last = e.mode === 'advance' && idx === e.encs.length - 1;
   const dboss = e.area === 'dungeon' && e.stage === floorsOf(e) && last;
-  const fboss = e.area === 'field' && e.stage === fstages(FIELDS[e.field]) && last;   // 빌드 72: 10스테이지마다 나오던 우두머리를 없앰 — 마지막 스테이지(1-50)에만 그 땅에서 가장 센 몬스터가 주인으로
+  const fboss = e.area === 'field' && (e.stage === fstages(FIELDS[e.field]) || midBossAt(FIELDS[e.field], e.stage)) && last;   // 빌드 82: 20칸 층의 X-10 중간 우두머리(F.bosses[0] — e10 레벨표 1-10 들늑대 · 2-10 수로턱 집게벌레 · 3-10 문지기 개미)도   // 빌드 72: 10스테이지마다 나오던 우두머리를 없앰 — 마지막 스테이지(1-50)에만 그 땅에서 가장 센 몬스터가 주인으로
   const lv = e.area === 'dungeon' ? (F.treasure ? Math.max(1, (e.lvo || 10) + e.stage - 3) : F.raid ? F.lv + 8 + e.stage : dungeonLv(F, e.stage)) : fieldLv(F, e.stage);   // 보물 던전: 파티 평균 -2 ~ 0
   const pool = e.area === 'field' && F.st20 ? st20Pool(F, e.stage) : A.mons.filter(id => e.area === 'dungeon' || (minStage(MONS[id]) <= e.stage && (!MONS[id].night || isNight())));   // 빌드 78: night 몬스터(호박등 허수아비)는 밤에만
   const out = [], rgk = !dboss && !fboss && last && typeof regenAt === 'function' ? regenAt(e) : null;   // 빌드 78 리젠보스 (regen78.js)
