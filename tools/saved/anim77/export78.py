@@ -34,6 +34,7 @@ for gid, src in CANYON79.items(): PICK[gid] = _cy(src, gid)
 ANT82 = {'ant_soldier': 'soldier', 'ant_trapjaw': 'trapjaw', 'ant_honeypot': 'honeypot', 'ant_aphids': 'aphids', 'ant_pupa': 'pupa', 'ant_antlion': 'antlion',
          'ant_fungus': 'fungusant', 'ant_mimic': 'mimicspider', 'ant_gatekeeper': 'gatekeeper', 'ant_queen': 'queen'}
 for gid, src in ANT82.items(): PICK[gid] = [(rn, f'../anim74/clean/{src}/{rn}') for rn in ('idle', 'walk', 'atk')]
+for gid, src in {'ant_worker': 'worker', 'ant_larva': 'larva'}.items(): PICK[gid] = [(rn, f'../anim82/clean/{src}/{rn}') for rn in ('idle', 'walk', 'atk')]   # 11-29 「일개미 1번으로」 · 부전나비 애벌레 b00 (anim82 — 공격 40장 · 그 밖 24장)
 BIG = {'scare_c1', 'scare_c2', 'canyon_sluice_earwig', 'canyon_gate_crab', 'canyon_cliff_bison'}
 BIG |= {'ant_gatekeeper', 'ant_queen'}
 NF = {'idle': 12, 'walk': 12}   # 나머지 16

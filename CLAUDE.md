@@ -1524,6 +1524,7 @@
 - `src/ant82.js`(canyon82 다음): 몬스터 10종 `ANT82`(큰머리 병정개미 · 덫턱개미 · 꿀단지개미(보호막) · 진딧물 무리(치유) · 알방 번데기(깨어나기 = 부르기) · 개미귀신 · 포자에 먹힌 개미(포자 번지기) · 개미 흉내 거미 · 문지기 개미 · 굴의 여왕개미(일개미 부르기 8초 · 천장 무너뜨리기 · 페로몬 지휘)) · 공용 부속품 `ant_mandible` 개미 턱 · 마물육 넷 · DROP79(두루마리 · 우두머리) · `ANT82_PACK` 20칸 무리표(무리가 협곡보다 한 마리씩 많다) · `FIELDS.antnest`(no 3 · lvTab e10 · 3-10 문지기 Lv35 · 3-20 여왕 Lv40 lordX · bgSt 3-1 ~ 9 A 버섯 정원 굴 / 3-10 ~ 20 B 육각 알방 · 큰 굴) · CLIMATE.antnest indoor(날씨 없음) · 펫 먹이 꿀단지 경단 · 계층 순서 협곡 → 개미굴 → 원시림.
 - 그림: export78.py `ANT82`(anim74/clean — 11-25 고른 그림) → data-pxl78.js · hd70.js 표(공격 16장 · 맞히는 장 8 · 효과 갈래). 풍경 `tools/saved/plx82/ant_layers/`(ant_ext.py — forest extend82의 그리기를 빌림 · export_ant82.py → `src/data-ant82.js`, 땅속이라 sky 색 · dim 0.12).
 - **X-10 중간 우두머리**: core.js `midBossAt(F, 칸)` — 20칸 층(F.st20)에서 F.bosses[0]이 X-10에 나온다(fieldBoss k 1 · Lv = 칸 + 1). 빌드 72에 10칸마다 우두머리를 없앤 뒤로 e10 · e11에서 정한 1-10 들늑대 · 2-10 수로턱 집게벌레가 안 나오고 있었다(이번에 셋 다 나옴).
-- 아직: 정원 일개미(plx73/workerant 시안 넷 — 고르기 전) · 부전나비 애벌레(plx74/bluelarva2/b 00 고름 — 동작 아직) · 문지기가 굴문에서 빠져나오는 등장 연출 · 3-10 함정 · 3-12 비콘 · 선택 굴 「돌울림 굴」(데모 뒤) · 굴턱 마을.
+- 정원 일개미(11-29 「일개미 1번으로」 — plx73/workerant/01) · 부전나비 애벌레(b00 · 여왕 소리 흉내 = 곁의 개미 공격 ↑): `tools/saved/anim82/`(prep82.py · run_anim.mjs · clean.py — 공격 40 · 그 밖 24장) → export78.py. 번데기 · 여왕이 부르는 개미 = 일개미.
+- 아직: 문지기가 굴문에서 빠져나오는 등장 연출 · 3-10 함정 · 3-12 비콘 · 선택 굴 「돌울림 굴」(데모 뒤) · 굴턱 마을.
 - 확인: 세션 작업 폴더 `scratchpad/ui79/ant82.mjs`(MODE fight ST=… · walk 3-9 → 3-10) — 오류 0.
 

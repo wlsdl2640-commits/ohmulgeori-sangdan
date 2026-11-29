@@ -1,0 +1,13 @@
+[오후 2:31:51] 보냄 larva/walk 24장 9e7f0880-c3b6-45d6-94fe-232b1b13cc82
+[오후 2:31:51] 보냄 worker/idle 24장 1251ddc5-80d3-4ca8-b854-faf3813c19aa
+[오후 2:31:51] 보냄 worker/atk 40장 2ca967de-29f4-49d2-9ce0-20ed84cb41f9
+[오후 2:31:51] 보냄 larva/idle 24장 9f22d619-52d7-491d-8477-d0d2fdafad3b
+[오후 2:31:52] 보냄 worker/walk 24장 54c2c5a1-38b4-4c31-af63-d9ef18f65ea3
+[오후 2:31:52] 보냄 larva/atk 40장 6f17d53f-e2d6-4b4a-ba7a-822df5ea9a85
+[오후 2:32:55] 받음 larva/walk
+[오후 2:32:55] 받음 worker/idle
+[오후 2:32:55] 받음 worker/walk
+[오후 2:33:05] 받음 larva/idle
+[오후 2:33:33] 받음 worker/atk
+[오후 2:33:42] 받음 larva/atk
+[오후 2:33:42] 끝 — 받은 동작 6 / 6

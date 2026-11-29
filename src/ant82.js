@@ -3,19 +3,21 @@
    · 칸 이름(e10): 3-1 ~ 4 굴 입구 · 5 ~ 7 먹이길 · 8 ~ 9 애벌레방 · 10 굴문 · 11 ~ 15 병정 통로 · 16 ~ 20 여왕 둥지
    · 풍경: 3-1 ~ 3-9 = A 버섯 정원 굴(데이터 data-ant82.js) · 3-10 ~ 3-20 = B 육각 알방 · 큰 굴(문지기가 막던 굴문 너머) — canyon82.js의 칸 사이 이어짐을 그대로 쓴다
    · 그림 · 동작은 data-pxl78.js(export78.py — anim74 개미굴 10종, 11-25 고른 그림), 동작 갈래는 hd70.js
-   · 아직 없는 것: 정원 일개미(시안 넷 중 고르기 전) · 부전나비 애벌레(b00 고름 · 동작 아직) — 그림이 들어오면 무리표에 넣는다 */
+   · 정원 일개미(11-29 「1번으로」) · 부전나비 애벌레(b00) 동작은 anim82 — 번데기가 깨어나면 · 여왕이 부르면 일개미 */
 const ANT82 = {
+  ant_worker:     ['정원 일개미',       'quad', '#a83a1a', '#4a1a0a', 1.35, 1.25, 1.15, 1.05, 'monster|earth', [['bite', '작은 턱 물기', { mult: 1.3 }]],                                                     null,                    ['shell'],         null, ['bag', 'carry', 0]],   // 11-29 「일개미 1번으로」(plx73/workerant/01)
+  ant_larva:      ['부전나비 애벌레',   'quad', '#d8e8f0', '#3a3430', 1.50, 0.95, 1.25, 0.75, 'beast|nature',  [['howl', '여왕 소리 흉내', { mul: 1.12, dur: 6 }]],                                          null,                    ['hide'],          ['부전나비 애벌레 살', '여왕개미 소리를 흉내 내며 개미에게 길러진 통통한 살.'], ['acc', 'hp', 0]],   // b00 — 여왕 소리를 흉내 내 곁의 개미를 북돋운다
   //               이름                 모양     몸색        어두운색    HP    공격  방어  빠르기 타입|속성        기술                                                                                         상태이상(맞힐 때)         부속품              마물육                                                 두루마리
   ant_soldier:    ['큰머리 병정개미',   'quad', '#9a3a1a', '#4a1a0a', 1.85, 1.40, 1.70, 0.85, 'monster|earth', [['guard', '큰머리 막아서기'], ['bite', '굽은 턱 물기']],                              ST69('bleed', 0.12, 5),  ['shell', 'ore'],  null, ['armor', 'def', 0.03]],
   ant_trapjaw:    ['덫턱개미',          'quad', '#3a3430', '#1a1614', 1.45, 1.55, 1.20, 1.15, 'monster|earth', [['gore', '덫턱 튕기기', { sta: { k: 'stun', p: 0.3, d: 1 } }]],                       ST69('stun', 0.08, 0.8), ['shell'],         null, ['weapon', 'crit', 0]],
   ant_honeypot:   ['꿀단지개미',        'quad', '#c8781a', '#6a3a10', 1.70, 1.20, 1.30, 0.80, 'monster|earth', [['shield', '꿀 보호막', { pct: 0.18 }]],                                              null,                    ['shell'],         ['꿀단지개미 꿀배', '호박빛 꿀을 가득 머금은 달큰한 배.'], ['acc', 'hp', 0]],
   ant_aphids:     ['진딧물 무리',       'quad', '#8ac84a', '#3a6a1a', 1.30, 1.05, 1.00, 1.00, 'beast|nature',  [['mend', '단물 나누기', { pct: 0.15 }]],                                               null,                    ['hide'],          ['진딧물 단물 알갱이', '개미가 키우던 진딧물의 단물이 굳은 알갱이.'], ['bag', 'carry', 0]],
-  ant_pupa:       ['알방 번데기',       'quad', '#e8dcc0', '#8a7a5a', 1.60, 0.90, 1.50, 0.70, 'monster|earth', [['guard', '고치 굳히기'], ['summon', '깨어나기', { mon: ['ant_soldier', 'ant_trapjaw'], n: 1, max: 1, cd: 8 }]], null, ['hide', 'shell'], null, ['armor', 'hp', 0]],
+  ant_pupa:       ['알방 번데기',       'quad', '#e8dcc0', '#8a7a5a', 1.60, 0.90, 1.50, 0.70, 'monster|earth', [['guard', '고치 굳히기'], ['summon', '깨어나기', { mon: ['ant_worker'], n: 1, max: 1, cd: 8 }]], null, ['hide', 'shell'], null, ['armor', 'hp', 0]],
   ant_antlion:    ['개미귀신',          'quad', '#b89a6a', '#5a4a2a', 1.75, 1.50, 1.40, 0.90, 'beast|earth',   [['bite', '모래 구덩이에서 솟기', { sta: { k: 'stun', p: 0.2, d: 1 } }]],                ST69('bleed', 0.15, 5),  ['hide', 'bone'],  ['개미귀신 살', '모래 속에서 버티던 단단한 살.'], ['weapon', 'atk', 0]],
   ant_fungus:     ['포자에 먹힌 개미',  'quad', '#8a7a6a', '#3a3430', 1.55, 1.35, 1.20, 0.95, 'monster|nature', [['miasma', '포자 번지기', { mult: 0.45 }]],                                          ST69('poison', 0.2, 6),  ['shell'],         null, ['acc', 'mres', 0]],
   ant_mimic:      ['개미 흉내 거미',    'quad', '#2a2a34', '#121218', 1.40, 1.60, 1.05, 1.30, 'beast|dark',    [['stab', '옆으로 돌아 덮치기']],                                                           ST69('bleed', 0.15, 5),  ['hide'],          ['흉내 거미 다리살', '개미인 척하던 거미의 쫄깃한 다리살.'], ['armor', 'eva', 0]],
   ant_gatekeeper: ['문지기 개미',       'quad', '#6a4a3a', '#2a1a14', 4.60, 1.70, 2.10, 0.85, 'monster|earth', [['gore', '원반 머리 돌진', { sta: { k: 'stun', p: 0.25, d: 1.2 } }], ['guard', '굴문 막기']], ST69('stun', 0.1, 1),  ['shell', 'ore'],  null, null],
-  ant_queen:      ['굴의 여왕개미',     'quad', '#5a1a24', '#2a0a10', 8.80, 1.95, 2.10, 0.85, 'monster|earth', [['bite', '거대한 턱'], ['summon', '일개미 부르기', { mon: ['ant_soldier', 'ant_trapjaw'], n: 2, max: 99, cd: 8 }], ['quake', '천장 무너뜨리기', { mult: 0.8 }], ['howl', '페로몬 지휘', { mul: 1.15, dur: 3 }]], ST69('bleed', 0.2, 6), ['shell', 'bone'], ['여왕개미 알주머니살', '여왕개미의 크고 부드러운 알주머니 살.'], null]
+  ant_queen:      ['굴의 여왕개미',     'quad', '#5a1a24', '#2a0a10', 8.80, 1.95, 2.10, 0.85, 'monster|earth', [['bite', '거대한 턱'], ['summon', '일개미 부르기', { mon: ['ant_worker'], n: 2, max: 99, cd: 8 }], ['quake', '천장 무너뜨리기', { mult: 0.8 }], ['howl', '페로몬 지휘', { mul: 1.15, dur: 3 }]], ST69('bleed', 0.2, 6), ['shell', 'bone'], ['여왕개미 알주머니살', '여왕개미의 크고 부드러운 알주머니 살.'], null]
 };
 ITEMS.ant_mandible = { name: '개미 턱', v: 64, w: 2, icon: 'ore', c: '#7a3a1a', desc: '3층 개미굴 개미들의 단단한 턱. 개미굴 몬스터들의 공용 부속품.' };
 const ANT82_BIG = { ant_gatekeeper: 3, ant_queen: 3 };
@@ -32,10 +34,10 @@ DROP79.boss.mid.ant_gatekeeper = { m: ['armor', 'def'], cat: { cat_vit: 0.07 }, 
 DROP79.boss.lord.ant_queen = { m: ['weapon', 'atk'], cat: { cat_str: 0.05, cat_vit: 0.03, cat_int: 0.03, cat_agi: 0.03 }, whet: 0.4 };
 
 // 칸마다 짝 [낮 주종, 낮 짝, 밤 주종, 밤 짝] — 개미는 무리로 덤빈다(무리표 pack20이 협곡보다 한 마리씩 많다)
-const ANT82_PACK = { 1: ['ant_aphids', 'ant_soldier'], 2: ['ant_soldier', 'ant_aphids'], 3: ['ant_trapjaw', 'ant_aphids'], 4: ['ant_soldier', 'ant_trapjaw'],
-  5: ['ant_honeypot', 'ant_soldier'], 6: ['ant_fungus', 'ant_soldier', 'ant_mimic', 'ant_fungus'], 7: ['ant_antlion', 'ant_trapjaw'], 8: ['ant_pupa', 'ant_soldier'], 9: ['ant_pupa', 'ant_honeypot'],
-  10: ['ant_soldier', 'ant_trapjaw'], 11: ['ant_soldier', 'ant_trapjaw'], 12: ['ant_trapjaw', 'ant_honeypot'], 13: ['ant_mimic', 'ant_soldier'], 14: ['ant_fungus', 'ant_pupa'], 15: ['ant_soldier', 'ant_honeypot'],
-  16: ['ant_pupa', 'ant_soldier'], 17: ['ant_trapjaw', 'ant_fungus', 'ant_mimic', 'ant_fungus'], 18: ['ant_soldier', 'ant_pupa'], 19: ['ant_honeypot', 'ant_soldier'] };
+const ANT82_PACK = { 1: ['ant_worker', 'ant_aphids'], 2: ['ant_worker', 'ant_soldier'], 3: ['ant_worker', 'ant_aphids'], 4: ['ant_worker', 'ant_soldier'],
+  5: ['ant_honeypot', 'ant_worker'], 6: ['ant_worker', 'ant_fungus', 'ant_mimic', 'ant_worker'], 7: ['ant_antlion', 'ant_worker'], 8: ['ant_pupa', 'ant_worker'], 9: ['ant_pupa', 'ant_honeypot'],
+  10: ['ant_soldier', 'ant_trapjaw'], 11: ['ant_soldier', 'ant_trapjaw'], 12: ['ant_trapjaw', 'ant_honeypot'], 13: ['ant_worker', 'ant_mimic'], 14: ['ant_fungus', 'ant_pupa'], 15: ['ant_larva', 'ant_worker'],
+  16: ['ant_larva', 'ant_pupa'], 17: ['ant_trapjaw', 'ant_fungus', 'ant_mimic', 'ant_fungus'], 18: ['ant_soldier', 'ant_pupa'], 19: ['ant_honeypot', 'ant_soldier'] };
 const ANT82_ST20 = {};
 for (const [s, P] of Object.entries(ANT82_PACK)) for (const id of P) { const r = ANT82_ST20[id] || (ANT82_ST20[id] = [99, 0]); r[0] = Math.min(r[0], +s); r[1] = Math.max(r[1], +s); }
 FIELDS.antnest = {

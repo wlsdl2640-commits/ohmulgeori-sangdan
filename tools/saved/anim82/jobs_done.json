@@ -1,0 +1,26 @@
+{
+ "larva/walk": {
+  "id": "9e7f0880-c3b6-45d6-94fe-232b1b13cc82",
+  "ok": 1
+ },
+ "worker/idle": {
+  "id": "1251ddc5-80d3-4ca8-b854-faf3813c19aa",
+  "ok": 1
+ },
+ "worker/atk": {
+  "id": "2ca967de-29f4-49d2-9ce0-20ed84cb41f9",
+  "ok": 1
+ },
+ "larva/idle": {
+  "id": "9f22d619-52d7-491d-8477-d0d2fdafad3b",
+  "ok": 1
+ },
+ "worker/walk": {
+  "id": "54c2c5a1-38b4-4c31-af63-d9ef18f65ea3",
+  "ok": 1
+ },
+ "larva/atk": {
+  "id": "6f17d53f-e2d6-4b4a-ba7a-822df5ea9a85",
+  "ok": 1
+ }
+}

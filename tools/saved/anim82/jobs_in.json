@@ -1,0 +1,66 @@
+[
+ {
+  "mon": "worker",
+  "row": "idle",
+  "frames": 24,
+  "first": "upload:edacb67b-9727-4591-a6d1-0aa6cdd0ddd9",
+  "last": "upload:edacb67b-9727-4591-a6d1-0aa6cdd0ddd9",
+  "dir": "west",
+  "subject": "a rust-red garden worker ant monster carrying a big white mushroom cap on its back, pixel art, side view, facing left",
+  "seed": 1,
+  "desc": "Idle loop: breathes and moves slightly in place, natural small motion, loops back to the start pose. Only this monster: no target, no other creatures, no visual effects, no blood, no sparks, no flashes, no particles, no motion trails. Keep the exact same design, size and colors."
+ },
+ {
+  "mon": "worker",
+  "row": "walk",
+  "frames": 24,
+  "first": "upload:edacb67b-9727-4591-a6d1-0aa6cdd0ddd9",
+  "last": "upload:edacb67b-9727-4591-a6d1-0aa6cdd0ddd9",
+  "dir": "west",
+  "subject": "a rust-red garden worker ant monster carrying a big white mushroom cap on its back, pixel art, side view, facing left",
+  "seed": 2,
+  "desc": "Movement loop: walks forward in place with natural six-legged steps, loops back to the start pose. Only this monster: no target, no other creatures, no visual effects, no blood, no sparks, no flashes, no particles, no motion trails. Keep the exact same design, size and colors."
+ },
+ {
+  "mon": "worker",
+  "row": "atk",
+  "frames": 40,
+  "first": "upload:edacb67b-9727-4591-a6d1-0aa6cdd0ddd9",
+  "dir": "west",
+  "subject": "a rust-red garden worker ant monster carrying a big white mushroom cap on its back, pixel art, side view, facing left",
+  "seed": 3,
+  "desc": "Attack toward the left: it lunges forward and bites with its small jaws, the mushroom stays on its back, then returns to the start pose and holds still for the last few frames. Only this monster: no target, no other creatures, no visual effects, no blood, no sparks, no flashes, no particles, no motion trails. Keep the exact same design, size and colors."
+ },
+ {
+  "mon": "larva",
+  "row": "idle",
+  "frames": 24,
+  "first": "upload:3fbffc09-d63f-4ab4-8b55-99e0587c46c9",
+  "last": "upload:3fbffc09-d63f-4ab4-8b55-99e0587c46c9",
+  "dir": "west",
+  "subject": "a plump pale blue-white butterfly caterpillar monster with black spots and short antennae, pixel art, side view, facing left",
+  "seed": 1,
+  "desc": "Idle loop: breathes and moves slightly in place, natural small motion, loops back to the start pose. Only this monster: no target, no other creatures, no visual effects, no blood, no sparks, no flashes, no particles, no motion trails. Keep the exact same design, size and colors."
+ },
+ {
+  "mon": "larva",
+  "row": "walk",
+  "frames": 24,
+  "first": "upload:3fbffc09-d63f-4ab4-8b55-99e0587c46c9",
+  "last": "upload:3fbffc09-d63f-4ab4-8b55-99e0587c46c9",
+  "dir": "west",
+  "subject": "a plump pale blue-white butterfly caterpillar monster with black spots and short antennae, pixel art, side view, facing left",
+  "seed": 2,
+  "desc": "Movement loop: crawls forward in place with a natural wriggling caterpillar motion, loops back to the start pose. Only this monster: no target, no other creatures, no visual effects, no blood, no sparks, no flashes, no particles, no motion trails. Keep the exact same design, size and colors."
+ },
+ {
+  "mon": "larva",
+  "row": "atk",
+  "frames": 40,
+  "first": "upload:3fbffc09-d63f-4ab4-8b55-99e0587c46c9",
+  "dir": "west",
+  "subject": "a plump pale blue-white butterfly caterpillar monster with black spots and short antennae, pixel art, side view, facing left",
+  "seed": 3,
+  "desc": "Attack toward the left: it rears up its front body and slams down forward with a short wriggle, then returns to the start pose and holds still for the last few frames. Only this monster: no target, no other creatures, no visual effects, no blood, no sparks, no flashes, no particles, no motion trails. Keep the exact same design, size and colors."
+ }
+]
