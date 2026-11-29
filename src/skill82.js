@@ -44,8 +44,8 @@ makeAdv = function (o) {   // eslint-disable-line no-func-assign
 // ── 드랍: 스킬마다 정해진 몬스터 ──
 const SK82_SRC = {}, SK82_MON = {};   // 스킬 → [몬스터 …] / 몬스터 → [스킬 …]
 (function () {
-  // 드랍에서 빼는 것: 리젠보스 책 · 직업 기본 스킬, 그리고 그 스킬을 배우는 모든 직업에게 기본 · 교관 스킬인 것 (약화의 저주는 마법사 교관 · 사제는 드랍)
-  const free = (id, c) => (SK82_BASE[c] || []).includes(id) || (SK82_TRAIN[c] || []).includes(id);
+  // 드랍에서 빼는 것: 리젠보스 책 · 직업 기본 스킬, 그리고 그 스킬을 배우는 모든 직업에게 기본 스킬인 것
+  const free = (id, c) => (SK82_BASE[c] || []).includes(id);   // 11-29 밤 대표님 「교관에게 배우는 스킬도 드랍에」 — 교관 스킬도 드랍 표에 (기본 스킬만 뺀다)
   const noDrop = new Set([...REGEN_BOOKS78, ...SK82_REGEN2, ...Object.values(CLASSES).map(C => C.innate),
     ...Object.keys(SKILLS).filter(id => { const L = (SKILLS[id].cls || []).filter(c => CLASSES[c]); return L.length && L.every(c => free(id, c)); })]);
   const others = ALL_FIELDS.filter(k => { const F = FIELDS[k]; return F && !F.raid && !F.treasure && !F.hidden && (F.mons || []).length && !SK82_DEMO.some(d => d[0] === k); }).sort((x, y) => FIELDS[x].lv - FIELDS[y].lv);
