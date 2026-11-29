@@ -66,3 +66,13 @@ function drawLandTr(w, tr, scroll, t, T) {
   x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(mc, 0, 0); x.restore();
   w.save(); w.setTransform(1, 0, 0, 1, 0, 0); w.drawImage(cv, 0, 0); w.restore();
 }
+
+// ───────── 쏘는 몬스터는 멈춰서 쏜다 (11-29 대표님 「A 멈춰서 쏘기인데, 거리가 너무 멀다 싶으면 다시 앞으로 조금 걸어옴」) ─────────
+//   기본 공격이 투사체(화살 · 지푸라기 · 마력 구슬 · 음표 …)인 몬스터 = 동작 갈래 fx.atk.p가 있거나 MONS.ranged. view.js fieldScene 싸움 걸음이 쓴다.
+//   노리는 길드원과 가로 거리가 RNG_FAR(논리 칸)를 넘으면 걷기 시작해 RNG_NEAR가 되면 멈춘다(그 사이에서는 그대로 — 멈칫멈칫하지 않게).
+const RNG_FAR = 118, RNG_NEAR = 96, RNG_C = {};
+function foeRanged(f) {
+  if (RNG_C[f.id] != null) return RNG_C[f.id];
+  const A = typeof hdAct === 'function' ? hdAct(f.id) : typeof PXU_ACT !== 'undefined' ? PXU_ACT[f.id] : null, m = MONS[f.id];
+  return (RNG_C[f.id] = !!((A && A.fx && A.fx.atk && A.fx.atk.p) || (m && m.ranged)));
+}

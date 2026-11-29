@@ -475,9 +475,15 @@ function fieldScene(w, t, p, e, lights, post, dark, bg) {
         if (!ak) { let best = 1e9; alive.forEach(a => { const q = cp('a' + a.id), d = Math.hypot(q[0] - me[0], q[1] - me[1]) - (a.id === tg ? 24 : 0); if (d < best) { best = d; ak = 'a' + a.id; } }); }
         if (!ak) return;
         const aq = cp(ak), n = fcnt[ak] = (fcnt[ak] || 0) + 1;
+        if (foeRanged(f)) {   // 빌드 82 (11-29 대표님 「멈춰서 쏘기인데, 거리가 너무 멀다 싶으면 다시 앞으로 조금 걸어옴」): 쏘는 몬스터는 제자리에서 쏜다 — 노리는 길드원이 RNG_FAR보다 멀면 RNG_NEAR까지만 걸어온다
+          const R = mv.rng || (mv.rng = {}), dx = Math.abs(me[0] - aq[0]);
+          if (dx > RNG_FAR) R[fk] = 1; else if (dx <= RNG_NEAR) R[fk] = 0;
+          goal[fk] = R[fk] ? [aq[0] + dir * RNG_NEAR, me[1]] : [me[0], me[1]]; return;
+        }
         goal[fk] = [aq[0] + dir * (reach + (E ? 0 : (n - 1) * 6)), E ? me[1] : cy(aq[1] + [0, -10, 10, -18, 18][Math.min(4, n - 1)])];
       });
       for (const k in goal) {
+        if (!mv.cur[k]) mv.cur[k] = [pos[k][0], pos[k][1]];   // 빌드 82: 싸움 첫 장에 걸음 자리가 없으면 나온 자리부터 걷는다 (예전엔 목표 자리로 바로 옮겨져 몬스터가 순간 이동했다)
         const q = pos[k], c = cp(k), G = goal[k], fw = (k[0] === 'a' ? 1 : -1) * dir;   // fw: 이 쪽의 앞 (+x · −x)
         q[0] = fw > 0 ? Math.max(G[0], c[0]) : Math.min(G[0], c[0]); q[0] = Math.max(12, Math.min(AW - 12, q[0])); q[1] = G[1];
       }
