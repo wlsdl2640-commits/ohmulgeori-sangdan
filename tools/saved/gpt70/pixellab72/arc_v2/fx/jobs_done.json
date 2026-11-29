@@ -1,0 +1,162 @@
+{
+ "shoot_a": {
+  "id": "eeb1e3c3-d8f6-4c0c-a63d-a04221eee416",
+  "ok": 1
+ },
+ "shoot_c": {
+  "id": "916baf64-ae41-473b-bfe4-d0c6eef8a014",
+  "ok": 1
+ },
+ "shoot": {
+  "id": "13226702-92e4-447b-934a-89e487980f65",
+  "ok": 1
+ },
+ "shoot_d": {
+  "id": "3e958d69-bbd2-44df-9de2-03f6ac397312",
+  "ok": 1
+ },
+ "aimed_a": {
+  "id": "5f9041c9-bd2e-43e5-93bb-c9577f4ab17b",
+  "ok": 1
+ },
+ "aimed": {
+  "id": "2e39e9bb-4924-4643-b06d-99593e6cc36c",
+  "ok": 1
+ },
+ "aimed_c": {
+  "id": "022e9aea-ffb4-4292-a94a-5f2ae6d4459d",
+  "ok": 1
+ },
+ "aimed_d": {
+  "id": "36d787f1-5ceb-4350-8e6d-7652dc1644d2",
+  "ok": 1
+ },
+ "double": {
+  "id": "34ee0d86-e1bf-4fba-b712-590798e7cfbd",
+  "ok": 1
+ },
+ "double_a": {
+  "id": "53794581-97f0-42d1-a22d-32b11c385155",
+  "ok": 1
+ },
+ "double_c": {
+  "id": "afac18a4-dcfa-48f5-8f99-cbf0eed4601a",
+  "ok": 1
+ },
+ "double_d": {
+  "id": "fcfae255-fabb-4216-8730-68440fd90940",
+  "ok": 1
+ },
+ "poison": {
+  "id": "9fe9e787-af19-4901-ad7f-342cb82412c8",
+  "ok": 1
+ },
+ "poison_a": {
+  "id": "f9d0328a-e3fd-456c-92e3-251019f3a3d0",
+  "ok": 1
+ },
+ "poison_c": {
+  "id": "3a00fe9f-6d38-49ee-81b3-88629ea3deb7",
+  "ok": 1
+ },
+ "poison_d": {
+  "id": "34d0f730-b54f-4108-949b-c4d44475d5d7",
+  "ok": 1
+ },
+ "rain_a": {
+  "id": "4762d043-2476-4fbe-9b6c-8536f5c53432",
+  "ok": 1
+ },
+ "rain": {
+  "id": "fad9ef9b-4f5e-40bd-93e9-9a3ef7b5d19d",
+  "ok": 1
+ },
+ "rain_c": {
+  "id": "b92e9414-3637-404b-b511-c1ccef1e79bd",
+  "ok": 1
+ },
+ "rain_d": {
+  "id": "e8d787ed-f244-4313-a9d1-79765c482b89",
+  "ok": 1
+ },
+ "pierce_a": {
+  "id": "d327364c-0801-4e16-a045-23dab9ea4921",
+  "ok": 1
+ },
+ "pierce": {
+  "id": "7f6c1f3f-8755-4edf-b311-90597e039e90",
+  "ok": 1
+ },
+ "pierce_c": {
+  "id": "549c4a2a-fad6-4baa-8fe5-59ab396666fa",
+  "ok": 1
+ },
+ "triple_a": {
+  "id": "d36dba6d-86c0-4433-86c6-de8aa957bd19",
+  "ok": 1
+ },
+ "pierce_d": {
+  "id": "44d6368e-85a2-41d2-8326-c728c260d76e",
+  "ok": 1
+ },
+ "triple": {
+  "id": "99b35d36-dd8b-4605-a765-ce69849646aa",
+  "ok": 1
+ },
+ "triple_c": {
+  "id": "315e0643-e105-4239-aa65-8e092fec7cb9",
+  "ok": 1
+ },
+ "triple_d": {
+  "id": "bd4bd406-a9ba-4bbd-bd54-0f79a3ed39df",
+  "ok": 1
+ },
+ "storm_a": {
+  "id": "087ed862-2ae4-4597-ad7b-f18126387826",
+  "ok": 1
+ },
+ "storm": {
+  "id": "8dbeef26-c9fb-4f23-a92a-93e93e094481",
+  "ok": 1
+ },
+ "storm_c": {
+  "id": "f5cffcf6-6f6d-425b-86ec-4a9f757e0c09",
+  "ok": 1
+ },
+ "storm_d": {
+  "id": "8667475e-d301-4509-938d-e3099a12ce4c",
+  "ok": 1
+ },
+ "flash_a": {
+  "id": "239a38ed-3c8e-4da2-acec-84f0d435b888",
+  "ok": 1
+ },
+ "flash_c": {
+  "id": "637f5c79-ec14-4e6c-83d5-beac636500ae",
+  "ok": 1
+ },
+ "flash": {
+  "id": "a088241b-36cc-428e-a119-f459c4633506",
+  "ok": 1
+ },
+ "flash_d": {
+  "id": "bb25d957-0a7c-49e6-9cfa-66d09cbf541f",
+  "ok": 1
+ },
+ "hit_a": {
+  "id": "9d773d5c-a795-4227-97cc-65565b17138b",
+  "ok": 1
+ },
+ "hit": {
+  "id": "28a4dfe1-d60c-4265-9632-2d9f5886688a",
+  "ok": 1
+ },
+ "hit_d": {
+  "id": "4051e00c-b496-4008-87aa-ca5aedc00b89",
+  "ok": 1
+ },
+ "hit_c": {
+  "id": "7ffad4da-afba-4946-8255-f77510fbf32a",
+  "ok": 1
+ }
+}

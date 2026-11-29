@@ -1,0 +1,522 @@
+[
+ {
+  "key": "shoot_a",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a single arrow in flight to the right: a slim wooden arrow with green feather fletching and a steel tip, a thin pale wind streak trailing behind it, two tiny curling air wisps. Restrained version: compact size, fewer particles, small glow core, muted leaf green, pale wind-white and soft amber colors, clean readable shape. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2101
+  }
+ },
+ {
+  "key": "shoot",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a single arrow in flight to the right: a slim wooden arrow with green feather fletching and a steel tip, a thin pale wind streak trailing behind it, two tiny curling air wisps. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2102
+  }
+ },
+ {
+  "key": "shoot_c",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a single arrow in flight to the right: a slim wooden arrow with green feather fletching and a steel tip, a thin pale wind streak trailing behind it, two tiny curling air wisps. Flashy version: bigger and brighter, extra layered secondary wind arcs, more feathers and particles, strong hot white core with vivid leaf green, wind teal and golden amber gradient, rich trailing particles, but still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2103
+  }
+ },
+ {
+  "key": "shoot_d",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a single arrow in flight to the right: a slim wooden arrow with green feather fletching and a steel tip, a thin pale wind streak trailing behind it, two tiny curling air wisps. Ultimate version: huge and spectacular, filling most of the frame, three layered stages, many wind streaks, feathers and leaf particles, strong hot white core with vivid saturated green, teal and gold gradient, afterimage streaks, still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2104
+  }
+ },
+ {
+  "key": "aimed_a",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a precise aimed arrow shot flying to the right: a slim arrow wrapped in a tight spiral of pale green wind, a bright amber glint flash at the arrowhead, a long straight thin focus line trailing behind. Restrained version: compact size, fewer particles, small glow core, muted leaf green, pale wind-white and soft amber colors, clean readable shape. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2105
+  }
+ },
+ {
+  "key": "aimed",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a precise aimed arrow shot flying to the right: a slim arrow wrapped in a tight spiral of pale green wind, a bright amber glint flash at the arrowhead, a long straight thin focus line trailing behind. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2106
+  }
+ },
+ {
+  "key": "aimed_c",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a precise aimed arrow shot flying to the right: a slim arrow wrapped in a tight spiral of pale green wind, a bright amber glint flash at the arrowhead, a long straight thin focus line trailing behind. Flashy version: bigger and brighter, extra layered secondary wind arcs, more feathers and particles, strong hot white core with vivid leaf green, wind teal and golden amber gradient, rich trailing particles, but still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2107
+  }
+ },
+ {
+  "key": "aimed_d",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a precise aimed arrow shot flying to the right: a slim arrow wrapped in a tight spiral of pale green wind, a bright amber glint flash at the arrowhead, a long straight thin focus line trailing behind. Ultimate version: huge and spectacular, filling most of the frame, three layered stages, many wind streaks, feathers and leaf particles, strong hot white core with vivid saturated green, teal and gold gradient, afterimage streaks, still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2108
+  }
+ },
+ {
+  "key": "double_a",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: two arrows flying to the right one after another, slightly offset in height, each with a short pale green wind streak trail, small air puffs between them. Restrained version: compact size, fewer particles, small glow core, muted leaf green, pale wind-white and soft amber colors, clean readable shape. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2109
+  }
+ },
+ {
+  "key": "double",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: two arrows flying to the right one after another, slightly offset in height, each with a short pale green wind streak trail, small air puffs between them. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2110
+  }
+ },
+ {
+  "key": "double_c",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: two arrows flying to the right one after another, slightly offset in height, each with a short pale green wind streak trail, small air puffs between them. Flashy version: bigger and brighter, extra layered secondary wind arcs, more feathers and particles, strong hot white core with vivid leaf green, wind teal and golden amber gradient, rich trailing particles, but still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2111
+  }
+ },
+ {
+  "key": "double_d",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: two arrows flying to the right one after another, slightly offset in height, each with a short pale green wind streak trail, small air puffs between them. Ultimate version: huge and spectacular, filling most of the frame, three layered stages, many wind streaks, feathers and leaf particles, strong hot white core with vivid saturated green, teal and gold gradient, afterimage streaks, still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2112
+  }
+ },
+ {
+  "key": "poison_a",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a poison arrow flying to the right: a slim arrow with a sickly green dripping venom-coated tip, a trail of small toxic green bubbles and drops falling below it, faint purple-green mist. Restrained version: compact size, fewer particles, small glow core, muted leaf green, pale wind-white and soft amber colors, clean readable shape. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2113
+  }
+ },
+ {
+  "key": "poison",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a poison arrow flying to the right: a slim arrow with a sickly green dripping venom-coated tip, a trail of small toxic green bubbles and drops falling below it, faint purple-green mist. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2114
+  }
+ },
+ {
+  "key": "poison_c",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a poison arrow flying to the right: a slim arrow with a sickly green dripping venom-coated tip, a trail of small toxic green bubbles and drops falling below it, faint purple-green mist. Flashy version: bigger and brighter, extra layered secondary wind arcs, more feathers and particles, strong hot white core with vivid leaf green, wind teal and golden amber gradient, rich trailing particles, but still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2115
+  }
+ },
+ {
+  "key": "poison_d",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a poison arrow flying to the right: a slim arrow with a sickly green dripping venom-coated tip, a trail of small toxic green bubbles and drops falling below it, faint purple-green mist. Ultimate version: huge and spectacular, filling most of the frame, three layered stages, many wind streaks, feathers and leaf particles, strong hot white core with vivid saturated green, teal and gold gradient, afterimage streaks, still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2116
+  }
+ },
+ {
+  "key": "rain_a",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a volley of many arrows falling diagonally from the upper left down to the ground on the right, each arrow with a thin pale streak, small dust puffs where they hit the ground, a flat area on the ground. Restrained version: compact size, fewer particles, small glow core, muted leaf green, pale wind-white and soft amber colors, clean readable shape. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2117
+  }
+ },
+ {
+  "key": "rain",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a volley of many arrows falling diagonally from the upper left down to the ground on the right, each arrow with a thin pale streak, small dust puffs where they hit the ground, a flat area on the ground. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2118
+  }
+ },
+ {
+  "key": "rain_c",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a volley of many arrows falling diagonally from the upper left down to the ground on the right, each arrow with a thin pale streak, small dust puffs where they hit the ground, a flat area on the ground. Flashy version: bigger and brighter, extra layered secondary wind arcs, more feathers and particles, strong hot white core with vivid leaf green, wind teal and golden amber gradient, rich trailing particles, but still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2119
+  }
+ },
+ {
+  "key": "rain_d",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a volley of many arrows falling diagonally from the upper left down to the ground on the right, each arrow with a thin pale streak, small dust puffs where they hit the ground, a flat area on the ground. Ultimate version: huge and spectacular, filling most of the frame, three layered stages, many wind streaks, feathers and leaf particles, strong hot white core with vivid saturated green, teal and gold gradient, afterimage streaks, still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2120
+  }
+ },
+ {
+  "key": "pierce_a",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a piercing shot flying to the right: a long straight lance of bright wind energy with an arrow at its tip, two spiral air rings wrapped around the shaft, a sharp conical shockwave in front, small sparks. Restrained version: compact size, fewer particles, small glow core, muted leaf green, pale wind-white and soft amber colors, clean readable shape. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2121
+  }
+ },
+ {
+  "key": "pierce",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a piercing shot flying to the right: a long straight lance of bright wind energy with an arrow at its tip, two spiral air rings wrapped around the shaft, a sharp conical shockwave in front, small sparks. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2122
+  }
+ },
+ {
+  "key": "pierce_c",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a piercing shot flying to the right: a long straight lance of bright wind energy with an arrow at its tip, two spiral air rings wrapped around the shaft, a sharp conical shockwave in front, small sparks. Flashy version: bigger and brighter, extra layered secondary wind arcs, more feathers and particles, strong hot white core with vivid leaf green, wind teal and golden amber gradient, rich trailing particles, but still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2123
+  }
+ },
+ {
+  "key": "pierce_d",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a piercing shot flying to the right: a long straight lance of bright wind energy with an arrow at its tip, two spiral air rings wrapped around the shaft, a sharp conical shockwave in front, small sparks. Ultimate version: huge and spectacular, filling most of the frame, three layered stages, many wind streaks, feathers and leaf particles, strong hot white core with vivid saturated green, teal and gold gradient, afterimage streaks, still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2124
+  }
+ },
+ {
+  "key": "triple_a",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: three arrows flying to the right in a narrow fan spread, upper, middle and lower, each with a short pale green wind streak trail, a small burst of air at the point where they split. Restrained version: compact size, fewer particles, small glow core, muted leaf green, pale wind-white and soft amber colors, clean readable shape. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2125
+  }
+ },
+ {
+  "key": "triple",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: three arrows flying to the right in a narrow fan spread, upper, middle and lower, each with a short pale green wind streak trail, a small burst of air at the point where they split. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2126
+  }
+ },
+ {
+  "key": "triple_c",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: three arrows flying to the right in a narrow fan spread, upper, middle and lower, each with a short pale green wind streak trail, a small burst of air at the point where they split. Flashy version: bigger and brighter, extra layered secondary wind arcs, more feathers and particles, strong hot white core with vivid leaf green, wind teal and golden amber gradient, rich trailing particles, but still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2127
+  }
+ },
+ {
+  "key": "triple_d",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: three arrows flying to the right in a narrow fan spread, upper, middle and lower, each with a short pale green wind streak trail, a small burst of air at the point where they split. Ultimate version: huge and spectacular, filling most of the frame, three layered stages, many wind streaks, feathers and leaf particles, strong hot white core with vivid saturated green, teal and gold gradient, afterimage streaks, still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2128
+  }
+ },
+ {
+  "key": "storm_a",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a storm of arrows: a swirling gust of green-white wind in the sky raining many glowing arrows straight down onto the ground, leaves whirling in the wind, a wide ring of dust on the ground. Restrained version: compact size, fewer particles, small glow core, muted leaf green, pale wind-white and soft amber colors, clean readable shape. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2129
+  }
+ },
+ {
+  "key": "storm",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a storm of arrows: a swirling gust of green-white wind in the sky raining many glowing arrows straight down onto the ground, leaves whirling in the wind, a wide ring of dust on the ground. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2130
+  }
+ },
+ {
+  "key": "storm_c",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a storm of arrows: a swirling gust of green-white wind in the sky raining many glowing arrows straight down onto the ground, leaves whirling in the wind, a wide ring of dust on the ground. Flashy version: bigger and brighter, extra layered secondary wind arcs, more feathers and particles, strong hot white core with vivid leaf green, wind teal and golden amber gradient, rich trailing particles, but still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2131
+  }
+ },
+ {
+  "key": "storm_d",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a storm of arrows: a swirling gust of green-white wind in the sky raining many glowing arrows straight down onto the ground, leaves whirling in the wind, a wide ring of dust on the ground. Ultimate version: huge and spectacular, filling most of the frame, three layered stages, many wind streaks, feathers and leaf particles, strong hot white core with vivid saturated green, teal and gold gradient, afterimage streaks, still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2132
+  }
+ },
+ {
+  "key": "flash_a",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a flash arrow impact: a bright blinding burst of golden-white light exploding at an arrowhead, short radiating light rays, a round glare halo, small sparkling motes drifting out. Restrained version: compact size, fewer particles, small glow core, muted leaf green, pale wind-white and soft amber colors, clean readable shape. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2133
+  }
+ },
+ {
+  "key": "flash",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a flash arrow impact: a bright blinding burst of golden-white light exploding at an arrowhead, short radiating light rays, a round glare halo, small sparkling motes drifting out. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2134
+  }
+ },
+ {
+  "key": "flash_c",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a flash arrow impact: a bright blinding burst of golden-white light exploding at an arrowhead, short radiating light rays, a round glare halo, small sparkling motes drifting out. Flashy version: bigger and brighter, extra layered secondary wind arcs, more feathers and particles, strong hot white core with vivid leaf green, wind teal and golden amber gradient, rich trailing particles, but still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2135
+  }
+ },
+ {
+  "key": "flash_d",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: a flash arrow impact: a bright blinding burst of golden-white light exploding at an arrowhead, short radiating light rays, a round glare halo, small sparkling motes drifting out. Ultimate version: huge and spectacular, filling most of the frame, three layered stages, many wind streaks, feathers and leaf particles, strong hot white core with vivid saturated green, teal and gold gradient, afterimage streaks, still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2136
+  }
+ },
+ {
+  "key": "hit_a",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: an arrow impact hit spark: a small sharp burst where an arrow strikes, splintered wood chips and torn green feathers flying back, a short white impact flash and a puff of pale dust. Restrained version: compact size, fewer particles, small glow core, muted leaf green, pale wind-white and soft amber colors, clean readable shape. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2137
+  }
+ },
+ {
+  "key": "hit",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: an arrow impact hit spark: a small sharp burst where an arrow strikes, splintered wood chips and torn green feathers flying back, a short white impact flash and a puff of pale dust. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2138
+  }
+ },
+ {
+  "key": "hit_c",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: an arrow impact hit spark: a small sharp burst where an arrow strikes, splintered wood chips and torn green feathers flying back, a short white impact flash and a puff of pale dust. Flashy version: bigger and brighter, extra layered secondary wind arcs, more feathers and particles, strong hot white core with vivid leaf green, wind teal and golden amber gradient, rich trailing particles, but still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2139
+  }
+ },
+ {
+  "key": "hit_d",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "Game skill effect sprite, side view: an arrow impact hit spark: a small sharp burst where an arrow strikes, splintered wood chips and torn green feathers flying back, a short white impact flash and a puff of pale dust. Ultimate version: huge and spectacular, filling most of the frame, three layered stages, many wind streaks, feathers and leaf particles, strong hot white core with vivid saturated green, teal and gold gradient, afterimage streaks, still crisp pixel art. Detailed 16-bit pixel art in the same art style and palette mood as the reference swamp monster: solid parts (arrow shafts, feathers, leaves, dust, pebbles) have bold dark outlines and 3-4 step shading; glowing energy parts are bright with a hot near-white core fading to saturated color, crisp stepped pixel edges, no blur. Layered composition: a bright core shape, secondary shapes, and small scattered particles. No crosses, no star symbols, no religious symbols, no letters or runes. Only the effect: no characters, no people, no silhouettes, no creatures, no bow, no hands, no text, transparent background.",
+   "width": 256,
+   "height": 144,
+   "no_background": true,
+   "style_image_url": "upload:4e9bc801-419c-4c93-b15b-0025d0ababf3",
+   "seed": 2140
+  }
+ }
+]
