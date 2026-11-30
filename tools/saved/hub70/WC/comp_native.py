@@ -4,13 +4,13 @@ bg=Image.open('BG1/00.png').convert('RGBA'); bg=bg.resize((bg.width*2,bg.height*
 GY=450  # 둘째 줄무늬에 세워 위로 공간을 더(승강기 칸이 잘리지 않게)
 def piece(k):
     im=Image.open(f'{k}/00.png').convert('RGBA'); return im.crop(im.getbbox())
-gate=piece('GG1'); wh=piece('WH3'); el=piece('EB4c')  # EB3 왼쪽 기운 승강로를 곧게 편 것(straighten.py)
+gate=piece('GG1'); wh=piece('WH3'); el=piece('EK')  # ring.py — 둥근 기둥 둘레 8승강로, 같은 칸(CS3)
 wl=piece('WN2')  # 다시 그린 큰 성벽(망루 왼쪽, 성벽이 오른쪽 끝으로)
 x=10
-bg.alpha_composite(gate,(x,GY-gate.height+8)); x+=gate.width+16
-bg.alpha_composite(wh,(x,GY-wh.height+4)); x+=wh.width+20
-bg.alpha_composite(el,(x,GY-el.height+12)); x+=el.width
-WX=bg.width-wl.width+100  # 오른쪽으로 밀어 끝이 화면 밖으로
+bg.alpha_composite(gate,(x,GY-gate.height+8)); x+=gate.width+10
+bg.alpha_composite(wh,(x,GY-wh.height+4)); x+=wh.width+6
+bg.alpha_composite(el,(x,GY-el.height+10)); x+=el.width
+WX=bg.width-wl.width+120  # 오른쪽으로 밀어 끝이 화면 밖으로
 bg.alpha_composite(wl,(WX,GY-wl.height+10))
 print('gate',gate.size,'wh',wh.size,'el',el.size,'wl',wl.size,'el end',x,'wall start',WX)
 bg.save('WC/native.png')
