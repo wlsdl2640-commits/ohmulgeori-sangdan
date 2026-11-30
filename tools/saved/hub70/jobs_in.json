@@ -1,0 +1,106 @@
+[
+ {
+  "key": "W1",
+  "tool": "create_image_pro",
+  "n": 4,
+  "args": {
+   "description": "A standard warp gate of an underground safe-haven town: a tall carved stone arch with a ring of glowing runes on its face and wide stone steps up to it. The portal glows with swirling blue-white mana; at the top sits a glowing amber Wizard's Stone that protects the town. Side view game building sprite for a 2D side-scrolling pixel art game, standing on flat ground, whole structure visible, detailed 16-bit pixel art in the same art style, palette and lighting as the reference cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. Medieval fantasy magic-engineering. No figures, no creatures, no writing.",
+   "width": 128,
+   "height": 128,
+   "no_background": true,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 9500
+  }
+ },
+ {
+  "key": "W2",
+  "tool": "create_image_pro",
+  "n": 4,
+  "args": {
+   "description": "A standard warp gate of an underground safe-haven town: a brass and iron arch with gears, copper pipes and rivets, mana gauges on both pillars, set on a round metal platform. The portal glows with swirling blue-white mana; at the top sits a glowing amber Wizard's Stone that protects the town. Side view game building sprite for a 2D side-scrolling pixel art game, standing on flat ground, whole structure visible, detailed 16-bit pixel art in the same art style, palette and lighting as the reference cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. Medieval fantasy magic-engineering. No figures, no creatures, no writing.",
+   "width": 128,
+   "height": 128,
+   "no_background": true,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 9511
+  }
+ },
+ {
+  "key": "W3",
+  "tool": "create_image_pro",
+  "n": 4,
+  "args": {
+   "description": "A standard warp gate of an underground safe-haven town: two tall dark stone obelisks with a large floating rune ring hovering between them above a round stepped dais. The portal glows with swirling blue-white mana; at the top sits a glowing amber Wizard's Stone that protects the town. Side view game building sprite for a 2D side-scrolling pixel art game, standing on flat ground, whole structure visible, detailed 16-bit pixel art in the same art style, palette and lighting as the reference cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. Medieval fantasy magic-engineering. No figures, no creatures, no writing.",
+   "width": 128,
+   "height": 128,
+   "no_background": true,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 9522
+  }
+ },
+ {
+  "key": "W4",
+  "tool": "create_image_pro",
+  "n": 4,
+  "args": {
+   "description": "A standard warp gate of an underground safe-haven town: a pointed gothic arch of white stone braced by iron bands, amber crystal shards set into its pillars, banners hanging at its sides. The portal glows with swirling blue-white mana; at the top sits a glowing amber Wizard's Stone that protects the town. Side view game building sprite for a 2D side-scrolling pixel art game, standing on flat ground, whole structure visible, detailed 16-bit pixel art in the same art style, palette and lighting as the reference cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. Medieval fantasy magic-engineering. No figures, no creatures, no writing.",
+   "width": 128,
+   "height": 128,
+   "no_background": true,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 9533
+  }
+ },
+ {
+  "key": "E1",
+  "tool": "create_image_pro",
+  "n": 4,
+  "args": {
+   "description": "A standard cargo elevator of an underground safe-haven town: a big round central pillar with a magic-engineering engine and a glowing amber Wizard's Stone at its core, rising up toward the cave ceiling, with several open cargo platforms on rails around the outside of the pillar. Brass cylinder pillar with vertical rails and iron cage platforms. Crates and sacks wait on the platforms. Side view game building sprite for a 2D side-scrolling pixel art game, standing on flat ground, whole structure visible, detailed 16-bit pixel art in the same art style, palette and lighting as the reference cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. Medieval fantasy magic-engineering. No figures, no creatures, no writing.",
+   "width": 128,
+   "height": 128,
+   "no_background": true,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 9544
+  }
+ },
+ {
+  "key": "E2",
+  "tool": "create_image_pro",
+  "n": 4,
+  "args": {
+   "description": "A standard cargo elevator of an underground safe-haven town: a big round central pillar with a magic-engineering engine and a glowing amber Wizard's Stone at its core, rising up toward the cave ceiling, with several open cargo platforms on rails around the outside of the pillar. Thick stone pillar wrapped in iron rails, wooden platforms hanging from chains and pulleys. Crates and sacks wait on the platforms. Side view game building sprite for a 2D side-scrolling pixel art game, standing on flat ground, whole structure visible, detailed 16-bit pixel art in the same art style, palette and lighting as the reference cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. Medieval fantasy magic-engineering. No figures, no creatures, no writing.",
+   "width": 128,
+   "height": 128,
+   "no_background": true,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 9555
+  }
+ },
+ {
+  "key": "E3",
+  "tool": "create_image_pro",
+  "n": 4,
+  "args": {
+   "description": "A standard cargo elevator of an underground safe-haven town: a big round central pillar with a magic-engineering engine and a glowing amber Wizard's Stone at its core, rising up toward the cave ceiling, with several open cargo platforms on rails around the outside of the pillar. Iron lattice frame tower around the pillar, big gear wheels and a small crane arm. Crates and sacks wait on the platforms. Side view game building sprite for a 2D side-scrolling pixel art game, standing on flat ground, whole structure visible, detailed 16-bit pixel art in the same art style, palette and lighting as the reference cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. Medieval fantasy magic-engineering. No figures, no creatures, no writing.",
+   "width": 128,
+   "height": 128,
+   "no_background": true,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 9566
+  }
+ },
+ {
+  "key": "E4",
+  "tool": "create_image_pro",
+  "n": 4,
+  "args": {
+   "description": "A standard cargo elevator of an underground safe-haven town: a big round central pillar with a magic-engineering engine and a glowing amber Wizard's Stone at its core, rising up toward the cave ceiling, with several open cargo platforms on rails around the outside of the pillar. Rune-carved stone pillar, platforms floating on beams of mana light instead of ropes. Crates and sacks wait on the platforms. Side view game building sprite for a 2D side-scrolling pixel art game, standing on flat ground, whole structure visible, detailed 16-bit pixel art in the same art style, palette and lighting as the reference cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. Medieval fantasy magic-engineering. No figures, no creatures, no writing.",
+   "width": 128,
+   "height": 128,
+   "no_background": true,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 9577
+  }
+ }
+]
