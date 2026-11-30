@@ -122,3 +122,62 @@
 [오후 3:35:18] 받음 EY3
 [오후 3:35:48] 받음 EY2
 [오후 3:35:48] 끝 — 4 / 4
+[오후 3:46:08] !! PZ1 실패 1: 작업 번호 없음: 1 validation error for call[create_image_pro]
+description
+  String should have at most 2000 characters [type=string_too_long, input_value='Wide side-view backgroun... creatures, no writing.'
+[오후 3:46:08] !! PZ3 실패 1: 작업 번호 없음: 1 validation error for call[create_image_pro]
+description
+  String should have at most 2000 characters [type=string_too_long, input_value='Wide side-view backgroun... creatures, no writing.'
+[오후 3:46:08] !! PZ2 실패 1: 작업 번호 없음: 1 validation error for call[create_image_pro]
+description
+  String should have at most 2000 characters [type=string_too_long, input_value='Wide side-view backgroun... creatures, no writing.'
+[오후 3:46:08] !! PZ4 실패 1: 작업 번호 없음: 1 validation error for call[create_image_pro]
+description
+  String should have at most 2000 characters [type=string_too_long, input_value='Wide side-view backgroun... creatures, no writing.'
+[오후 3:46:15] !! PZ1 실패 2: 작업 번호 없음: 1 validation error for call[create_image_pro]
+description
+  String should have at most 2000 characters [type=string_too_long, input_value='Wide side-view backgroun... creatures, no writing.'
+[오후 3:46:15] !! PZ3 실패 2: 작업 번호 없음: 1 validation error for call[create_image_pro]
+description
+  String should have at most 2000 characters [type=string_too_long, input_value='Wide side-view backgroun... creatures, no writing.'
+[오후 3:46:15] !! PZ2 실패 2: 작업 번호 없음: 1 validation error for call[create_image_pro]
+description
+  String should have at most 2000 characters [type=string_too_long, input_value='Wide side-view backgroun... creatures, no writing.'
+[오후 3:46:15] !! PZ4 실패 2: 작업 번호 없음: 1 validation error for call[create_image_pro]
+description
+  String should have at most 2000 characters [type=string_too_long, input_value='Wide side-view backgroun... creatures, no writing.'
+[오후 3:46:22] !! PZ1 실패 3: 작업 번호 없음: 1 validation error for call[create_image_pro]
+description
+  String should have at most 2000 characters [type=string_too_long, input_value='Wide side-view backgroun... creatures, no writing.'
+[오후 3:46:23] !! PZ4 실패 3: 작업 번호 없음: 1 validation error for call[create_image_pro]
+description
+  String should have at most 2000 characters [type=string_too_long, input_value='Wide side-view backgroun... creatures, no writing.'
+[오후 3:46:23] !! PZ2 실패 3: 작업 번호 없음: 1 validation error for call[create_image_pro]
+description
+  String should have at most 2000 characters [type=string_too_long, input_value='Wide side-view backgroun... creatures, no writing.'
+[오후 3:46:23] !! PZ3 실패 3: 작업 번호 없음: 1 validation error for call[create_image_pro]
+description
+  String should have at most 2000 characters [type=string_too_long, input_value='Wide side-view backgroun... creatures, no writing.'
+[오후 3:46:28] 끝 — 0 / 4
+[오후 3:46:46] !! PZ1 실패 1: 작업 번호 없음: error: 768x432 is too large for this aspect ratio (max 688x384). use a smaller size or a different shape.
+[오후 3:46:46] !! PZ3 실패 1: 작업 번호 없음: error: 768x432 is too large for this aspect ratio (max 688x384). use a smaller size or a different shape.
+[오후 3:46:46] !! PZ4 실패 1: 작업 번호 없음: error: 768x432 is too large for this aspect ratio (max 688x384). use a smaller size or a different shape.
+[오후 3:46:46] !! PZ2 실패 1: 작업 번호 없음: error: 768x432 is too large for this aspect ratio (max 688x384). use a smaller size or a different shape.
+[오후 3:46:53] !! PZ1 실패 2: 작업 번호 없음: error: 768x432 is too large for this aspect ratio (max 688x384). use a smaller size or a different shape.
+[오후 3:46:53] !! PZ3 실패 2: 작업 번호 없음: error: 768x432 is too large for this aspect ratio (max 688x384). use a smaller size or a different shape.
+[오후 3:46:53] !! PZ4 실패 2: 작업 번호 없음: error: 768x432 is too large for this aspect ratio (max 688x384). use a smaller size or a different shape.
+[오후 3:46:53] !! PZ2 실패 2: 작업 번호 없음: error: 768x432 is too large for this aspect ratio (max 688x384). use a smaller size or a different shape.
+[오후 3:47:00] !! PZ1 실패 3: 작업 번호 없음: error: 768x432 is too large for this aspect ratio (max 688x384). use a smaller size or a different shape.
+[오후 3:47:00] !! PZ4 실패 3: 작업 번호 없음: error: 768x432 is too large for this aspect ratio (max 688x384). use a smaller size or a different shape.
+[오후 3:47:00] !! PZ2 실패 3: 작업 번호 없음: error: 768x432 is too large for this aspect ratio (max 688x384). use a smaller size or a different shape.
+[오후 3:47:00] !! PZ3 실패 3: 작업 번호 없음: error: 768x432 is too large for this aspect ratio (max 688x384). use a smaller size or a different shape.
+[오후 3:47:05] 끝 — 0 / 4
+[오후 3:47:20] 보냄 PZ1 6e7c6f2a-05e7-4dd4-bf72-4a53906669e0
+[오후 3:47:20] 보냄 PZ4 6d1fbd96-7138-4efa-a562-c74b052384ae
+[오후 3:47:20] 보냄 PZ3 86eee3ab-ff76-4475-afb0-b29dcb4cb4dc
+[오후 3:47:20] 보냄 PZ2 2e90175f-d137-4d7e-8685-dde5af9d988f
+[오후 3:49:13] 받음 PZ4
+[오후 3:49:13] 받음 PZ1
+[오후 3:49:22] 받음 PZ2
+[오후 3:50:45] 받음 PZ3
+[오후 3:50:45] 끝 — 4 / 4
