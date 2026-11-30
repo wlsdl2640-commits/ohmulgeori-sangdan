@@ -100,3 +100,16 @@
 [오후 2:37:30] 받음 EX1
 [오후 2:39:44] 받음 EX3
 [오후 2:39:44] 끝 — 4 / 4
+[오후 3:10:47] !! EY3 실패 1: 작업 번호 없음: error: no generations or credits remaining. check get_balance() for details
+[오후 3:10:47] !! EY1 실패 1: 작업 번호 없음: error: no generations or credits remaining. check get_balance() for details
+[오후 3:10:47] !! EY2 실패 1: 작업 번호 없음: error: no generations or credits remaining. check get_balance() for details
+[오후 3:10:48] !! EY4 실패 1: 작업 번호 없음: error: no generations or credits remaining. check get_balance() for details
+[오후 3:10:55] !! EY1 실패 2: 작업 번호 없음: error: no generations or credits remaining. check get_balance() for details
+[오후 3:10:55] !! EY3 실패 2: 작업 번호 없음: error: no generations or credits remaining. check get_balance() for details
+[오후 3:10:55] !! EY2 실패 2: 작업 번호 없음: error: no generations or credits remaining. check get_balance() for details
+[오후 3:10:55] !! EY4 실패 2: 작업 번호 없음: error: no generations or credits remaining. check get_balance() for details
+[오후 3:11:02] !! EY1 실패 3: 작업 번호 없음: error: no generations or credits remaining. check get_balance() for details
+[오후 3:11:02] !! EY2 실패 3: 작업 번호 없음: error: no generations or credits remaining. check get_balance() for details
+[오후 3:11:02] !! EY4 실패 3: 작업 번호 없음: error: no generations or credits remaining. check get_balance() for details
+[오후 3:11:02] !! EY3 실패 3: 작업 번호 없음: error: no generations or credits remaining. check get_balance() for details
+[오후 3:11:07] 끝 — 0 / 4
