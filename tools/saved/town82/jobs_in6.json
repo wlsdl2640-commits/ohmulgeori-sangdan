@@ -1,0 +1,67 @@
+[
+ {
+  "key": "G1",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "a huge fortified underground city filling a vast earthen cavern: tall stone and timber townhouses stacked in tiers up the cave walls, a thick city wall with a great gate, a bell tower, a guild hall with banners, a market square with stalls and awnings, an arched stone aqueduct, many chimneys with smoke, thousands of lit windows. Side-scrolling 2D game background, very wide panorama of a large bustling-looking city seen from the side, dense layered skyline with many buildings in foreground, middle and far background, detailed 16-bit pixel art in the same art style, palette mood and lighting as the reference cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. A flat walkable cobblestone street along the whole bottom fifth. The first safe haven deep under the earth, warm lantern light against the dark cave. Empty scene without any figures, creatures or writing.",
+   "width": 792,
+   "height": 336,
+   "no_background": false,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 9400
+  }
+ },
+ {
+  "key": "G2",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "a grand city built inside the colossal fossilized shell of a giant ancient ant queen: the amber carapace forms a vast dome and arches over the town, stone townhouses, towers and bridges built between the giant shell plates and legs, a central plaza, lantern-lit streets, glowing amber light through the shell. Side-scrolling 2D game background, very wide panorama of a large bustling-looking city seen from the side, dense layered skyline with many buildings in foreground, middle and far background, detailed 16-bit pixel art in the same art style, palette mood and lighting as the reference cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. A flat walkable cobblestone street along the whole bottom fifth. The first safe haven deep under the earth, warm lantern light against the dark cave. Empty scene without any figures, creatures or writing.",
+   "width": 792,
+   "height": 336,
+   "no_background": false,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 9407
+  }
+ },
+ {
+  "key": "G3",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "a large underground harbour city on a dark cave lake: wooden docks and piers with moored boats, warehouses and cranes, a lighthouse topped with a glowing crystal, rows of tall houses climbing the shore, stone bridges, a market quay, reflections of lantern light in still water. Side-scrolling 2D game background, very wide panorama of a large bustling-looking city seen from the side, dense layered skyline with many buildings in foreground, middle and far background, detailed 16-bit pixel art in the same art style, palette mood and lighting as the reference cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. A flat walkable cobblestone street along the whole bottom fifth. The first safe haven deep under the earth, warm lantern light against the dark cave. Empty scene without any figures, creatures or writing.",
+   "width": 792,
+   "height": 336,
+   "no_background": false,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 9414
+  }
+ },
+ {
+  "key": "G4",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "a vertical mining city around an enormous circular shaft: ring streets of stone houses on many levels, hanging rope bridges and wooden elevators with pulleys, cranes and ore carts, workshop chimneys, a great iron gate, lantern chains across the shaft, layered earth walls. Side-scrolling 2D game background, very wide panorama of a large bustling-looking city seen from the side, dense layered skyline with many buildings in foreground, middle and far background, detailed 16-bit pixel art in the same art style, palette mood and lighting as the reference cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. A flat walkable cobblestone street along the whole bottom fifth. The first safe haven deep under the earth, warm lantern light against the dark cave. Empty scene without any figures, creatures or writing.",
+   "width": 792,
+   "height": 336,
+   "no_background": false,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 9421
+  }
+ },
+ {
+  "key": "G5",
+  "tool": "create_image_pro",
+  "n": 1,
+  "args": {
+   "description": "a large walled frontier city gathered around a gigantic glowing amber crystal pillar rising from a central plaza to the cave ceiling: guild halls, inns, smithies, a cathedral-like stone hall, terraced streets, stairways, market stalls, tiled roofs, the crystal lighting the whole cavern. Side-scrolling 2D game background, very wide panorama of a large bustling-looking city seen from the side, dense layered skyline with many buildings in foreground, middle and far background, detailed 16-bit pixel art in the same art style, palette mood and lighting as the reference cave background: bold dark outlines, 3-4 step shading, crisp stepped pixel edges, no blur. A flat walkable cobblestone street along the whole bottom fifth. The first safe haven deep under the earth, warm lantern light against the dark cave. Empty scene without any figures, creatures or writing.",
+   "width": 792,
+   "height": 336,
+   "no_background": false,
+   "style_image_url": "upload:a326ac00-d33d-4124-83bf-e466f0e1cbcc",
+   "seed": 9428
+  }
+ }
+]
