@@ -4,7 +4,7 @@ bg=Image.open('BG1/00.png').convert('RGBA'); bg=bg.resize((bg.width*2,bg.height*
 GY=450  # 둘째 줄무늬에 세워 위로 공간을 더(승강기 칸이 잘리지 않게)
 def piece(k):
     im=Image.open(f'{k}/00.png').convert('RGBA'); return im.crop(im.getbbox())
-gate=piece('GG1'); wh=piece('WH3'); el=piece('EB3c')  # EB3(448x600, 승강로 셋 · 칸 하나씩)에서 받침 아래 바위를 자름
+gate=piece('GG1'); wh=piece('WH3'); el=piece('EB4c')  # EB3 왼쪽 기운 승강로를 곧게 편 것(straighten.py)
 wl=piece('WN2')  # 다시 그린 큰 성벽(망루 왼쪽, 성벽이 오른쪽 끝으로)
 x=10
 bg.alpha_composite(gate,(x,GY-gate.height+8)); x+=gate.width+16
