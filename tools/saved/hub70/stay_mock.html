@@ -35,7 +35,7 @@ ul{margin:0;padding-left:22px;display:grid;gap:4px}
 </style>
 <div class="wrap">
 <header style="display:grid;gap:6px"><div class="tag">시안 2 · 원정 창 — 「머무르기」를 마을 그림으로</div><h1>마을 그림에서 건물을 바로 누르기</h1>
-<p class="sub">「머무르기」를 고르면 탭 대신 실제 마을 그림이 열립니다. 누를 수 있는 건물은 눈에 띄게 표시하고, 아래에 붉은 리본으로 이름을 답니다. 왼쪽 위 단추로 도시 구역 · 화물 구역을 오가고, 건물을 누르면 할 일이 뜹니다. 그림은 이번에 새로 그린 CT3 · CG2입니다.</p></header>
+<p class="sub">「머무르기」를 고르면 탭 대신 실제 마을 그림이 열립니다. 누를 수 있는 건물은 눈에 띄게 표시하고, 아래에 붉은 리본으로 이름을 답니다. 왼쪽 위 단추로 도시 구역 · 화물 구역을 오가고, 건물을 누르면 할 일이 뜹니다. 그림은 고르신 도시 구역 MZ3 · 화물 구역 CW1입니다.</p></header>
 
 <div class="q"><div class="tag">표시 방법 고르기</div>
 <div class="opts" id="mode"><button data-m="A" class="on">A 금빛 테두리</button><button data-m="B">B 주변 어둡게</button><button data-m="C">C 진한 외곽선 + 깜빡임</button></div>
@@ -58,14 +58,15 @@ ul{margin:0;padding-left:22px;display:grid;gap:4px}
 <script>
 const Z={
  city:{src:'city.png',spots:[
-  {n:'여관',r:[0,205,122,320],d:'쉬기 — 피로 0 · HP · MP 가득 · 하루 지남'},
-  {n:'종합시장',r:[136,232,292,302],d:'도시락 · 물약 · 화살 · 스킬북 사기 / 전리품 팔기'},
-  {n:'모험가 협회 지부',r:[286,166,412,282],d:'이 마을 의뢰 · 이야기 퀘스트 받기'},
-  {n:'대장간',r:[500,212,572,292],d:'장비 고치기 · 화살 채우기'}]},
+  {n:'교역 광장',r:[0,124,296,332],d:'도시락 · 물약 · 화살 · 스킬북 사기 / 전리품 팔기 — 골목마다 가게가 다름'},
+  {n:'모험가 협회 지부',r:[244,84,420,232],d:'이 마을 의뢰 · 이야기 퀘스트 받기'},
+  {n:'여관',r:[500,152,582,240],d:'쉬기 — 피로 0 · HP · MP 가득 · 하루 지남'},
+  {n:'대장간',r:[596,150,688,252],d:'장비 고치기 · 화살 채우기'}]},
  cargo:{src:'cargo.png',spots:[
-  {n:'워프게이트',r:[40,90,266,312],d:'파티째 지상 협회로 · 비쌈'},
-  {n:'협회 창고',r:[262,80,364,284],d:'짐 맡기기 · 찾기'},
-  {n:'화물 엘리베이터',r:[364,30,682,304],d:'짐을 지상 상단 창고로 · 생명체는 못 탐(알은 가능)'}]}};
+  {n:'워프게이트',r:[40,92,262,312],d:'파티째 지상 협회로 · 비쌈'},
+  {n:'협회 창고',r:[246,70,350,290],d:'짐 맡기기 · 찾기'},
+  {n:'화물 엘리베이터',r:[352,20,540,306],d:'짐을 지상 상단 창고로 · 생명체는 못 탐(알은 가능)'},
+  {n:'성문',r:[544,92,688,312],d:'마을 밖으로 — 다음 계층으로 나아가기'}]}};
 const cv=document.getElementById('cv'),g=cv.getContext('2d'),scene=document.getElementById('scene'),pop=document.getElementById('pop'),cap=document.getElementById('cap');
 let zone='city',mode='A',sel=-1,imgs={},t0=performance.now();
 for(const k in Z){const i=new Image();i.src=Z[k].src;i.onload=()=>{imgs[k]=i;if(k===zone)build()};}
@@ -78,7 +79,7 @@ function build(){
   if(y1>H-30){r.style.top='auto';r.style.bottom='4px'}
   d.appendChild(r);d.onclick=()=>{sel=i;scene.querySelectorAll('.spot').forEach((e,j)=>e.classList.toggle('sel',j===i));pop.innerHTML='<b>'+s.n+'</b><br>'+s.d;pop.style.display='block'};
   scene.appendChild(d)});
- cap.textContent=zone==='city'?'도시 구역 — 여관 · 종합시장 · 협회 지부 · 대장간':'화물 구역 — 워프게이트 · 협회 창고 · 화물 엘리베이터';
+ cap.textContent=zone==='city'?'도시 구역 — 교역 광장 · 협회 지부 · 여관 · 대장간':'화물 구역 — 워프게이트 · 협회 창고 · 화물 엘리베이터 · 성문';
 }
 function frame(t){
  const im=imgs[zone];if(im){const S=2;g.imageSmoothingEnabled=false;g.drawImage(im,0,0,im.width*S,im.height*S);
