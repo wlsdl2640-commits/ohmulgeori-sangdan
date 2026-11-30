@@ -113,3 +113,12 @@
 [오후 3:11:02] !! EY4 실패 3: 작업 번호 없음: error: no generations or credits remaining. check get_balance() for details
 [오후 3:11:02] !! EY3 실패 3: 작업 번호 없음: error: no generations or credits remaining. check get_balance() for details
 [오후 3:11:07] 끝 — 0 / 4
+[오후 3:32:20] 보냄 EY1 c998e70f-f3db-4821-9162-ab62bdde88fb
+[오후 3:32:20] 보냄 EY3 a88f393b-994d-47be-80fa-138871ee77b2
+[오후 3:32:20] 보냄 EY2 d4c633bc-0971-493e-a4db-dcbcd57ddc55
+[오후 3:32:20] 보냄 EY4 956469c8-c377-4e9e-9da3-316711d781e4
+[오후 3:34:12] 받음 EY1
+[오후 3:35:18] 받음 EY4
+[오후 3:35:18] 받음 EY3
+[오후 3:35:48] 받음 EY2
+[오후 3:35:48] 끝 — 4 / 4
