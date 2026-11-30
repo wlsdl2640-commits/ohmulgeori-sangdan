@@ -4,7 +4,7 @@ bg=Image.open('BG1/00.png').convert('RGBA'); bg=bg.resize((bg.width*2,bg.height*
 GY=404  # 바닥 줄(BG1 202 × 2)
 def piece(k):
     im=Image.open(f'{k}/00.png').convert('RGBA'); return im.crop(im.getbbox())
-gate=piece('GG1'); wh=piece('WH3'); el=piece('EY3')
+gate=piece('GG1'); wh=piece('WH3'); el=piece('EZ5')  # EZ2 + 오른쪽 겹친 칸 지움(EZ2F2)
 wl=piece('WN2')  # 다시 그린 큰 성벽(망루 왼쪽, 성벽이 오른쪽 끝으로)
 x=10
 bg.alpha_composite(gate,(x,GY-gate.height+8)); x+=gate.width+16
