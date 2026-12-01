@@ -63,3 +63,6 @@
 - jobs_in22.json → NR1 곧은 리본 · NR2 휜 리본 · NS1 말린 두루마리 · NS2 막대 두루마리(224×80, 픽셀랩) · sheet_NP.png.
 - stay/: 「이름표 고르기」 단추. 곧은 것은 border-image 3조각(가운데만 늘림), 휜 리본은 비율 그대로 키움. 주소 끝 `#cargo&NS1`로 바로 열림.
 - 대표님 「우리 디자인에 맞춰서 해야한다」 → 픽셀랩 이름표(NR · NS) 대신 게임 창 디자인 그대로 다섯(시안 3-2): G1 창 제목 리본(hero.js rbl · rbm · rbr) · G2 메뉴판 리본(ui.js mbArt 60×10) · G3 양피지 틀(f-parch) · G4 나무 단추 틀(f-wood) · G5 메뉴판 명패(mb-tile). 조각은 plate/game_ui.js(hero.js에서 그대로 꺼냄) → plate/mkplates.py, 글꼴 · 글자색 · 테두리 굵기는 style.css 값 그대로. 글꼴 파일(갈무리)은 저장소 fonts/에 있어 stay/에는 넣지 않음.
+
+## 15차 — 대표님 결정 (12-01)
+- 건물 아래 이름표 = **G2 메뉴판 리본**(ui.js mbArt 리본 60×10 · 갈무리14 15px · #fff0c8 · 2px 검붉은 테두리). 시안 기본값을 G2로 바꿈.

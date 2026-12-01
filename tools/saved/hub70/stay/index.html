@@ -57,7 +57,7 @@ ul{margin:0;padding-left:22px;display:grid;gap:4px}
 <div class="q"><div class="tag">표시 방법 고르기</div>
 <div class="opts" id="mode"><button data-m="A" class="on">A 금빛 테두리</button><button data-m="B">B 주변 어둡게</button><button data-m="C">C 진한 외곽선 + 깜빡임</button></div>
 <div class="tag" style="margin-top:4px">이름표 고르기</div>
-<div class="opts" id="plate"><button data-p="G1" class="on">G1 창 제목 리본</button><button data-p="G2">G2 메뉴판 리본</button><button data-p="G3">G3 양피지 틀</button><button data-p="G4">G4 나무 단추 틀</button><button data-p="G5">G5 메뉴판 명패</button></div>
+<div class="opts" id="plate"><button data-p="G1">G1 창 제목 리본</button><button data-p="G2" class="on">G2 메뉴판 리본 (확정)</button><button data-p="G3">G3 양피지 틀</button><button data-p="G4">G4 나무 단추 틀</button><button data-p="G5">G5 메뉴판 명패</button></div>
 <p class="sub" style="font-size:13.5px">다섯 가지 모두 게임 안에 이미 있는 그림 · 글꼴(갈무리) · 글자색을 그대로 썼습니다 — G1 창 머리 제목 · G2 메뉴판 제목 · G3 이야기 창 · 영웅 창 양피지 · G4 창 단추 · G5 메뉴판 칸.</p>
 <div class="scene" id="scene"><canvas id="cv"></canvas>
 <div class="ztabs"><button data-z="city" class="on">🏘 도시 구역</button><button data-z="cargo">⚙ 화물 구역</button></div>
@@ -84,7 +84,7 @@ let zone=location.hash.startsWith('#cargo')?'cargo':'city',mode='A',sel=-1,imgs=
 const L=(u)=>{const i=new Image();i.src=u;return i};
 for(const k in Z){const i=new Image();i.src=Z[k].src;i.onload=()=>{imgs[k]=i;if(k===zone)build()};Z[k].spots.forEach((s,j)=>{s.ra=L('ra_'+k+j+'.png');s.rc=L('rc_'+k+j+'.png');s.cut=L('cut_'+k+j+'.png')});}
 const NP={NR1:{w:210,h:35,sl:48,ink:0,ty:.5},NR2:{w:220,h:68,fix:1,ink:0,ty:.3},NS1:{w:206,h:80,sl:54,ink:1,ty:.5},NS2:{w:224,h:80,sl:46,ink:1,ty:.5}};
-const GP=['G1','G2','G3','G4','G5'];let plate=(GP.includes(location.hash.split('&')[1])?location.hash.split('&')[1]:'G1');
+const GP=['G1','G2','G3','G4','G5'];let plate=(GP.includes(location.hash.split('&')[1])?location.hash.split('&')[1]:'G2');
 function plateOn(r){r.className='rib';r.removeAttribute('style');if(GP.includes(plate)){r.classList.add('gp',plate);return}const p=NP[plate];
  if(!p)return;r.classList.add('np');if(p.ink)r.classList.add('ink');
  const Hd=Math.max(22,Math.round(scene.clientWidth*(p.fix?.07:.05)));
