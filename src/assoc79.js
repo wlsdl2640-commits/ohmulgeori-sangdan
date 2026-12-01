@@ -1,19 +1,19 @@
 /* ───────── 빌드 79: 모험가 협회 창 (11-28 대표님 — 회의 e12 · ai-meeting decisions.md) ─────────
    · 메뉴판 「모험가 협회」 칸 · 미궁탑 협회 로비 → 이 창. 탭 넷: 의뢰 · 수배(처음 여는 메인) / 심사 · 등록 / 매입 · 상점 / 기록 · 랭킹. 키트 B 양피지
-   · 현상 수배(데모 5건 · 한 번씩): 1 · 2 · 3층 주인 · 1층 리젠보스 둘. 잡고 전멸 없이 돌아오면 완료 → 「받기」. 리젠보스는 만나기 전엔 「???」
+   · 현상 수배(데모 5건 · 한 번씩): 1 · 2 · 3계층 계층주 · 1계층 리젠보스 둘. 잡고 전멸 없이 돌아오면 완료 → 「받기」. 리젠보스는 만나기 전엔 「???」
    · 개척 일지: 층마다 한 장 — 돌파 전 안내 · 첫 돌파(날짜 · 원정대 · 구성원) 자동 기록. 명성은 주지 않는다(수배에서만)
    · 날마다 도는 수배 없음 · 소문은 협회 로비 대사로만 · 자격증 승급은 한 명씩 · 견습생 없음 */
 const B79 = [
-  { id: 'own_plains', field: 'plains', name: '1층 주인 갑옷 멧돼지', gold: 200, fame: 8 },
-  { id: 'own_canyon', field: 'canyon', name: '2층 점토 협곡 주인', gold: 350, fame: 12 },
-  { id: 'own_antnest', field: 'antnest', name: '3층 개미굴 주인', gold: 500, fame: 18 },
+  { id: 'own_plains', field: 'plains', name: '1계층 계층주 갑옷 멧돼지', gold: 200, fame: 8 },
+  { id: 'own_canyon', field: 'canyon', name: '2계층 점토 협곡 계층주', gold: 350, fame: 12 },
+  { id: 'own_antnest', field: 'antnest', name: '3계층 계층주 굴의 여왕개미', gold: 500, fame: 18 },
   { id: 'rg_c1', regen: 'c1', name: '마법 걸린 허수아비', gold: 100, fame: 0 },
   { id: 'rg_c2', regen: 'c2', name: '저주 걸린 허수아비', gold: 150, fame: 0 }
 ];
 const PLOG79 = {
-  plains: ['1층 곡창지대 평원', '권장 Lv1 ~ 12 · 밤에는 호박등 허수아비가 나온다. 1-4 ~ 1-10 밭둑의 광맥 콩벌레는 대장간에서 주괴로 바꿀 조각을 떨어뜨린다.'],
-  canyon: ['2층 점토 협곡', '권장 Lv13 ~ 27 · 무너진 옛 제국 수로를 따라간다. 단단한 갑각 몬스터가 많아 방어를 깨는 공격을 챙길 것.'],
-  antnest: ['3층 개미굴', '권장 Lv28 ~ 40 · 굴턱 마을에서 정비한 뒤 들어간다. 무리로 덤비는 개미와 여왕의 부름에 대비할 것.']
+  plains: ['1계층 곡창지대 평원', '권장 Lv1 ~ 12 · 밤에는 호박등 허수아비가 나온다. 1-4 ~ 1-10 밭둑의 광맥 콩벌레는 대장간에서 주괴로 바꿀 조각을 떨어뜨린다.'],
+  canyon: ['2계층 점토 협곡', '권장 Lv13 ~ 27 · 무너진 옛 제국 수로를 따라간다. 단단한 갑각 몬스터가 많아 방어를 깨는 공격을 챙길 것.'],
+  antnest: ['3계층 개미굴', '권장 Lv28 ~ 40 · 굴턱 마을에서 정비한 뒤 들어간다. 무리로 덤비는 개미와 여왕의 부름에 대비할 것.']
 };
 const b79 = () => { if (!S.b79) S.b79 = { got: {}, done: {}, seen: {}, log: {} }; return S.b79; };
 const b79Open = b => b.regen ? !!b79().seen[b.id] || !!b79().done[b.id] || !!b79().got[b.id] : !!FIELDS[b.field];
@@ -78,7 +78,7 @@ PANELS.assoc = () => {
   else if (t === 'rank') body = rankCard() + lic79Box();
   else if (t === 'shop') body = `<div class="card"><div class="h">부속품 매입</div><div class="sub">부속품을 협회에 한꺼번에 팔아요(의뢰 몫 · 보스 부속품은 빼고). 약 ${g$(bulkMatValue())}.</div><div class="btns"><button type="button" class="btn sm gold" data-act="sellallmat">모두 팔기</button></div></div>`
     + `<div class="card">${eggShopBox()}</div><div class="card"><div class="h">협회 상점</div><div class="btns"><button type="button" class="btn sm" data-act="as79go" data-w="gearshop">장비 상점 ›</button><button type="button" class="btn sm" data-act="as79go" data-w="potshop">물약 상점 ›</button></div></div>`;
-  else body = `<div class="sec"><b>개척 일지</b><span>층마다 한 장</span></div>` + plog79Box() + (PANELS.co_league ? `<div class="sec"><b>길드 랭킹</b><span>이웃 길드 다섯</span></div>` + PANELS.co_league() : '');
+  else body = `<div class="sec"><b>개척 일지</b><span>계층마다 한 장</span></div>` + plog79Box() + (PANELS.co_league ? `<div class="sec"><b>길드 랭킹</b><span>이웃 길드 다섯</span></div>` + PANELS.co_league() : '');
   return `<div class="card"><div class="h">라비린토스 모험가 협회</div><div class="sub">오래전 이 도시에 처음 생긴 열세 길드가 뭉쳐 세운 기관. 모든 모험가 길드는 협회에 가입한다.</div></div>` + tabs + body;
 };
 Object.assign(ACT, {

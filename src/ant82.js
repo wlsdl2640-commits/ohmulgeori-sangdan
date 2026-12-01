@@ -19,7 +19,7 @@ const ANT82 = {
   ant_gatekeeper: ['문지기 개미',       'quad', '#6a4a3a', '#2a1a14', 4.60, 1.70, 2.10, 0.85, 'monster|earth', [['gore', '원반 머리 돌진', { sta: { k: 'stun', p: 0.25, d: 1.2 } }], ['guard', '굴문 막기']], ST69('stun', 0.1, 1),  ['shell', 'ore'],  null, null],
   ant_queen:      ['굴의 여왕개미',     'quad', '#5a1a24', '#2a0a10', 8.80, 1.95, 2.10, 0.85, 'monster|earth', [['bite', '거대한 턱'], ['summon', '일개미 부르기', { mon: ['ant_worker'], n: 2, max: 99, cd: 8 }], ['quake', '천장 무너뜨리기', { mult: 0.8 }], ['howl', '페로몬 지휘', { mul: 1.15, dur: 3 }]], ST69('bleed', 0.2, 6), ['shell', 'bone'], ['여왕개미 알주머니살', '여왕개미의 크고 부드러운 알주머니 살.'], null]
 };
-ITEMS.ant_mandible = { name: '개미 턱', v: 64, w: 2, icon: 'ore', c: '#7a3a1a', desc: '3층 개미굴 개미들의 단단한 턱. 개미굴 몬스터들의 공용 부속품.' };
+ITEMS.ant_mandible = { name: '개미 턱', v: 64, w: 2, icon: 'ore', c: '#7a3a1a', desc: '3계층 개미굴 개미들의 단단한 턱. 개미굴 몬스터들의 공용 부속품.' };
 const ANT82_BIG = { ant_gatekeeper: 3, ant_queen: 3 };
 for (const [id, [name, plan, body, dark, mh, ma, md, spd, tag, sk, sta, mats, meat, scr]] of Object.entries(ANT82)) {
   MONS[id] = { name, plan, body, dark, len: 12, h: 6, mh, ma, md, spd, minS: 99, drops: [['ant_mandible', 1, ANT82_BIG[id] || 1]] };

@@ -66,7 +66,7 @@ function sqReport(id, book) {
 }
 function sqBox() {
   const rows = Object.keys(SQ82).map(id => { const Q = SQ82[id], st = sqState()[id];
-    if (!st) return `<div class="card dim"><div class="h">${Q.assoc ? Q.who : '???'} <small>${FIELDS[Q.f].name}</small></div><div class="sub muted">${Q.assoc ? `${FIELDS[Q.f].name}(${fno(FIELDS[Q.f])}층)에 처음 들어가면 의뢰가 와요.` : `${fno(FIELDS[Q.f])}층 ${FIELDS[Q.f].name}에서 만날 수 있는 사람이 있다고 한다.`}</div></div>`;
+    if (!st) return `<div class="card dim"><div class="h">${Q.assoc ? Q.who : '???'} <small>${FIELDS[Q.f].name}</small></div><div class="sub muted">${Q.assoc ? `${FIELDS[Q.f].name}(${fno(FIELDS[Q.f])}계층)에 처음 들어가면 의뢰가 와요.` : `${fno(FIELDS[Q.f])}계층 ${FIELDS[Q.f].name}에서 만날 수 있는 사람이 있다고 한다.`}</div></div>`;
     const head = `<div class="h">${esc(Q.who)} <small>${esc(Q.tag)}</small></div><div class="sub">${esc(Q.intro)}</div>`;
     if (st.done) return `<div class="card">${head}<div class="sub ok-t">이야기를 마쳤어요. ${esc(Q.steps[Q.steps.length - 1].done)}</div></div>`;
     const s = Q.steps[st.s], ok = sqStepOk(id), last = st.s === Q.steps.length - 1;

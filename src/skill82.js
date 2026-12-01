@@ -80,8 +80,8 @@ bookFromText = function (id) {   // eslint-disable-line no-func-assign
   const tr = Object.keys(SK82_TRAIN).filter(c => SK82_TRAIN[c].includes(id));
   const parts = [];
   if (tr.length) parts.push(`교관 수업 (${tr.map(c => CLASSES[c].name).join(' · ')} · ${fmt(sk82TierFee(tr[0]))}G)`);
-  if (REGEN_BOOKS78.includes(id)) parts.push('1층 리젠보스 「저주 걸린 허수아비」');
-  if (SK82_REGEN2.includes(id)) parts.push('2층 리젠보스 「수문쇠 집게괴수」');
+  if (REGEN_BOOKS78.includes(id)) parts.push('1계층 리젠보스 「저주 걸린 허수아비」');
+  if (SK82_REGEN2.includes(id)) parts.push('2계층 리젠보스 「수문쇠 집게괴수」');
   if (s.recipe) parts.push(`마탑 조합 (${s.recipe.map(x => SKILLS[x].name).join(' + ')})`);
   const src = SK82_SRC[id]; if (src) parts.push(`${FIELDS[src.f].name}의 ${src.m.map(m => MONS[m].name).join(' · ')}`);
   return parts.join(' · ') || '스킬북';

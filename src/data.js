@@ -50,7 +50,7 @@ const ITEMS = {
   goblin_fletch:  { name: '고블린 화살깃',      v: 16,   w: 1, icon: 'feather', c: '#c8c0b0' },   // 빌드 72: 고블린 궁수
   rusty_dagger:   { name: '녹슨 단검',          v: 18,   w: 2, icon: 'blade',   c: '#b7774a' },
   ratking_crown:  { name: '들쥐왕의 왕관',      v: 320,  w: 2, icon: 'crown',   c: '#f0c24a' },
-  scare_straw:    { name: '마법 걸린 짚단',     v: 35,   w: 2, icon: 'hide',    c: '#d8b45a', desc: '낡은 끈으로 묶은 누런 짚단. 끝에 옅은 푸른 마력 빛이 돈다 — 1층 허수아비 다섯이 모두 떨어뜨린다.' },   // 빌드 78 (e3): 허수아비 다섯 공용 부속품 (id는 그대로)   // 빌드 70: 곡창지대 평원 새 몬스터
+  scare_straw:    { name: '마법 걸린 짚단',     v: 35,   w: 2, icon: 'hide',    c: '#d8b45a', desc: '낡은 끈으로 묶은 누런 짚단. 끝에 옅은 푸른 마력 빛이 돈다 — 1계층 허수아비 다섯이 모두 떨어뜨린다.' },   // 빌드 78 (e3): 허수아비 다섯 공용 부속품 (id는 그대로)   // 빌드 70: 곡창지대 평원 새 몬스터
   crow_feather:   { name: '까마귀 깃털',        v: 38,   w: 1, icon: 'feather', c: '#4a4a62', keep: 1 },   // 빌드 78: 이제 떨어지지 않는다 — 옛 저장은 최하급 깃털로 (regen78.js scare78)
   boar_tusk:      { name: '멧돼지 엄니',        v: 46,   w: 1, icon: 'fang',    c: '#efe2c4' },
   boar_hide:      { name: '멧돼지 가죽',        v: 52,   w: 3, icon: 'hide',    c: '#8a4a32' },

@@ -139,15 +139,15 @@ const B={
  <div class="sub">골목마다 파는 물건이 다르고, 날마다 조금씩 바뀝니다.</div>`,
  ()=>`<div class="sec"><b>파티 가방</b><span>18 / 30kg</span></div><div class="list">${li('박쥐 날개 ×30','하나 4G',btn('120G 팔기','gold'))}${li('철광석 ×12','하나 15G',btn('180G 팔기','gold'))}${li('동굴 거미 알 ×2','하나 90G',btn('180G 팔기','gold'))}</div>
  <button type="button" class="btn block red">전리품 한꺼번에 팔기 · 480G</button>`]},
-'모험가 협회 지부':{z:'city',kit:'B',kn:'B 양피지',why:'협회 창 = B 양피지 · 지상 본부의 협회 창과 같은 탭 넷(11-28 e12: 처음 여는 탭 = 의뢰 · 수배). 내용은 이 마을 · 이 층대 것.',tabs:['의뢰 · 수배','심사 · 등록','매입 · 상점','기록 · 랭킹'],
- tree:[['의뢰 · 수배 탭 (처음 여는 탭)',['현상 수배 — 이 층대 주인 · 리젠보스, 잡고 무사히 돌아오면 「받기」','이 마을 의뢰 — 받으면 이 파티의 다음 원정에 붙음','이야기 의뢰 — 인물과의 대화(B)로 이어짐']],['심사 · 등록 탭',['자격증 심사 — 한 명씩 · 마을에 머무는 모험가']],['매입 · 상점 탭',['부속품 매입 — 모두 팔기','협회 상점 › (장비 · 물약)']],['기록 · 랭킹 탭',['개척 일지 — 층마다 첫 돌파 기록','길드 랭킹']]],
- p:[()=>`<div class="sec"><b>현상 수배</b><span>한 번씩 · 기한 없음</span></div><div class="list">${li('3층 개미굴 주인','5,000G · 명성 +5',btn('받기','gold'))}${li('???','아직 소문만 무성한 무언가')}</div>
+'모험가 협회 지부':{z:'city',kit:'B',kn:'B 양피지',why:'협회 창 = B 양피지 · 지상 본부의 협회 창과 같은 탭 넷(11-28 e12: 처음 여는 탭 = 의뢰 · 수배). 내용은 이 마을 · 이 계층대 것.',tabs:['의뢰 · 수배','심사 · 등록','매입 · 상점','기록 · 랭킹'],
+ tree:[['의뢰 · 수배 탭 (처음 여는 탭)',['현상 수배 — 이 계층대 계층주 · 리젠보스, 잡고 무사히 돌아오면 「받기」','이 마을 의뢰 — 받으면 이 파티의 다음 원정에 붙음','이야기 의뢰 — 인물과의 대화(B)로 이어짐']],['심사 · 등록 탭',['자격증 심사 — 한 명씩 · 마을에 머무는 모험가']],['매입 · 상점 탭',['부속품 매입 — 모두 팔기','협회 상점 › (장비 · 물약)']],['기록 · 랭킹 탭',['개척 일지 — 계층마다 첫 돌파 기록','길드 랭킹']]],
+ p:[()=>`<div class="sec"><b>현상 수배</b><span>한 번씩 · 기한 없음</span></div><div class="list">${li('3계층 계층주 굴의 여왕개미','5,000G · 명성 +5',btn('받기','gold'))}${li('???','아직 소문만 무성한 무언가')}</div>
  <div class="sec"><b>굴턱 마을 의뢰</b><span>날마다 06:00</span></div>
  <div class="card"><div class="h">굴턱 박쥐 퇴치 <small>협회 의뢰 · ★2</small></div><div class="sub">의뢰인: 굴턱 마을 촌장<br>마을 위 굴에서 박쥐 떼 20마리를 쫓아 주세요.</div><div class="kv"><span>보상</span><span class="gold-t">400G · 명성 3</span></div><div class="btns">${btn('받기','gold')}</div></div>
  <div class="card"><div class="h">무너진 갱도의 노래 <small>이야기 의뢰</small></div><div class="sub">의뢰인: 굴턱 마을 광부<br>밤마다 갱도 밑에서 누가 노래를 부른다는데…</div><div class="btns">${btn('이야기 듣기','gold')}</div></div>`,
  ()=>`<div class="sec"><b>자격증 심사</b><span>한 명씩 · 마을에 머무를 때</span></div><div class="list">${li('베른 <span class="muted">· 전사 Lv32</span>','다음 자격증 · 심사를 받을 수 있어요',btn('심사','gold'))}${li('리라 <span class="muted">· 마법사 Lv30</span>','다음 자격증 · 던전 공략 2/3',btn('심사'))}</div>`,
  ()=>`<div class="card"><div class="h">부속품 매입</div><div class="sub">부속품을 협회에 한꺼번에 팔아요(의뢰 몫 · 보스 부속품은 빼고). 약 1,320G.</div><div class="btns">${btn('모두 팔기','gold')}</div></div><div class="card"><div class="h">협회 상점</div><div class="btns">${btn('장비 상점 ›')}${btn('물약 상점 ›')}</div></div>`,
- ()=>`<div class="sec"><b>개척 일지</b><span>층마다 한 장</span></div><div class="card"><div class="h">3층 개미굴</div><div class="sub">첫 돌파: 41일째 · 1파티 — 베른(전사 Lv32), 리라(마법사 Lv30) …</div></div><div class="card"><div class="h">4층 원시림</div><div class="sub">아직 우리 길드의 돌파 기록이 없어요.</div></div>`]},
+ ()=>`<div class="sec"><b>개척 일지</b><span>계층마다 한 장</span></div><div class="card"><div class="h">3계층 개미굴</div><div class="sub">첫 돌파: 41일째 · 1파티 — 베른(전사 Lv32), 리라(마법사 Lv30) …</div></div><div class="card"><div class="h">4계층 원시림</div><div class="sub">아직 우리 길드의 돌파 기록이 없어요.</div></div>`]},
 
 '여관':{z:'city',kit:'D',kn:'D 가죽',why:'여관 = D(11-28 배치: 여관 · 모험가 정보)',tabs:['쉬기'],
  tree:[['쉬기 (탭 하나)',['파티 상태 보기 — HP · MP · 피로',['「하룻밤 묵기」 → 피로 0 · HP · MP 가득 · 하루 지남']]]],
@@ -162,7 +162,7 @@ const B={
  ()=>`<div class="card"><div class="h">화살</div><div class="kv"><span>토마의 화살통</span><span>38 / 120</span></div>${bar(32,'load')}<button type="button" class="btn gold block">가득 채우기 · 82개 · 164G</button></div>`,
  ()=>`<div class="card"><div class="h">소형 조각 → 주괴</div><div class="kv"><span>철 조각</span><span>23개</span></div><div class="sub">조각 10개를 주면 철 주괴 1개로 바꿔 줍니다.</div><button type="button" class="btn gold block">주괴 2개로 바꾸기</button></div>`]},
 '워프게이트':{z:'cargo',kit:'F2',kn:'F2 놋쇠 보일러 · 마나 탱크 (확정)',why:'워프게이트 = F2 마법공학 증기기관(놋쇠 보일러 · 마나 탱크) — 12-01 확정, 엘리베이터(F1)와 차별화. 건설 중이면 같은 창에 건설 단계가 나옵니다.',tabs:['이동'],
- tree:[['이동 (탭 하나)',['행선지: 지상 · 모험가 협회 본부',['값 보기 — 기본 + 사람 + 짐 무게','「워프하기」 → 파티째 지상으로']]],['건설 중일 때 (51층부터)',['건설 단계 1 · 2 · 3 → 필요한 재료 · 돈']]],
+ tree:[['이동 (탭 하나)',['행선지: 지상 · 모험가 협회 본부',['값 보기 — 기본 + 사람 + 짐 무게','「워프하기」 → 파티째 지상으로']]],['건설 중일 때 (51계층부터)',['건설 단계 1 · 2 · 3 → 필요한 재료 · 돈']]],
  p:[()=>`<div class="card"><div class="h">지상 · 모험가 협회 본부</div><div class="sub">사람 · 펫 · 말 · 짐을 파티째 바로 옮깁니다. 비싸지만 하루도 안 걸립니다.</div></div>
  <div class="sec"><b>값</b><span>1파티</span></div><div class="list"><div class="li"><div class="grow kv"><span>기본</span><span>1,000G</span></div></div><div class="li"><div class="grow kv"><span>사람 4명 × 200G</span><span>800G</span></div></div><div class="li"><div class="grow kv"><span>짐 18kg × 10G</span><span>180G</span></div></div></div>
  <div class="kv"><b>합계</b><b class="gold-t">1,980G</b></div><button type="button" class="btn gold block">워프하기 · 1,980G</button><div class="sub">짐이 무거우면 화물 엘리베이터로 먼저 올려 보내면 쌉니다.</div>`]},
@@ -179,7 +179,7 @@ const B={
  <div class="kv"><span>다음 출발</span><span>2시간 뒤 · 지상까지 반나절</span></div><button type="button" class="btn gold block">올려 보내기 · 120G</button>`,
  ()=>`<div class="list">${li('도시락 ×20','길드에서 보냄',btn('받기','gold'))}${li('화살 ×200','길드에서 보냄',btn('받기','gold'))}</div>`]},
 '성문':{z:'cargo',kit:'D',kn:'D 가죽',why:'성문 = D(원정 · 파티 쪽 키트). 원정 창의 「아래로 나아가기」와 같은 일을 마을에서 바로 합니다.',tabs:['다음 길'],
- tree:[['다음 길 (탭 하나)',['다음 층 정보 — 이름 · 권장 레벨',['출발 전 점검 — 피로 · 식량 · 화살 · 가방 · 부상','「아래로 나아가기」 / 「위로 돌아가기」']]]],
+ tree:[['다음 길 (탭 하나)',['다음 계층 정보 — 이름 · 권장 레벨',['출발 전 점검 — 피로 · 식량 · 화살 · 가방 · 부상','「아래로 나아가기」 / 「위로 돌아가기」']]]],
  p:[()=>`<div class="card"><div class="h">개미굴 3-1 <small>권장 Lv 18</small></div><div class="sub">굴턱 마을 아래로 이어지는 개미굴 깊은 길.</div></div>
  <div class="sec"><b>출발 전 점검</b><span>1파티</span></div><div class="list">${li('<span class="ok-t">✓</span> 피로','모두 80 아래')}${li('<span class="ok-t">✓</span> 식량','4일분')}${li('<span class="warn">!</span> 화살','38개 — 대장간에서 채우세요')}${li('<span class="ok-t">✓</span> 가방','18 / 30kg')}${li('<span class="ok-t">✓</span> 부상','없음')}</div>
  <button type="button" class="btn gold block">아래로 나아가기</button><button type="button" class="btn block">위로 돌아가기</button>`]}

@@ -197,4 +197,4 @@ const STONE_DROP = {
 const STONE_IDS = Object.keys(STONE_DROP);
 const stonePct = x => (Math.round(x * 1000) / 10) + '%';
 const stoneRaidText = k => { const T = STONE_DROP[k]; return T.raidN ? `레이드 1위 ${T.raidN[0]}개·2위 ${T.raidN[1]}개·3위 ${T.raidN[2]}개` : `레이드 1위 ${stonePct(T.raidP[0])}·2위 ${stonePct(T.raidP[1])}·3위 ${stonePct(T.raidP[2])}·참가 ${stonePct(T.raidP[3])}`; };
-const stoneFromText = k => { const T = STONE_DROP[k]; return T ? `우두머리 ${stonePct(T.fb)} · 필드의 주인 ${stonePct(T.lord)} · 던전 주인 ${stonePct(T.boss)} · ${stoneRaidText(k)} (전리품 운이 조금 올려요)` : ''; };
+const stoneFromText = k => { const T = STONE_DROP[k]; return T ? `우두머리 ${stonePct(T.fb)} · 계층주 ${stonePct(T.lord)} · 던전 주인 ${stonePct(T.boss)} · ${stoneRaidText(k)} (전리품 운이 조금 올려요)` : ''; };

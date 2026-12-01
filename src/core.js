@@ -292,7 +292,7 @@ function fieldBoss(F, stage, lv) {
   if (k >= 5 && F.lordX) { const m = MONS[id], X = F.lordX; f.hp = f.maxHp = Math.round(f.maxHp / (3 + 0.9 * k) * X.hp / (m.mh || 1)); f.atk *= X.atk / (1.25 + 0.06 * k) / (m.ma || 1); f.def *= X.def / 1.25 / (m.md || 1); }   // 빌드 78: 20칸 층 주인은 표준 몬스터 기준 배율 (e3)
   f.boss = true; f.fb = k; f.aoe = k >= 3;
   f.sc = Math.max(1, Math.round(MONS[id].scale || 1));   // 빌드 72: 크게 그리지 않는다 (그 앞: +1 · 주인 +2, 3까지)
-  f.name = k >= 5 ? `${F.name}의 주인 ${MONS[id].name}` : `우두머리 ${MONS[id].name}`;
+  f.name = k >= 5 ? `${F.name}의 계층주 ${MONS[id].name}` : `우두머리 ${MONS[id].name}`;
   return f;
 }
 // 어두워질수록 몬스터가 더 몰려온다 (던전 안은 상관없음)
@@ -545,7 +545,7 @@ function stageClear(p, e) {
           e.wait = 'gate';
           if (mode === 'enter') { enterDungeon(p); return; }
           HOOKS.toast(`${p.name}: ${F.dungeon.name} 입구에 도착`);
-          queueModal({ title: `${F.dungeon.name} 입구`, gate: p.id, body: [`${p.name}이(가) ${F.name}의 주인을 쓰러뜨리고 ${F.dungeon.name} 입구 앞에 섰다.`, `안에는 Lv${dungeonLv(F, 1)}~${dungeonLv(F, DUNGEON_FLOORS)} 몬스터와 주인 ${MONS[F.dungeon.boss].name}(Lv${dungeonBossLv(F)})이 기다린다. 파티 평균 Lv${Math.round(avgLvOf(p))}.`] });
+          queueModal({ title: `${F.dungeon.name} 입구`, gate: p.id, body: [`${p.name}이(가) ${F.name}의 계층주를 쓰러뜨리고 ${F.dungeon.name} 입구 앞에 섰다.`, `안에는 Lv${dungeonLv(F, 1)}~${dungeonLv(F, DUNGEON_FLOORS)} 몬스터와 주인 ${MONS[F.dungeon.boss].name}(Lv${dungeonBossLv(F)})이 기다린다. 파티 평균 Lv${Math.round(avgLvOf(p))}.`] });
           changed();
           return;
         }

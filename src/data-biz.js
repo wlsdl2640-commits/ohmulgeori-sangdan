@@ -128,7 +128,7 @@ function licReqs(a) {
     { k: 'lv', label: '레벨', cur: a.lv, need: L.lv, ok: a.lv >= L.lv },
     { k: 'pf', label: '개인 명성', cur: Math.floor(a.pf || 0), need: L.pf, ok: (a.pf || 0) >= L.pf },
     { k: 'kills', label: '처치', cur: a.kills || 0, need: L.kills, ok: (a.kills || 0) >= L.kills },
-    { k: 'bosses', label: '계층 주인 처치', cur: a.bosses || 0, need: L.bosses, ok: (a.bosses || 0) >= L.bosses }
+    { k: 'bosses', label: '계층주 처치', cur: a.bosses || 0, need: L.bosses, ok: (a.bosses || 0) >= L.bosses }
   ];
   if (L.dungeons) out.push({ k: 'dungeons', label: '계층 · 구역 돌파', cur: a.dungeons || 0, need: L.dungeons, ok: (a.dungeons || 0) >= L.dungeons });
   return out;

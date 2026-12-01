@@ -19,7 +19,7 @@ const CY79 = {
   canyon_gate_crab:     ['수문쇠 집게괴수',  'quad',  '#a8783a', '#4a3418', 5.60, 1.75, 1.85, 0.90, 'kaiju|water',   [['sweep', '집게 휩쓸기'], ['shield', '쇠우리 내리기']],     ST69('bleed', 0.22, 6),   ['ore', 'shell'],    ['청동게 집게살', '청동 껍데기 속 달큰한 살.'], null],
   canyon_cliff_bison:   ['벽흙 들소',        'quad',  '#8a4a2a', '#3a1a10', 8.40, 1.90, 2.05, 0.95, 'beast|earth',   [['gore', '들이받기', { sta: { k: 'stun', p: 0.18, d: 1.5 } }], ['quake', '땅 구르기'], ['rage', '흙벽 돌진']], ST69('bleed', 0.20, 6), ['hide', 'bone'], ['들소 등심', '벼랑 풀을 먹고 자란 기름진 등심.'], null]
 };
-ITEMS.canyon_watermarked_clay = { name: '물자국 점토', v: 48, w: 2, icon: 'ore', c: '#b86a3a', desc: '옛 제국 수로의 물자국이 층층이 밴 붉은 점토. 2층 점토 협곡 몬스터들의 공용 부속품.' };
+ITEMS.canyon_watermarked_clay = { name: '물자국 점토', v: 48, w: 2, icon: 'ore', c: '#b86a3a', desc: '옛 제국 수로의 물자국이 층층이 밴 붉은 점토. 2계층 점토 협곡 몬스터들의 공용 부속품.' };
 const CY79_BIG = { canyon_slab_toad: 2, canyon_spire_hawk: 2, canyon_sluice_earwig: 2, canyon_gate_crab: 3, canyon_cliff_bison: 3 };
 for (const [id, [name, plan, body, dark, mh, ma, md, spd, tag, sk, sta, mats, meat, scr]] of Object.entries(CY79)) {
   MONS[id] = { name, plan, body, dark, len: 12, h: 6, mh, ma, md, spd, minS: 99, drops: [['canyon_watermarked_clay', 1, CY79_BIG[id] || 1]] };
@@ -39,7 +39,7 @@ DROP79.p.k3 = [0.07, 0.05, 0.03, 0.005];
 // 필드
 FIELDS.canyon = {
   no: 2, name: '점토 협곡', lv: 13, bg: 'valley', tier: 0,
-  desc: '붉은 벼랑을 따라 무너진 옛 제국 수로가 이어진다. 물자국을 따라가면 3층으로 내려가는 물길이 나온다.',
+  desc: '붉은 벼랑을 따라 무너진 옛 제국 수로가 이어진다. 물자국을 따라가면 3계층으로 내려가는 물길이 나온다.',
   mons: ['canyon_ledge_lizard', 'canyon_crack_beetle', 'canyon_clay_burrower', 'canyon_pool_toad', 'canyon_cave_bat', 'canyon_clay_wasp', 'canyon_bank_beetle', 'canyon_bank_otter', 'canyon_slab_toad', 'canyon_spire_hawk'],
   bosses: ['canyon_sluice_earwig', null, null, null, 'canyon_cliff_bison'],
   stages: 20, lvTab: [13, 13, 14, 15, 15, 16, 16, 17, 18, 19, 19, 19, 20, 20, 21, 22, 22, 23, 24, 27],   // 2-10 우두머리 = 칸 + 1 = Lv20 · 2-20 주인은 표 그대로(lordX) = Lv27
@@ -77,7 +77,7 @@ REGEN78.k3 = { mon: 'canyon_gate_crab', field: 'canyon', stage: 17, min: 30, lvA
 PET_FOOD79.pf_canyon = { exp: 180, aff: 6, need: { mm_canyon_ledge_lizard: 1, mm_canyon_pool_toad: 1, mm_scarecrow: 1 }, buy: 260 };
 ITEMS.pf_canyon = { name: '협곡 고기 경단', v: 60, w: 1, icon: 'blob', c: '#c8783a', petFood: 1, keep: 1, desc: '도마뱀 꼬리살과 두꺼비 뒷다리살을 벼와 함께 빚은 펫 먹이. 펫 경험치 +180 · 호감도 +6.' };
 for (const k of PET_IDS) PETS[k].likes = Object.keys(PET_FOOD79);
-B79.find(b => b.id === 'own_canyon').name = '2층 주인 벽흙 들소';
+B79.find(b => b.id === 'own_canyon').name = '2계층 계층주 벽흙 들소';
 B79.push({ id: 'rg_k3', regen: 'k3', name: '수문쇠 집게괴수', gold: 200, fame: 0 });
 PLOG79.canyon[1] = '권장 Lv13 ~ 27 · 무너진 옛 제국 수로를 따라간다. 갑각 몬스터가 단단하니 방어를 깨는 공격을, 밤에는 협곡박쥐의 흡혈에 대비할 것.';
 // 계층 순서 (decisions 29장): 1층 곡창지대 → 2층 점토 협곡 → 3층 개미굴 → 4 ~ 8층 원시림
