@@ -32,13 +32,21 @@ ul{margin:0;padding-left:22px;display:grid;gap:4px}
 .ztabs button{font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--parch2);border:3px solid var(--wood);padding:2px 10px;cursor:pointer;box-shadow:2px 2px 0 var(--wood2)}
 .ztabs button.on{background:var(--gold)}
 .cap{font-size:13.5px;color:var(--muted)}
+.rib.np{background:transparent no-repeat;border:0;box-shadow:none;padding:0;image-rendering:pixelated;display:flex;align-items:center;justify-content:center;text-shadow:1px 1px 0 rgba(0,0,0,.55)}
+.rib.np::before,.rib.np::after{display:none}
+.rib.np.ink{color:#3a2412;text-shadow:none}
+.spot.sel .rib.np{background-color:transparent;filter:brightness(1.18)}
+.npv{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.npv figure{margin:0;display:grid;gap:4px;justify-items:center;font-size:12.5px;color:var(--muted)}.npv img{image-rendering:pixelated;height:60px;width:auto}
 </style>
 <div class="wrap">
-<header style="display:grid;gap:6px"><div class="tag">시안 2 · 원정 창 — 「머무르기」를 마을 그림으로</div><h1>마을 그림에서 건물을 바로 누르기</h1>
+<header style="display:grid;gap:6px"><div class="tag">시안 3 · 건물 아래 이름표 — 리본 · 두루마리</div><h1>마을 그림에서 건물을 바로 누르기</h1>
 <p class="sub">「머무르기」를 고르면 탭 대신 실제 마을 그림이 열립니다. 누를 수 있는 건물은 눈에 띄게 표시하고, 아래에 붉은 리본으로 이름을 답니다. 왼쪽 위 단추로 도시 구역 · 화물 구역을 오가고, 건물을 누르면 할 일이 뜹니다. 그림은 도시 구역 MZ3 · 화물 구역은 방금 확정하신 넓은 그림(게이트 · 협회 창고 · 둥근 화물 엘리베이터 · 성벽)입니다.</p></header>
 
 <div class="q"><div class="tag">표시 방법 고르기</div>
 <div class="opts" id="mode"><button data-m="A" class="on">A 금빛 테두리</button><button data-m="B">B 주변 어둡게</button><button data-m="C">C 진한 외곽선 + 깜빡임</button></div>
+<div class="tag" style="margin-top:4px">이름표 고르기</div>
+<div class="opts" id="plate"><button data-p="CSS">지금 (CSS 리본)</button><button data-p="NR1" class="on">R1 곧은 리본</button><button data-p="NR2">R2 휜 리본</button><button data-p="NS1">S1 말린 두루마리</button><button data-p="NS2">S2 막대 두루마리</button></div>
+<div class="npv"><figure><img src="np_NR1.png" alt=""><figcaption>R1</figcaption></figure><figure><img src="np_NR2.png" alt=""><figcaption>R2</figcaption></figure><figure><img src="np_NS1.png" alt=""><figcaption>S1</figcaption></figure><figure><img src="np_NS2.png" alt=""><figcaption>S2</figcaption></figure></div>
 <div class="scene" id="scene"><canvas id="cv"></canvas>
 <div class="ztabs"><button data-z="city" class="on">🏘 도시 구역</button><button data-z="cargo">⚙ 화물 구역</button></div>
 <div class="pop" id="pop"></div></div>
@@ -60,16 +68,26 @@ const Z={
  city:{src:'city.png',spots:[{n:'교역 광장',r:[0, 134, 296, 340],d:'도시락 · 물약 · 화살 · 스킬북 사기 / 전리품 팔기 — 골목마다 가게가 다름'},{n:'모험가 협회 지부',r:[234, 84, 425, 240],d:'이 마을 의뢰 · 이야기 퀘스트 받기'},{n:'여관',r:[508, 162, 588, 250],d:'쉬기 — 피로 0 · HP · MP 가득 · 하루 지남'},{n:'대장간',r:[595, 160, 688, 254],d:'장비 고치기 · 화살 채우기'}]},
  cargo:{src:'cargo.png',spots:[{n:'워프게이트',r:[10, 155, 410, 458],d:'파티째 지상 협회로 · 비쌈'},{n:'협회 창고',r:[420, 159, 740, 454],d:'짐 맡기기 · 찾기'},{n:'화물 엘리베이터',r:[746, 2, 1250, 460],d:'짐을 지상 상단 창고로 · 생명체는 못 탐(알은 가능)'},{n:'성문',r:[1297, 39, 1534, 460],d:'마을 밖으로 — 다음 계층으로 나아가기'}]}};
 const cv=document.getElementById('cv'),g=cv.getContext('2d'),scene=document.getElementById('scene'),pop=document.getElementById('pop'),cap=document.getElementById('cap');
-let zone=location.hash==='#cargo'?'cargo':'city',mode='A',sel=-1,imgs={},t0=performance.now();
+let zone=location.hash.startsWith('#cargo')?'cargo':'city',mode='A',sel=-1,imgs={},t0=performance.now();
 const L=(u)=>{const i=new Image();i.src=u;return i};
 for(const k in Z){const i=new Image();i.src=Z[k].src;i.onload=()=>{imgs[k]=i;if(k===zone)build()};Z[k].spots.forEach((s,j)=>{s.ra=L('ra_'+k+j+'.png');s.rc=L('rc_'+k+j+'.png');s.cut=L('cut_'+k+j+'.png')});}
+const NP={NR1:{w:210,h:35,sl:48,ink:0,ty:.5},NR2:{w:220,h:68,fix:1,ink:0,ty:.3},NS1:{w:206,h:80,sl:54,ink:1,ty:.5},NS2:{w:224,h:80,sl:46,ink:1,ty:.5}};
+let plate=(NP[location.hash.split('&')[1]]?location.hash.split('&')[1]:'NR1');
+function plateOn(r){const p=NP[plate];r.className='rib';r.removeAttribute('style');
+ if(!p)return;r.classList.add('np');if(p.ink)r.classList.add('ink');
+ const Hd=Math.max(22,Math.round(scene.clientWidth*(p.fix?.07:.05)));
+ if(p.fix){const tw=r.textContent.length*Math.max(11,Hd*.27)+Hd*1.4;const W=Math.max(Hd*p.w/p.h,tw);const H=W*p.h/p.w;
+  Object.assign(r.style,{width:W+'px',height:H+'px',backgroundImage:'url(np_'+plate+'.png)',backgroundSize:'100% 100%',alignItems:'flex-start',paddingTop:(H*p.ty-H*.13)+'px',boxSizing:'border-box'});}
+ else{const k=Hd/p.h,c=Math.round(p.sl*k);
+  Object.assign(r.style,{height:Hd+'px',borderStyle:'solid',borderWidth:'0 '+c+'px',borderImage:'url(np_'+plate+'.png) 0 '+p.sl+' fill / 0 '+c+'px stretch',padding:'0 '+Math.round(c*.15)+'px',boxSizing:'border-box'});}
+}
 function build(){
  scene.querySelectorAll('.spot').forEach(e=>e.remove());sel=-1;pop.style.display='none';
  const im=imgs[zone];if(!im)return;const S=zone==='cargo'?1:2;cv.width=im.width*S;cv.height=im.height*S;
  Z[zone].spots.forEach((s,i)=>{const [x0,y0,x1,y1]=s.r,W=im.width,H=im.height;const d=document.createElement('div');d.className='spot';
   Object.assign(d.style,{left:x0/W*100+'%',top:y0/H*100+'%',width:(x1-x0)/W*100+'%',height:(y1-y0)/H*100+'%'});
   const r=document.createElement('div');r.className='rib';r.textContent=s.n;r.style.top=Math.min(100,(1)*100)+'%';
-  if(y1>H-30){r.style.top='auto';r.style.bottom='4px'}
+  plateOn(r);r.style.top='100%';if(y1>H-30){r.style.top='auto';r.style.bottom='4px'}
   d.appendChild(r);d.onclick=()=>{sel=i;scene.querySelectorAll('.spot').forEach((e,j)=>e.classList.toggle('sel',j===i));pop.innerHTML='<b>'+s.n+'</b><br>'+s.d;pop.style.display='block'};
   scene.appendChild(d)});
  cap.textContent=zone==='city'?'도시 구역 — 교역 광장 · 협회 지부 · 여관 · 대장간':'화물 구역 — 워프게이트 · 협회 창고 · 화물 엘리베이터 · 성문';
@@ -87,6 +105,8 @@ function frame(t){
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 if(zone==='cargo')document.querySelectorAll('.ztabs button').forEach(x=>x.classList.toggle('on',x.dataset.z==='cargo'));
+document.querySelectorAll('#plate button').forEach(b=>b.onclick=()=>{plate=b.dataset.p;document.querySelectorAll('#plate button').forEach(x=>x.classList.toggle('on',x===b));build()});
+window.addEventListener('resize',()=>build());
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x===b))});
 document.querySelectorAll('.ztabs button').forEach(b=>b.onclick=()=>{zone=b.dataset.z;document.querySelectorAll('.ztabs button').forEach(x=>x.classList.toggle('on',x===b));build()});
 </script>
