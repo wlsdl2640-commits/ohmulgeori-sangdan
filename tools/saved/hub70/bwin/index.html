@@ -11,6 +11,7 @@
  --pg:#f4efe6;--pg-ink:#2a2118;--pg-2:#6b5d4c;--pg-card:#fffaf2;--pg-line:#d9cdb9;--pg-acc:#2f6f68}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#16181d;--pg-ink:#ece4d0;--pg-2:#a9a08f;--pg-card:#1f2229;--pg-line:#343844;--pg-acc:#6fc2b6}}
 :root[data-theme="dark"]{--pg:#16181d;--pg-ink:#ece4d0;--pg-2:#a9a08f;--pg-card:#1f2229;--pg-line:#343844;--pg-acc:#6fc2b6}
+html{box-sizing:border-box}
 html,body{margin:0;background:var(--pg);color:var(--pg-ink)}
 body{font-family:'Galmuri11','Malgun Gothic',sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:none;word-break:keep-all}
 .xwrap{max-width:1000px;margin:0 auto;padding:24px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
@@ -85,9 +86,9 @@ h1{margin:0;font-family:'Galmuri14',sans-serif;font-size:24px;line-height:1.3}
 .phone .ex{position:absolute;right:8px;bottom:8px;z-index:40;font-size:12px;background:rgba(10,8,6,.75);color:#ffe08a;border:2px solid #000;padding:1px 6px}
 </style></head>
 <body><div class="xwrap">
-<header style="display:grid;gap:6px"><div class="tagx">시안 3-3 · 건물을 누르면 열리는 창 — 창 머리 · 마법공학 창틀</div>
+<header style="display:grid;gap:6px"><div class="tagx">시안 3-3 · 건물을 누르면 열리는 창 — 창 구조 확정 고르기</div>
 <h1>마을 건물 창과 창의 구조</h1>
-<p class="lead">건물을 누르면 금빛 테두리로 바뀌고, 아래에서 게임 창이 올라옵니다. 창 틀은 게임에 이미 있는 다섯 키트(A 나무 · 금 / B 양피지 / C 돌 · 룬 / D 가죽 / E 쇠)를 11-28 배치 규칙대로 썼고, 화물 엘리베이터는 새 키트 F1 마법공학 증기기관입니다(워프게이트는 F1 · F2 고르는 중). 창 머리 벽돌은 지하미궁 안이 5번 검푸른 돌, 지상이 4번 회색 큰 돌입니다. 창 안의 숫자는 모두 예시이고, 값은 밸런스 회의에서 정합니다.</p></header>
+<p class="lead">건물을 누르면 금빛 테두리로 바뀌고, 아래에서 게임 창이 올라옵니다. 창 틀은 게임에 이미 있는 다섯 키트(A 나무 · 금 / B 양피지 / C 돌 · 룬 / D 가죽 / E 쇠)를 11-28 배치 규칙대로 썼고, 화물 엘리베이터는 새 키트 F1, 워프게이트는 F2 마법공학 증기기관입니다. 창 머리 벽돌은 지하미궁 안이 5번 검푸른 돌, 지상이 4번 회색 큰 돌입니다. 창 안의 숫자는 모두 예시이고, 값은 밸런스 회의에서 정합니다.</p></header>
 
 <section class="boxx"><h3>모든 건물 창의 공통 구조</h3>
 <div class="flow"><span>마을 그림</span><i>→</i><span>건물 누르기 (흰 테두리 → 금빛)</span><i>→</i><span>창이 아래에서 올라옴 (위쪽에 마을 띠가 남음)</span><i>→</i><span>탭 고르기</span><i>→</i><span>목록에서 하나 고르기</span><i>→</i><span>확인 단추</span></div>
@@ -134,25 +135,29 @@ const B={
  <div class="sub">골목마다 파는 물건이 다르고, 날마다 조금씩 바뀝니다.</div>`,
  ()=>`<div class="sec"><b>파티 가방</b><span>18 / 30kg</span></div><div class="list">${li('박쥐 날개 ×30','하나 4G',btn('120G 팔기','gold'))}${li('철광석 ×12','하나 15G',btn('180G 팔기','gold'))}${li('동굴 거미 알 ×2','하나 90G',btn('180G 팔기','gold'))}</div>
  <button type="button" class="btn block red">전리품 한꺼번에 팔기 · 480G</button>`]},
-'모험가 협회 지부':{z:'city',kit:'B',kn:'B 양피지',why:'의뢰 · 서류 창 = B(11-28 배치: 퀘스트 · 서류 · 대화)',tabs:['의뢰','이야기','보고'],
- tree:[['의뢰 탭',['이 마을 의뢰 목록 → 받기 (이 파티의 다음 원정에 붙음)']],['이야기 탭',['이야기 퀘스트 — 대화창(B)으로 이어짐']],['보고 탭',['끝낸 의뢰 → 보상 받기 (돈 · 명성)']]],
- p:[()=>`<div class="card"><div class="h">굴턱 박쥐 퇴치 <small>협회 의뢰 · ★2</small></div><div class="sub">의뢰인: 굴턱 마을 촌장<br>마을 위 굴에서 박쥐 떼 20마리를 쫓아 주세요.</div><div class="kv"><span>보상</span><span class="gold-t">400G · 명성 3</span></div><div class="btns">${btn('받기','gold')}</div></div>
- <div class="card"><div class="h">갱도 버섯 모아 오기 <small>협회 의뢰 · ★1</small></div><div class="sub">의뢰인: 여관 주인<br>동굴 버섯 20개.</div><div class="kv"><span>보상</span><span class="gold-t">150G</span></div><div class="btns">${btn('받기','gold')}</div></div>`,
- ()=>`<div class="card"><div class="h">무너진 갱도의 노래 <small>이야기 · 2장</small></div><div class="sub">밤마다 갱도 밑에서 누가 노래를 부른다는데…</div><div class="btns">${btn('이야기 듣기','gold')}</div></div>`,
- ()=>`<div class="card hl"><div class="h">굴턱 박쥐 퇴치 <small>끝남</small></div><div class="kv"><span>보상</span><span class="gold-t">400G · 명성 3</span></div><div class="btns">${btn('보상 받기','gold')}</div></div>`]},
+'모험가 협회 지부':{z:'city',kit:'B',kn:'B 양피지',why:'협회 창 = B 양피지 · 지상 본부의 협회 창과 같은 탭 넷(11-28 e12: 처음 여는 탭 = 의뢰 · 수배). 내용은 이 마을 · 이 층대 것.',tabs:['의뢰 · 수배','심사 · 등록','매입 · 상점','기록 · 랭킹'],
+ tree:[['의뢰 · 수배 탭 (처음 여는 탭)',['현상 수배 — 이 층대 주인 · 리젠보스, 잡고 무사히 돌아오면 「받기」','이 마을 의뢰 — 받으면 이 파티의 다음 원정에 붙음','이야기 의뢰 — 인물과의 대화(B)로 이어짐']],['심사 · 등록 탭',['자격증 심사 — 한 명씩 · 마을에 머무는 모험가']],['매입 · 상점 탭',['부속품 매입 — 모두 팔기','협회 상점 › (장비 · 물약)']],['기록 · 랭킹 탭',['개척 일지 — 층마다 첫 돌파 기록','길드 랭킹']]],
+ p:[()=>`<div class="sec"><b>현상 수배</b><span>한 번씩 · 기한 없음</span></div><div class="list">${li('3층 개미굴 주인','5,000G · 명성 +5',btn('받기','gold'))}${li('???','아직 소문만 무성한 무언가')}</div>
+ <div class="sec"><b>굴턱 마을 의뢰</b><span>날마다 06:00</span></div>
+ <div class="card"><div class="h">굴턱 박쥐 퇴치 <small>협회 의뢰 · ★2</small></div><div class="sub">의뢰인: 굴턱 마을 촌장<br>마을 위 굴에서 박쥐 떼 20마리를 쫓아 주세요.</div><div class="kv"><span>보상</span><span class="gold-t">400G · 명성 3</span></div><div class="btns">${btn('받기','gold')}</div></div>
+ <div class="card"><div class="h">무너진 갱도의 노래 <small>이야기 의뢰</small></div><div class="sub">의뢰인: 굴턱 마을 광부<br>밤마다 갱도 밑에서 누가 노래를 부른다는데…</div><div class="btns">${btn('이야기 듣기','gold')}</div></div>`,
+ ()=>`<div class="sec"><b>자격증 심사</b><span>한 명씩 · 마을에 머무를 때</span></div><div class="list">${li('베른 <span class="muted">· 전사 Lv32</span>','다음 자격증 · 심사를 받을 수 있어요',btn('심사','gold'))}${li('리라 <span class="muted">· 마법사 Lv30</span>','다음 자격증 · 던전 공략 2/3',btn('심사'))}</div>`,
+ ()=>`<div class="card"><div class="h">부속품 매입</div><div class="sub">부속품을 협회에 한꺼번에 팔아요(의뢰 몫 · 보스 부속품은 빼고). 약 1,320G.</div><div class="btns">${btn('모두 팔기','gold')}</div></div><div class="card"><div class="h">협회 상점</div><div class="btns">${btn('장비 상점 ›')}${btn('물약 상점 ›')}</div></div>`,
+ ()=>`<div class="sec"><b>개척 일지</b><span>층마다 한 장</span></div><div class="card"><div class="h">3층 개미굴</div><div class="sub">첫 돌파: 41일째 · 1파티 — 베른(전사 Lv32), 리라(마법사 Lv30) …</div></div><div class="card"><div class="h">4층 원시림</div><div class="sub">아직 우리 길드의 돌파 기록이 없어요.</div></div>`]},
+
 '여관':{z:'city',kit:'D',kn:'D 가죽',why:'여관 = D(11-28 배치: 여관 · 모험가 정보)',tabs:['쉬기'],
  tree:[['쉬기 (탭 하나)',['파티 상태 보기 — HP · MP · 피로',['「하룻밤 묵기」 → 피로 0 · HP · MP 가득 · 하루 지남']]]],
  p:[()=>`<div class="card"><div class="h">하룻밤 묵기</div><div class="sub">피로가 0이 되고 HP · MP가 가득 찹니다. 하루가 지납니다.</div><div class="kv"><span>4명 × 40G</span><span class="gold-t">160G</span></div><button type="button" class="btn gold block">묵기 · 160G</button></div>
  <div class="sec"><b>파티 상태</b><span>1파티</span></div><div class="list">
  ${['베른 · 전사|35|60|80','리라 · 마법사|70|20|65','토마 · 궁수|55|50|72','에다 · 사제|80|40|58'].map(r=>{const[n,h,m,f]=r.split('|');return `<div class="li"><div class="grow"><b>${n}</b>${bar(h,'hp')}${bar(m,'mp')}<div class="bar fat"><i style="width:${f}%"></i></div></div><span class="sub">피로 ${f}</span></div>`}).join('')}</div>`]},
-'대장간':{z:'city',kit:'E',kn:'E 쇠',why:'대장간 = E(11-28 배치: 대장간 · 제작)',tabs:['고치기','화살','조각 바꾸기'],
- tree:[['고치기 탭',['파티 장비 내구도 목록 → 하나 고치기 · 모두 고치기']],['화살 탭',['화살 개수 → 채우기']],['조각 바꾸기 탭',['소형 조각 10개 → 주괴 1개 (11-28 결정)']]],
+'대장간':{z:'city',kit:'E',kn:'E 쇠',why:'대장간 = E(11-28 배치: 대장간 · 제작). 탭 이름은 본부 대장간(장비 제작 · 재료 제작 · 주문서 강화 · 수리)의 「수리」와 같게, 마을 대장간은 수리 · 화살 · 조각 바꾸기만.',tabs:['수리','화살','조각 바꾸기'],
+ tree:[['수리 탭',['파티 장비 내구도(무기 · 부장비 120 · 방어구 150) → 하나 수리 · 모두 수리 · 숫돌 사기']],['화살 탭',['화살 개수 → 채우기']],['조각 바꾸기 탭',['소형 조각 10개 → 주괴 1개 (11-28 결정)']]],
  p:[()=>`<div class="sec"><b>파티 장비</b><span>내구도</span></div><div class="list">
- ${li('강철 장검 <small class="muted">베른</small>',`${bar(42,'load')}42 / 100`,btn('84G','gold'))}${li('가죽 갑옷 <small class="muted">토마</small>',`${bar(70,'load')}70 / 100`,btn('36G','gold'))}${li('떡갈나무 지팡이 <small class="muted">리라</small>',`${bar(25,'load')}25 / 100`,btn('110G','gold'))}</div>
- <button type="button" class="btn gold block">모두 고치기 · 230G</button>`,
+ ${li('강철 장검 <small class="muted">베른</small>',`${bar(42,'load')}50 / 120`,btn('84G','gold'))}${li('가죽 갑옷 <small class="muted">토마</small>',`${bar(70,'load')}105 / 150`,btn('36G','gold'))}${li('떡갈나무 지팡이 <small class="muted">리라</small>',`${bar(25,'load')}30 / 120`,btn('110G','gold'))}</div>
+ <button type="button" class="btn gold block">모두 수리 · 230G</button><div class="list">${li('숫돌','원정에 챙겨 가면 야영 때 고쳐요',btn('600G'))}</div>`,
  ()=>`<div class="card"><div class="h">화살</div><div class="kv"><span>토마의 화살통</span><span>38 / 120</span></div>${bar(32,'load')}<button type="button" class="btn gold block">가득 채우기 · 82개 · 164G</button></div>`,
  ()=>`<div class="card"><div class="h">소형 조각 → 주괴</div><div class="kv"><span>철 조각</span><span>23개</span></div><div class="sub">조각 10개를 주면 철 주괴 1개로 바꿔 줍니다.</div><button type="button" class="btn gold block">주괴 2개로 바꾸기</button></div>`]},
-'워프게이트':{z:'cargo',kit:'F',kn:'F 마법공학 증기기관 (F1 · F2 고르는 중)',why:'워프게이트 = 새 F 마법공학 증기기관 — 위 「워프게이트 창틀」 줄에서 F1 · F2를 바꿔 보실 수 있습니다. 건설 중이면 같은 창에 건설 단계가 나옵니다.',tabs:['이동'],
+'워프게이트':{z:'cargo',kit:'F2',kn:'F2 놋쇠 보일러 · 마나 탱크 (확정)',why:'워프게이트 = F2 마법공학 증기기관(놋쇠 보일러 · 마나 탱크) — 12-01 확정, 엘리베이터(F1)와 차별화. 건설 중이면 같은 창에 건설 단계가 나옵니다.',tabs:['이동'],
  tree:[['이동 (탭 하나)',['행선지: 지상 · 모험가 협회 본부',['값 보기 — 기본 + 사람 + 짐 무게','「워프하기」 → 파티째 지상으로']]],['건설 중일 때 (51층부터)',['건설 단계 1 · 2 · 3 → 필요한 재료 · 돈']]],
  p:[()=>`<div class="card"><div class="h">지상 · 모험가 협회 본부</div><div class="sub">사람 · 펫 · 말 · 짐을 파티째 바로 옮깁니다. 비싸지만 하루도 안 걸립니다.</div></div>
  <div class="sec"><b>값</b><span>1파티</span></div><div class="list"><div class="li"><div class="grow kv"><span>기본</span><span>1,000G</span></div></div><div class="li"><div class="grow kv"><span>사람 4명 × 200G</span><span>800G</span></div></div><div class="li"><div class="grow kv"><span>짐 18kg × 10G</span><span>180G</span></div></div></div>
