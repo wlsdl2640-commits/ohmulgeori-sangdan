@@ -19,5 +19,5 @@ def scene(gate_img, el_img):
     bg.alpha_composite(wl, (WX, GY - wl.height + 10))
     return bg
 if __name__ == '__main__':
-    for n, (g, e) in enumerate((('GS1/cut.png', 'ES4/00.png'), ('GS2/00.png', 'ES5/00.png'), ('GS3/00.png', 'ES6/00.png'), ('GG1/00.png', 'EK/00.png')), 1):
+    for n, (g, e) in enumerate((('GS4/00.png', 'ES4/00.png'), ('GS5/00.png', 'ES5/00.png'), ('GS6/00.png', 'ES6/00.png'), ('GG1/00.png', 'EK/00.png')), 1):
         scene(g, e).save(OUT % n); print(OUT % n)
