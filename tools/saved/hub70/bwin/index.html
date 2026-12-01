@@ -13,7 +13,8 @@
 :root[data-theme="dark"]{--pg:#16181d;--pg-ink:#ece4d0;--pg-2:#a9a08f;--pg-card:#1f2229;--pg-line:#343844;--pg-acc:#6fc2b6}
 html,body{margin:0;background:var(--pg);color:var(--pg-ink)}
 body{font-family:'Galmuri11','Malgun Gothic',sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:none;word-break:keep-all}
-.xwrap{max-width:1000px;margin:0 auto;padding:24px 16px 60px;display:grid;gap:18px}
+.xwrap{max-width:1000px;margin:0 auto;padding:24px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.xwrap>*,.xmain>*{min-width:0}
 .tagx{font-size:12px;font-weight:700;color:var(--pg-acc);letter-spacing:.5px}
 h1{margin:0;font-family:'Galmuri14',sans-serif;font-size:24px;line-height:1.3}
 .lead{margin:0;color:var(--pg-2);max-width:62ch}
@@ -49,10 +50,19 @@ h1{margin:0;font-family:'Galmuri14',sans-serif;font-size:24px;line-height:1.3}
 .phone .chiprow{display:flex;flex-wrap:wrap;gap:4px}
 .phone .chiprow .btn{min-height:28px}
 .phone .win[data-kit="B"] .gold-t{color:#8a4a10}
+/* 새 창 머리 (12-01): 울퉁불퉁 성벽 · 나무 단추(첫 화면 단추) · 메뉴판 리본 이름표 · 갈무리14 */
+.phone .win .win-h{height:52px;padding:0 6px;gap:6px;background:#2a2620 url(w_A0.png) repeat-x left center/128px 48px;image-rendering:pixelated;border-bottom:3px solid #120c06;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35),inset 0 3px 0 rgba(0,0,0,.35)}
+.phone .win[data-wall="A5"] .win-h{background-image:url(w_A5.png)}
+.phone .win[data-wall="A8"] .win-h{background-image:url(w_A8.png)}
+.phone .win[data-wall="B5"] .win-h{background-image:url(w_B5.png)}
+.phone .win[data-wall="A3"] .win-h{background-image:url(w_A3.png)}
+.phone .win .win-h .win-btn{flex:none;min-height:0;height:36px;padding:0 6px;border-style:solid;border-color:transparent;border-width:9px;border-image:url(tb_wood_normal.png) 9 fill/9px stretch;background:none;box-shadow:none;image-rendering:pixelated;font-family:'Galmuri14',sans-serif;font-size:15px;line-height:18px;color:#f6e0b0;text-shadow:1px 1px 0 #2a1406;display:inline-flex;align-items:center;gap:5px}
+.phone .win .win-h .win-btn:active{border-image-source:url(tb_wood_pressed.png);transform:translateY(1px)}
+.phone .win .win-h #win-title{flex:0 1 auto;margin:0 auto;min-width:0;height:30px;line-height:27px;padding:0 6px 3px;border-style:solid;border-color:transparent;border-width:0 21px;border-image:url(g_mbrib.png) 0 7 fill/0 21px stretch;background:none;box-shadow:none;image-rendering:pixelated;font-family:'Galmuri14',sans-serif;font-size:15px;font-weight:400;letter-spacing:1px;color:#fff0c8;text-shadow:2px 0 0 #3a0808,-2px 0 0 #3a0808,0 2px 0 #3a0808,0 -2px 0 #3a0808;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .phone .ex{position:absolute;right:8px;bottom:8px;z-index:40;font-size:12px;background:rgba(10,8,6,.75);color:#ffe08a;border:2px solid #000;padding:1px 6px}
 </style></head>
 <body><div class="xwrap">
-<header style="display:grid;gap:6px"><div class="tagx">시안 3-3 · 건물을 누르면 열리는 창</div>
+<header style="display:grid;gap:6px"><div class="tagx">시안 3-3 · 건물을 누르면 열리는 창 — 창 머리 새 디자인</div>
 <h1>마을 건물 창과 창의 구조</h1>
 <p class="lead">건물을 누르면 금빛 테두리로 바뀌고, 아래에서 게임 창이 올라옵니다. 창 틀은 게임에 이미 있는 다섯 키트(A 나무 · 금 / B 양피지 / C 돌 · 룬 / D 가죽 / E 쇠)를 11-28 배치 규칙대로 그대로 썼습니다. 창 안의 숫자는 모두 예시이고, 값은 밸런스 회의에서 정합니다.</p></header>
 
@@ -61,6 +71,7 @@ h1{margin:0;font-family:'Galmuri14',sans-serif;font-size:24px;line-height:1.3}
 <p class="note">창 머리는 게임 창과 같습니다: 왼쪽 「뒤로」 · 가운데 건물 이름 · 오른쪽 「닫기」. 그 아래 회색 줄에 지금 위치(굴턱 마을 › 구역 › 건물)가 나옵니다. 「뒤로」 · 「닫기」 · 위쪽 마을 띠 누르기 모두 마을 그림으로 돌아갑니다.</p></section>
 
 <div class="xpick" id="pk"></div>
+<div class="xpick" id="wk"><b>창 머리 벽돌</b><button data-w="A0" class="on">1 흙빛 성벽</button><button data-w="A8">2 잔돌 성벽</button><button data-w="A3">3 거친 돌 성벽</button><button data-w="A5">4 회색 큰 돌</button><button data-w="B5">5 검푸른 돌</button></div>
 
 <div class="xmain">
  <div class="phone" id="phone"><div class="town" id="town"><span class="zt" id="zt"></span></div>
@@ -83,6 +94,7 @@ h1{margin:0;font-family:'Galmuri14',sans-serif;font-size:24px;line-height:1.3}
 </div></section>
 </div>
 <script>
+window.addEventListener("error",ev=>{const d=document.createElement("pre");d.style.cssText="white-space:pre-wrap;color:#b00;font-size:12px";d.textContent="오류: "+ev.message+" ("+ev.lineno+")";document.querySelector(".xwrap").prepend(d)});
 const SP={city:{img:'city.png',W:688,H:384,S:2,spots:{'교역 광장':[0,134,296,340,0],'모험가 협회 지부':[234,84,425,240,1],'여관':[508,162,588,250,2],'대장간':[595,160,688,254,3]}},
  cargo:{img:'cargo.png',W:1536,H:576,S:1,spots:{'워프게이트':[10,155,410,458,0],'협회 창고':[420,159,740,454,1],'화물 엘리베이터':[746,2,1250,460,2],'성문':[1297,39,1534,460,3]}}};
 const li=(h,s,b,cls='')=>`<div class="li ${cls}"><div class="grow"><b>${h}</b>${s?`<div class="sub">${s}</div>`:''}</div>${b||''}</div>`;
@@ -158,5 +170,8 @@ function draw(){const b=B[cur];pk.querySelectorAll('button').forEach(x=>x.classL
  const t2=document.getElementById('tabs2');t2.innerHTML=b.tabs.map((t,i)=>`<button class="${i===tab?'on':''}" data-t="${i}">${t}</button>`).join('');
  t2.querySelectorAll('button').forEach(x=>x.onclick=()=>{tab=+x.dataset.t;draw()});
  document.getElementById('why').textContent='키트: '+b.why;}
-const h=decodeURIComponent(location.hash.slice(1));if(B[h])cur=h;draw();
+let wall='A0';const wk=document.getElementById('wk');
+function setWall(w){wall=w;document.getElementById('win').dataset.wall=w;wk.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.w===w));}
+wk.querySelectorAll('button').forEach(b=>b.onclick=()=>setWall(b.dataset.w));
+const hs=decodeURIComponent(location.hash.slice(1)).split('&');if(B[hs[0]])cur=hs[0];if(hs[1])setWall(hs[1]);else setWall('A0');draw();
 </script></body></html>
