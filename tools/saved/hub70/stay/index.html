@@ -51,14 +51,14 @@ ul{margin:0;padding-left:22px;display:grid;gap:4px}
 .npv .gp{position:static;transform:none}
 </style>
 <div class="wrap">
-<header style="display:grid;gap:6px"><div class="tag">시안 3-2 · 건물 아래 이름표 — 게임 창 디자인 그대로</div><h1>마을 그림에서 건물을 바로 누르기</h1>
+<header style="display:grid;gap:6px"><div class="tag">시안 3-2 · 건물 아래 이름표 — 휜 리본 (확정)</div><h1>마을 그림에서 건물을 바로 누르기</h1>
 <p class="sub">「머무르기」를 고르면 탭 대신 실제 마을 그림이 열립니다. 누를 수 있는 건물은 눈에 띄게 표시하고, 아래에 붉은 리본으로 이름을 답니다. 왼쪽 위 단추로 도시 구역 · 화물 구역을 오가고, 건물을 누르면 할 일이 뜹니다. 그림은 도시 구역 MZ3 · 화물 구역은 방금 확정하신 넓은 그림(게이트 · 협회 창고 · 둥근 화물 엘리베이터 · 성벽)입니다.</p></header>
 
 <div class="q"><div class="tag">표시 방법 고르기</div>
 <div class="opts" id="mode"><button data-m="A" class="on">A 테두리 (선택 전 흰색 · 선택 시 금빛)</button><button data-m="B">B 주변 어둡게</button><button data-m="C">C 진한 외곽선 + 깜빡임</button></div>
-<div class="tag" style="margin-top:4px">이름표 고르기</div>
-<div class="opts" id="plate"><button data-p="G1">G1 창 제목 리본</button><button data-p="G2" class="on">G2 메뉴판 리본 (확정)</button><button data-p="G3">G3 양피지 틀</button><button data-p="G4">G4 나무 단추 틀</button><button data-p="G5">G5 메뉴판 명패</button></div>
-<p class="sub" style="font-size:13.5px">다섯 가지 모두 게임 안에 이미 있는 그림 · 글꼴(갈무리) · 글자색을 그대로 썼습니다 — G1 창 머리 제목 · G2 메뉴판 제목 · G3 이야기 창 · 영웅 창 양피지 · G4 창 단추 · G5 메뉴판 칸.</p>
+<div class="tag" style="margin-top:4px">이름표 (확정)</div>
+<div class="opts" id="plate"><button data-p="NR2" class="on">휜 리본 (확정)</button></div>
+<p class="sub" style="font-size:13.5px">대표님이 고르신 휜 리본(픽셀랩)입니다. 이름이 길면 리본이 모양 그대로 커집니다.</p>
 <div class="scene" id="scene"><canvas id="cv"></canvas>
 <div class="ztabs"><button data-z="city" class="on">🏘 도시 구역</button><button data-z="cargo">⚙ 화물 구역</button></div>
 <div class="pop" id="pop"></div></div>
@@ -77,14 +77,14 @@ ul{margin:0;padding-left:22px;display:grid;gap:4px}
 </div>
 <script>
 const Z={
- city:{src:'city.png',spots:[{n:'교역 광장',r:[0, 134, 296, 340],d:'도시락 · 물약 · 화살 · 스킬북 사기 / 전리품 팔기 — 골목마다 가게가 다름'},{n:'모험가 협회 지부',r:[234, 84, 425, 240],d:'이 마을 의뢰 · 이야기 퀘스트 받기'},{n:'여관',r:[508, 162, 588, 250],d:'쉬기 — 피로 0 · HP · MP 가득 · 하루 지남'},{n:'대장간',r:[595, 160, 688, 254],d:'장비 고치기 · 화살 채우기'}]},
- cargo:{src:'cargo.png',spots:[{n:'워프게이트',r:[10, 155, 410, 458],d:'파티째 지상 협회로 · 비쌈'},{n:'협회 창고',r:[420, 159, 740, 454],d:'짐 맡기기 · 찾기'},{n:'화물 엘리베이터',r:[746, 2, 1250, 460],d:'짐을 지상 상단 창고로 · 생명체는 못 탐(알은 가능)'},{n:'성문',r:[1297, 39, 1534, 460],d:'마을 밖으로 — 다음 계층으로 나아가기'}]}};
+ city:{src:'city.png',spots:[{n:'교역 광장',r:[0, 134, 296, 340],d:'도시락 · 물약 · 화살 · 스킬북 사기 / 전리품 팔기 — 골목마다 가게가 다름'},{n:'모험가 협회 지부',r:[234, 84, 425, 240],d:'이 마을 의뢰 · 이야기 퀘스트 받기'},{n:'여관',r:[508, 162, 588, 250],lx:-.012,d:'쉬기 — 피로 0 · HP · MP 가득 · 하루 지남'},{n:'대장간',r:[595, 160, 688, 254],lx:-.045,ly:.035,d:'장비 고치기 · 화살 채우기'}]},
+ cargo:{src:'cargo.png',spots:[{n:'워프게이트',r:[10, 155, 410, 458],d:'파티째 지상 협회로 · 비쌈'},{n:'협회 창고',r:[420, 159, 740, 454],d:'짐 맡기기 · 찾기'},{n:'화물 엘리베이터',r:[746, 2, 1250, 460],d:'짐을 지상 상단 창고로 · 생명체는 못 탐(알은 가능)'},{n:'성문',r:[1297, 39, 1534, 460],lx:-.025,d:'마을 밖으로 — 다음 계층으로 나아가기'}]}};
 const cv=document.getElementById('cv'),g=cv.getContext('2d'),scene=document.getElementById('scene'),pop=document.getElementById('pop'),cap=document.getElementById('cap');
 let zone=location.hash.startsWith('#cargo')?'cargo':'city',mode='A',sel=-1,imgs={},t0=performance.now();
 const L=(u)=>{const i=new Image();i.src=u;return i};
 for(const k in Z){const i=new Image();i.src=Z[k].src;i.onload=()=>{imgs[k]=i;if(k===zone)build()};Z[k].spots.forEach((s,j)=>{s.ra=L('ra_'+k+j+'.png');s.rw=L('rw_'+k+j+'.png');s.rc=L('rc_'+k+j+'.png');s.cut=L('cut_'+k+j+'.png')});}
 const NP={NR1:{w:210,h:35,sl:48,ink:0,ty:.5},NR2:{w:220,h:68,fix:1,ink:0,ty:.3},NS1:{w:206,h:80,sl:54,ink:1,ty:.5},NS2:{w:224,h:80,sl:46,ink:1,ty:.5}};
-const GP=['G1','G2','G3','G4','G5'];let plate=(GP.includes(location.hash.split('&')[1])?location.hash.split('&')[1]:'G2');
+const GP=['G1','G2','G3','G4','G5'];const hp=location.hash.split('&')[1];let plate=(GP.includes(hp)||(typeof NP!=='undefined'&&NP[hp]))?hp:'NR2';
 function plateOn(r){r.className='rib';r.removeAttribute('style');if(GP.includes(plate)){r.classList.add('gp',plate);return}const p=NP[plate];
  if(!p)return;r.classList.add('np');if(p.ink)r.classList.add('ink');
  const Hd=Math.max(22,Math.round(scene.clientWidth*(p.fix?.07:.05)));
@@ -100,6 +100,7 @@ function build(){
   Object.assign(d.style,{left:x0/W*100+'%',top:y0/H*100+'%',width:(x1-x0)/W*100+'%',height:(y1-y0)/H*100+'%'});
   const r=document.createElement('div');r.className='rib';r.textContent=s.n;r.style.top=Math.min(100,(1)*100)+'%';
   plateOn(r);r.style.top='100%';if(y1>H-30){r.style.top='auto';r.style.bottom='4px'}
+  if(s.lx)r.style.marginLeft=(s.lx*scene.clientWidth)+'px';if(s.ly)r.style.marginTop=(s.ly*scene.clientWidth)+'px';
   d.appendChild(r);d.onclick=()=>{sel=i;scene.querySelectorAll('.spot').forEach((e,j)=>e.classList.toggle('sel',j===i));pop.innerHTML='<b>'+s.n+'</b><br>'+s.d;pop.style.display='block'};
   scene.appendChild(d)});
  cap.textContent=zone==='city'?'도시 구역 — 교역 광장 · 협회 지부 · 여관 · 대장간':'화물 구역 — 워프게이트 · 협회 창고 · 화물 엘리베이터 · 성문';
