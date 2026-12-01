@@ -37,16 +37,28 @@ ul{margin:0;padding-left:22px;display:grid;gap:4px}
 .rib.np.ink{color:#3a2412;text-shadow:none}
 .spot.sel .rib.np{background-color:transparent;filter:brightness(1.18)}
 .npv{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.npv figure{margin:0;display:grid;gap:4px;justify-items:center;font-size:12.5px;color:var(--muted)}.npv img{image-rendering:pixelated;height:60px;width:auto}
+.rib.gp{background:none;border:0;box-shadow:none;padding:0 12px;image-rendering:pixelated;display:flex;align-items:center;justify-content:center;box-sizing:border-box;white-space:nowrap}
+.rib.gp::before,.rib.gp::after{display:none}
+.spot.sel .rib.gp{filter:brightness(1.2)}
+.gp.G1{height:24px;font-family:'Galmuri11',sans-serif;font-size:12px;font-weight:700;color:#ffe08a;text-shadow:1px 1px 0 #3a0808,-1px 0 0 #3a0808,0 -1px 0 #3a0808,1px 0 0 #3a0808,0 1px 0 #3a0808;background:url(g_rbl.png) left center/10px 24px no-repeat,url(g_rbr.png) right center/10px 24px no-repeat,url(g_rbm.png) 10px center/calc(100% - 20px) 24px no-repeat}
+.gp.G2{height:30px;padding:0 24px 3px;font-family:'Galmuri14',sans-serif;font-size:15px;letter-spacing:1px;color:#fff0c8;text-shadow:2px 0 0 #3a0808,-2px 0 0 #3a0808,0 2px 0 #3a0808,0 -2px 0 #3a0808;border:solid transparent;border-width:0 21px;border-image:url(g_mbrib.png) 0 7 fill/0 21px stretch}
+.gp.G3{padding:0 6px;font-family:'Galmuri14',sans-serif;font-size:15px;color:#3a2a14;border:8px solid transparent;border-image:url(g_parch.png) 4 fill;line-height:1.3}
+.gp.G4{min-height:36px;padding:0 6px;font-family:'Galmuri11',sans-serif;font-size:12px;color:#f2dca4;text-shadow:1px 1px 0 #2a1a0e;border:8px solid transparent;border-image:url(g_wood.png) 4 fill}
+.gp.G5{padding:2px 4px;font-family:'Galmuri14',sans-serif;font-size:15px;color:#3a2210;text-shadow:1px 1px 0 #f6dcaa;border:9px solid transparent;border-image:url(g_mbtile.png) 3 fill repeat;box-shadow:0 3px 0 #1e120a}
+@font-face{font-family:'Galmuri14';src:url(Galmuri14.woff2) format('woff2')}
+@font-face{font-family:'Galmuri11';src:url(Galmuri11-Bold.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Galmuri11';src:url(Galmuri11-Bold.woff2) format('woff2');font-weight:400}
+.npv .gp{position:static;transform:none}
 </style>
 <div class="wrap">
-<header style="display:grid;gap:6px"><div class="tag">시안 3 · 건물 아래 이름표 — 리본 · 두루마리</div><h1>마을 그림에서 건물을 바로 누르기</h1>
+<header style="display:grid;gap:6px"><div class="tag">시안 3-2 · 건물 아래 이름표 — 게임 창 디자인 그대로</div><h1>마을 그림에서 건물을 바로 누르기</h1>
 <p class="sub">「머무르기」를 고르면 탭 대신 실제 마을 그림이 열립니다. 누를 수 있는 건물은 눈에 띄게 표시하고, 아래에 붉은 리본으로 이름을 답니다. 왼쪽 위 단추로 도시 구역 · 화물 구역을 오가고, 건물을 누르면 할 일이 뜹니다. 그림은 도시 구역 MZ3 · 화물 구역은 방금 확정하신 넓은 그림(게이트 · 협회 창고 · 둥근 화물 엘리베이터 · 성벽)입니다.</p></header>
 
 <div class="q"><div class="tag">표시 방법 고르기</div>
 <div class="opts" id="mode"><button data-m="A" class="on">A 금빛 테두리</button><button data-m="B">B 주변 어둡게</button><button data-m="C">C 진한 외곽선 + 깜빡임</button></div>
 <div class="tag" style="margin-top:4px">이름표 고르기</div>
-<div class="opts" id="plate"><button data-p="CSS">지금 (CSS 리본)</button><button data-p="NR1" class="on">R1 곧은 리본</button><button data-p="NR2">R2 휜 리본</button><button data-p="NS1">S1 말린 두루마리</button><button data-p="NS2">S2 막대 두루마리</button></div>
-<div class="npv"><figure><img src="np_NR1.png" alt=""><figcaption>R1</figcaption></figure><figure><img src="np_NR2.png" alt=""><figcaption>R2</figcaption></figure><figure><img src="np_NS1.png" alt=""><figcaption>S1</figcaption></figure><figure><img src="np_NS2.png" alt=""><figcaption>S2</figcaption></figure></div>
+<div class="opts" id="plate"><button data-p="G1" class="on">G1 창 제목 리본</button><button data-p="G2">G2 메뉴판 리본</button><button data-p="G3">G3 양피지 틀</button><button data-p="G4">G4 나무 단추 틀</button><button data-p="G5">G5 메뉴판 명패</button></div>
+<p class="sub" style="font-size:13.5px">다섯 가지 모두 게임 안에 이미 있는 그림 · 글꼴(갈무리) · 글자색을 그대로 썼습니다 — G1 창 머리 제목 · G2 메뉴판 제목 · G3 이야기 창 · 영웅 창 양피지 · G4 창 단추 · G5 메뉴판 칸.</p>
 <div class="scene" id="scene"><canvas id="cv"></canvas>
 <div class="ztabs"><button data-z="city" class="on">🏘 도시 구역</button><button data-z="cargo">⚙ 화물 구역</button></div>
 <div class="pop" id="pop"></div></div>
@@ -72,8 +84,8 @@ let zone=location.hash.startsWith('#cargo')?'cargo':'city',mode='A',sel=-1,imgs=
 const L=(u)=>{const i=new Image();i.src=u;return i};
 for(const k in Z){const i=new Image();i.src=Z[k].src;i.onload=()=>{imgs[k]=i;if(k===zone)build()};Z[k].spots.forEach((s,j)=>{s.ra=L('ra_'+k+j+'.png');s.rc=L('rc_'+k+j+'.png');s.cut=L('cut_'+k+j+'.png')});}
 const NP={NR1:{w:210,h:35,sl:48,ink:0,ty:.5},NR2:{w:220,h:68,fix:1,ink:0,ty:.3},NS1:{w:206,h:80,sl:54,ink:1,ty:.5},NS2:{w:224,h:80,sl:46,ink:1,ty:.5}};
-let plate=(NP[location.hash.split('&')[1]]?location.hash.split('&')[1]:'NR1');
-function plateOn(r){const p=NP[plate];r.className='rib';r.removeAttribute('style');
+const GP=['G1','G2','G3','G4','G5'];let plate=(GP.includes(location.hash.split('&')[1])?location.hash.split('&')[1]:'G1');
+function plateOn(r){r.className='rib';r.removeAttribute('style');if(GP.includes(plate)){r.classList.add('gp',plate);return}const p=NP[plate];
  if(!p)return;r.classList.add('np');if(p.ink)r.classList.add('ink');
  const Hd=Math.max(22,Math.round(scene.clientWidth*(p.fix?.07:.05)));
  if(p.fix){const tw=r.textContent.length*Math.max(11,Hd*.27)+Hd*1.4;const W=Math.max(Hd*p.w/p.h,tw);const H=W*p.h/p.w;
