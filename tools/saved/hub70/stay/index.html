@@ -1,0 +1,92 @@
+<title>안전지대 갈림길</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Black+Han+Sans&display=swap">
+<style>
+:root{--bg:#f6efe6;--fg:#2b2019;--muted:#75655a;--line:#e2d4c3;--pick:#2f6f6a;--card:#fffaf3;--display:'Black Han Sans','Malgun Gothic',sans-serif;--body:'Gowun Dodum','Malgun Gothic',sans-serif;
+--wood:#6b4426;--wood2:#4a2d18;--parch:#efdcb4;--parch2:#e3c995;--ink:#3a2412;--red:#9c2f22;--red2:#6e1d14;--gold:#d9a441}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1713;--fg:#f1e6da;--muted:#b3a294;--line:#3c3029;--pick:#7cc8bf;--card:#271f1a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1713;--fg:#f1e6da;--muted:#b3a294;--line:#3c3029;--pick:#7cc8bf;--card:#271f1a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding-block:28px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+.tag{color:var(--pick);font-weight:700;font-size:13px}
+h1{font-family:var(--display);font-weight:400;font-size:28px;margin:0;line-height:1.3}
+h3{font-size:17px;margin:0}
+p{margin:0;max-width:72ch}.sub{color:var(--muted)}
+ul{margin:0;padding-left:22px;display:grid;gap:4px}
+.q{background:var(--card);border:2px solid var(--pick);border-radius:6px;padding:14px 16px;display:grid;gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;gap:8px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{font:inherit;font-size:14px;padding:6px 12px;border:2px solid var(--pick);background:transparent;color:var(--fg);border-radius:4px;cursor:pointer}
+.opts button.on{background:var(--pick);color:var(--card)}
+.scene{position:relative;width:100%;border:6px solid var(--wood);box-shadow:0 0 0 2px var(--wood2);background:#000;user-select:none}
+.scene canvas{display:block;width:100%;image-rendering:pixelated}
+.spot{position:absolute;cursor:pointer}
+.rib{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fbe9c9;font-weight:700;font-size:clamp(10px,1.7vw,14px);background:var(--red);padding:1px 10px;border-top:2px solid #c0483a;border-bottom:2px solid var(--red2);box-shadow:2px 2px 0 rgba(0,0,0,.6);pointer-events:none}
+.rib::before,.rib::after{content:"";position:absolute;top:3px;width:10px;height:100%;background:var(--red2);z-index:-1}
+.rib::before{left:-8px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,40% 50%)}
+.rib::after{right:-8px;clip-path:polygon(0 0,100% 0,60% 50%,100% 100%,0 100%)}
+.spot.sel .rib{background:#c4402f}
+.pop{position:absolute;right:8px;bottom:8px;background:var(--parch);color:var(--ink);border:4px solid var(--wood);box-shadow:3px 3px 0 var(--wood2);padding:6px 10px;font-size:13px;max-width:52%;display:none}
+.pop b{color:var(--red)}
+.ztabs{position:absolute;left:8px;top:8px;display:flex;gap:4px}
+.ztabs button{font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--parch2);border:3px solid var(--wood);padding:2px 10px;cursor:pointer;box-shadow:2px 2px 0 var(--wood2)}
+.ztabs button.on{background:var(--gold)}
+.cap{font-size:13.5px;color:var(--muted)}
+</style>
+<div class="wrap">
+<header style="display:grid;gap:6px"><div class="tag">시안 2 · 원정 창 — 「머무르기」를 마을 그림으로</div><h1>마을 그림에서 건물을 바로 누르기</h1>
+<p class="sub">「머무르기」를 고르면 탭 대신 실제 마을 그림이 열립니다. 누를 수 있는 건물은 눈에 띄게 표시하고, 아래에 붉은 리본으로 이름을 답니다. 왼쪽 위 단추로 도시 구역 · 화물 구역을 오가고, 건물을 누르면 할 일이 뜹니다. 그림은 도시 구역 MZ3 · 화물 구역은 방금 확정하신 넓은 그림(게이트 · 협회 창고 · 둥근 화물 엘리베이터 · 성벽)입니다.</p></header>
+
+<div class="q"><div class="tag">표시 방법 고르기</div>
+<div class="opts" id="mode"><button data-m="A" class="on">A 금빛 테두리</button><button data-m="B">B 주변 어둡게</button><button data-m="C">C 진한 외곽선 + 깜빡임</button></div>
+<div class="scene" id="scene"><canvas id="cv"></canvas>
+<div class="ztabs"><button data-z="city" class="on">🏘 도시 구역</button><button data-z="cargo">⚙ 화물 구역</button></div>
+<div class="pop" id="pop"></div></div>
+<div class="cap" id="cap"></div>
+</div>
+
+<div class="box"><h3>세 방법</h3>
+<ul><li><b>A 금빛 테두리</b>: 건물 모양을 따라 금빛 도트 선을 두릅니다. 누른 건물은 살짝 밝아집니다.</li>
+<li><b>B 주변 어둡게</b>: 누를 수 없는 곳을 어둡게 깔아 건물만 떠오릅니다. 가장 한눈에 들어오지만 마을 분위기는 덜 보입니다.</li>
+<li><b>C 진한 외곽선 + 깜빡임</b>: 건물 모양을 따라 검은 굵은 선을 두르고 천천히 깜빡입니다. 「눌러 보세요」 느낌이 가장 강합니다.</li></ul>
+<p class="sub">테두리는 건물 모양(지붕 · 벽 · 탑)을 따라갑니다. 화물 구역은 건물을 한 채씩 따로 붙여 만든 그림이라 테두리가 건물 모양과 한 칸도 어긋나지 않고, 도시 구역은 건물이 빽빽해 손으로 윤곽을 짚었습니다. 게임에 넣을 때 윤곽을 한 칸 단위로 다듬겠습니다.</p></div>
+
+<div class="box"><h3>팀장 의견 · 답하시는 법</h3>
+<p><b>A</b>를 추천합니다. 마을 그림을 살리면서도 누를 수 있는 곳이 바로 보이고, 붉은 리본과 금빛이 우리 창 테(붉은 리본 제목 · 나무 테)와 같은 색입니다. 처음 들어왔을 때만 C처럼 한두 번 깜빡여 알려 주는 것도 좋습니다.</p>
+<p>「A」 · 「B」 · 「C」 또는 「A + 처음엔 C 깜빡임」처럼 답해 주세요. 리본에 넣을 건물 이름이 더 있으면 같이 알려 주세요.</p></div>
+</div>
+<script>
+const Z={
+ city:{src:'city.png',spots:[{n:'교역 광장',r:[0, 134, 296, 340],d:'도시락 · 물약 · 화살 · 스킬북 사기 / 전리품 팔기 — 골목마다 가게가 다름'},{n:'모험가 협회 지부',r:[234, 84, 425, 240],d:'이 마을 의뢰 · 이야기 퀘스트 받기'},{n:'여관',r:[508, 162, 588, 250],d:'쉬기 — 피로 0 · HP · MP 가득 · 하루 지남'},{n:'대장간',r:[595, 160, 688, 254],d:'장비 고치기 · 화살 채우기'}]},
+ cargo:{src:'cargo.png',spots:[{n:'워프게이트',r:[10, 155, 410, 458],d:'파티째 지상 협회로 · 비쌈'},{n:'협회 창고',r:[420, 159, 740, 454],d:'짐 맡기기 · 찾기'},{n:'화물 엘리베이터',r:[746, 2, 1250, 460],d:'짐을 지상 상단 창고로 · 생명체는 못 탐(알은 가능)'},{n:'성문',r:[1297, 39, 1534, 460],d:'마을 밖으로 — 다음 계층으로 나아가기'}]}};
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),scene=document.getElementById('scene'),pop=document.getElementById('pop'),cap=document.getElementById('cap');
+let zone=location.hash==='#cargo'?'cargo':'city',mode='A',sel=-1,imgs={},t0=performance.now();
+const L=(u)=>{const i=new Image();i.src=u;return i};
+for(const k in Z){const i=new Image();i.src=Z[k].src;i.onload=()=>{imgs[k]=i;if(k===zone)build()};Z[k].spots.forEach((s,j)=>{s.ra=L('ra_'+k+j+'.png');s.rc=L('rc_'+k+j+'.png');s.cut=L('cut_'+k+j+'.png')});}
+function build(){
+ scene.querySelectorAll('.spot').forEach(e=>e.remove());sel=-1;pop.style.display='none';
+ const im=imgs[zone];if(!im)return;const S=zone==='cargo'?1:2;cv.width=im.width*S;cv.height=im.height*S;
+ Z[zone].spots.forEach((s,i)=>{const [x0,y0,x1,y1]=s.r,W=im.width,H=im.height;const d=document.createElement('div');d.className='spot';
+  Object.assign(d.style,{left:x0/W*100+'%',top:y0/H*100+'%',width:(x1-x0)/W*100+'%',height:(y1-y0)/H*100+'%'});
+  const r=document.createElement('div');r.className='rib';r.textContent=s.n;r.style.top=Math.min(100,(1)*100)+'%';
+  if(y1>H-30){r.style.top='auto';r.style.bottom='4px'}
+  d.appendChild(r);d.onclick=()=>{sel=i;scene.querySelectorAll('.spot').forEach((e,j)=>e.classList.toggle('sel',j===i));pop.innerHTML='<b>'+s.n+'</b><br>'+s.d;pop.style.display='block'};
+  scene.appendChild(d)});
+ cap.textContent=zone==='city'?'도시 구역 — 교역 광장 · 협회 지부 · 여관 · 대장간':'화물 구역 — 워프게이트 · 협회 창고 · 화물 엘리베이터 · 성문';
+}
+function frame(t){
+ const im=imgs[zone];if(im){const S=zone==='cargo'?1:2,W=im.width*S,H=im.height*S;g.imageSmoothingEnabled=false;g.drawImage(im,0,0,W,H);
+  const sp=Z[zone].spots,ph=(Math.sin((t-t0)/400)+1)/2;
+  if(mode==='B'){g.fillStyle='rgba(10,6,3,.6)';g.fillRect(0,0,W,H);sp.forEach(s=>g.drawImage(s.cut,0,0,W,H));}
+  sp.forEach((s,i)=>{const on=i===sel;
+   if(mode==='A'||mode==='B'){g.globalAlpha=on?1:(mode==='A'?.85:.0);if(g.globalAlpha>0)g.drawImage(s.ra,0,0,W,H);g.globalAlpha=1;
+    if(on){g.globalAlpha=.18;g.globalCompositeOperation='lighter';g.drawImage(s.cut,0,0,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=1;}}
+   if(mode==='C'){g.globalAlpha=on?1:.3+.7*ph;g.drawImage(s.rc,0,0,W,H);g.globalAlpha=1;
+    g.globalAlpha=(on?.2:.12*ph);g.globalCompositeOperation='lighter';g.drawImage(s.cut,0,0,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=1;}
+  });}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+if(zone==='cargo')document.querySelectorAll('.ztabs button').forEach(x=>x.classList.toggle('on',x.dataset.z==='cargo'));
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.classList.toggle('on',x===b))});
+document.querySelectorAll('.ztabs button').forEach(b=>b.onclick=()=>{zone=b.dataset.z;document.querySelectorAll('.ztabs button').forEach(x=>x.classList.toggle('on',x===b));build()});
+</script>

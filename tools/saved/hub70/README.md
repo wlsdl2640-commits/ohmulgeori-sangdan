@@ -53,3 +53,7 @@
 - 대표님: 「물류구역 좀 더 넓게 · 게이트랑 엘리베이터 사이에 협회 창고」.
 - jobs_in14.json: WH1~3 협회 창고(투명) · BG1~2 빈 넓은 화물 바닥 768×288 · WL1~2 성벽 조각.
 - WC/comp.py: BG1 위에 GG1 → WH3 → EY3 → 성벽(WL1을 GrabCut으로 동굴 바위 떼어 낸 WC/wl_clean.png)을 NEAREST로 붙임 → WC/00.png · x2.png. 시트 sheet_WH/BG/WL.png.
+
+## 13차 — 화물 구역 확정 (12-01)
+- 대표님 「이걸로 확정」: WC/native.png(GG1 · WH3 · EK 둥근 승강기 · WN2 성벽).
+- 머무르기 시안(stay/)의 화물 그림을 바꿈. 테두리는 WC/mask_native.py — 조각을 붙인 자리 · 투명도 그대로(GrabCut 대신), 띠 2px. 미리 보기 WC/prev_cargoA.png.
