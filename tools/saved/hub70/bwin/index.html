@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마을 건물 창</title>
+<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+@font-face{font-family:'Galmuri11';src:url(Galmuri11.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Galmuri11';src:url(Galmuri11-Bold.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Galmuri14';src:url(Galmuri14.woff2) format('woff2')}
+:root{--f-parch:url(f_parch.png);--f-inset:url(f_inset.png);--f-wood:url(f_wood.png);--f-dark:url(f_dark.png);--f-stone:url(f_stone.png);--f-rbm:url(f_rbm.png);--f-rbl:url(f_rbl.png);--f-rbr:url(f_rbr.png);
+ --pg:#f4efe6;--pg-ink:#2a2118;--pg-2:#6b5d4c;--pg-card:#fffaf2;--pg-line:#d9cdb9;--pg-acc:#2f6f68}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#16181d;--pg-ink:#ece4d0;--pg-2:#a9a08f;--pg-card:#1f2229;--pg-line:#343844;--pg-acc:#6fc2b6}}
+:root[data-theme="dark"]{--pg:#16181d;--pg-ink:#ece4d0;--pg-2:#a9a08f;--pg-card:#1f2229;--pg-line:#343844;--pg-acc:#6fc2b6}
+html,body{margin:0;background:var(--pg);color:var(--pg-ink)}
+body{font-family:'Galmuri11','Malgun Gothic',sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:none;word-break:keep-all}
+.xwrap{max-width:1000px;margin:0 auto;padding:24px 16px 60px;display:grid;gap:18px}
+.tagx{font-size:12px;font-weight:700;color:var(--pg-acc);letter-spacing:.5px}
+h1{margin:0;font-family:'Galmuri14',sans-serif;font-size:24px;line-height:1.3}
+.lead{margin:0;color:var(--pg-2);max-width:62ch}
+.boxx{background:var(--pg-card);border:1px solid var(--pg-line);border-radius:10px;padding:16px;display:grid;gap:10px}
+.boxx h3{margin:0;font-family:'Galmuri14',sans-serif;font-size:16px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow span{background:var(--pg);border:1px solid var(--pg-line);border-radius:6px;padding:4px 9px;font-size:13px}
+.flow i{font-style:normal;color:var(--pg-2)}
+.xpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.xpick b{font-size:12px;color:var(--pg-2);margin-right:2px}
+.xpick button{font:inherit;font-size:13px;padding:6px 10px;border-radius:7px;border:2px solid var(--pg-acc);background:var(--pg-card);color:var(--pg-acc);cursor:pointer}
+.xpick button.on{background:var(--pg-acc);color:#fff}
+.xmain{display:grid;grid-template-columns:360px minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.xmain{grid-template-columns:minmax(0,1fr)}.phone{margin:0 auto}}
+.phone{position:relative;width:360px;max-width:100%;height:720px;background:#0b0d12;border:3px solid #000;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);
+ font-family:var(--font);font-size:12px;line-height:18px;color:var(--ink);-webkit-user-select:none;user-select:none}
+.town{position:absolute;left:0;right:0;top:0;height:170px;image-rendering:pixelated;background-repeat:no-repeat}
+.town .zt{position:absolute;left:6px;top:6px;font-size:12px;color:#ffe08a;background:rgba(10,8,6,.7);border:2px solid #000;padding:1px 7px}
+.phone .win{--win-top:150px;--win-bot:0px;animation:none}
+.tree{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:13.5px}
+.tree li{padding-left:14px;position:relative}
+.tree li::before{content:'';position:absolute;left:2px;top:.75em;width:7px;height:2px;background:var(--pg-acc)}
+.tree .lv2{margin-left:18px}
+.tree .lv3{margin-left:36px}
+.kitt{display:inline-block;font-size:12px;padding:1px 7px;border-radius:5px;background:var(--pg);border:1px solid var(--pg-line);margin-left:4px}
+.note{font-size:13px;color:var(--pg-2);margin:0}
+.xchk{display:grid;gap:6px;font-size:13.5px}
+.xchk div b{color:var(--pg-acc)}
+/* 창 안 작은 꾸밈 (게임 클래스 위에 덧대기) */
+.phone .kv{display:flex;justify-content:space-between;gap:8px}
+.phone .slots{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.phone .slots i{aspect-ratio:1;background:rgba(0,0,0,.28);border:2px solid rgba(0,0,0,.45);font-style:normal;font-size:12px;display:flex;align-items:flex-end;justify-content:flex-end;padding:1px 2px}
+.phone .chiprow{display:flex;flex-wrap:wrap;gap:4px}
+.phone .chiprow .btn{min-height:28px}
+.phone .win[data-kit="B"] .gold-t{color:#8a4a10}
+.phone .ex{position:absolute;right:8px;bottom:8px;z-index:40;font-size:12px;background:rgba(10,8,6,.75);color:#ffe08a;border:2px solid #000;padding:1px 6px}
+</style></head>
+<body><div class="xwrap">
+<header style="display:grid;gap:6px"><div class="tagx">시안 3-3 · 건물을 누르면 열리는 창</div>
+<h1>마을 건물 창과 창의 구조</h1>
+<p class="lead">건물을 누르면 금빛 테두리로 바뀌고, 아래에서 게임 창이 올라옵니다. 창 틀은 게임에 이미 있는 다섯 키트(A 나무 · 금 / B 양피지 / C 돌 · 룬 / D 가죽 / E 쇠)를 11-28 배치 규칙대로 그대로 썼습니다. 창 안의 숫자는 모두 예시이고, 값은 밸런스 회의에서 정합니다.</p></header>
+
+<section class="boxx"><h3>모든 건물 창의 공통 구조</h3>
+<div class="flow"><span>마을 그림</span><i>→</i><span>건물 누르기 (흰 테두리 → 금빛)</span><i>→</i><span>창이 아래에서 올라옴 (위쪽에 마을 띠가 남음)</span><i>→</i><span>탭 고르기</span><i>→</i><span>목록에서 하나 고르기</span><i>→</i><span>확인 단추</span></div>
+<p class="note">창 머리는 게임 창과 같습니다: 왼쪽 「뒤로」 · 가운데 건물 이름 · 오른쪽 「닫기」. 그 아래 회색 줄에 지금 위치(굴턱 마을 › 구역 › 건물)가 나옵니다. 「뒤로」 · 「닫기」 · 위쪽 마을 띠 누르기 모두 마을 그림으로 돌아갑니다.</p></section>
+
+<div class="xpick" id="pk"></div>
+
+<div class="xmain">
+ <div class="phone" id="phone"><div class="town" id="town"><span class="zt" id="zt"></span></div>
+  <section class="win" id="win">
+   <header class="win-h"><button type="button" class="win-btn"><span class="arr"></span>뒤로</button><h2 id="win-title"></h2><button type="button" class="win-btn">닫기</button></header>
+   <nav class="win-path" id="wpath"></nav>
+   <main class="panel"><div class="panel-in" id="pin"></div></main>
+  </section><span class="ex">숫자는 예시</span></div>
+ <div style="display:grid;gap:14px">
+  <section class="boxx"><h3 id="sh"></h3><ul class="tree" id="tree"></ul></section>
+  <section class="boxx"><h3>이 창의 탭</h3><div class="xpick" id="tabs2"></div><p class="note" id="why"></p></section>
+ </div>
+</div>
+
+<section class="boxx"><h3>네 기준 점검</h3><div class="xchk">
+<div><b>컨셉</b> — 맞는 점: 건물마다 하는 일이 하나로 분명하고, 미궁 안 마을에서 할 일(정비 · 짐 · 다음 길)만 담았습니다. / 걱정되는 점: 워프게이트 · 엘리베이터 값 계산은 아직 정해진 규칙이 없어 예시입니다.</div>
+<div><b>통일성</b> — 맞는 점: 모든 창이 게임 창 머리 · 다섯 키트 · 갈무리 글꼴을 그대로 써서 길드 본부 창과 한 벌입니다. / 걱정되는 점: 한 마을에 키트가 다섯 가지 다 나와, 건물을 오갈 때 창 색이 자주 바뀝니다.</div>
+<div><b>밸런스</b> — 맞는 점: 워프게이트(비쌈 · 파티째)와 화물 엘리베이터(쌈 · 짐만 · 느림)를 한 화면에서 비교하게 해 고르는 재미가 있습니다. / 걱정되는 점: 여관 · 대장간이 본부 시설과 겹치니 본부보다 비싸게 둘지 회의가 필요합니다.</div>
+<div><b>정체성</b> — 맞는 점: 「생명체는 못 탐 · 알은 됨」 같은 우리 규칙이 창 안에 그대로 보입니다. / 걱정되는 점: 상점 · 여관 · 대장간 창은 다른 게임에도 흔한 꼴이라 마을마다 다른 물건 · 손님으로 개성을 더해야 합니다.</div>
+</div></section>
+</div>
+<script>
+const SP={city:{img:'city.png',W:688,H:384,S:2,spots:{'교역 광장':[0,134,296,340,0],'모험가 협회 지부':[234,84,425,240,1],'여관':[508,162,588,250,2],'대장간':[595,160,688,254,3]}},
+ cargo:{img:'cargo.png',W:1536,H:576,S:1,spots:{'워프게이트':[10,155,410,458,0],'협회 창고':[420,159,740,454,1],'화물 엘리베이터':[746,2,1250,460,2],'성문':[1297,39,1534,460,3]}}};
+const li=(h,s,b,cls='')=>`<div class="li ${cls}"><div class="grow"><b>${h}</b>${s?`<div class="sub">${s}</div>`:''}</div>${b||''}</div>`;
+const btn=(t,c='')=>`<button type="button" class="btn sm ${c}">${t}</button>`;
+const bar=(p,c='')=>`<div class="bar ${c}"><i style="width:${p}%"></i></div>`;
+const tabs=(a,on)=>`<div class="tabs">${a.map((t,i)=>`<button type="button" class="tab${i===on?' on':''}" data-t="${i}">${t}</button>`).join('')}</div>`;
+const B={
+'교역 광장':{z:'city',kit:'A',kn:'A 나무 · 금',why:'상점 창 = A(11-28 배치: 상점 · 창고 · 가방)',tabs:['사기','팔기'],
+ tree:[['사기 탭',['골목 고르기 — 식료품 · 약방 · 화살 · 헌책방',['물건 목록 → 값 단추 → 개수 고르기 → 사기']]],['팔기 탭',['파티 가방 목록 → 팔기 · 전리품 한꺼번에 팔기']]],
+ p:[()=>`<div class="chiprow">${btn('식료품 골목','on')}${btn('약방 골목')}${btn('화살 골목')}${btn('헌책방 골목')}</div>
+ <div class="sec"><b>식료품 골목</b><span>파티 돈 <span class="gold-t">1,240G</span></span></div>
+ <div class="list">${li('도시락','배고픔 −40 · 사흘 동안 상하지 않음',btn('60G','gold'))}${li('말린 고기','배고픔 −15 · 오래 감',btn('25G','gold'))}${li('물 주머니','목마름 −30',btn('8G','gold'))}${li('동굴 버섯 수프','이 마을에서만 · 피로 −5',btn('45G','gold'))}</div>
+ <div class="sub">골목마다 파는 물건이 다르고, 날마다 조금씩 바뀝니다.</div>`,
+ ()=>`<div class="sec"><b>파티 가방</b><span>18 / 30kg</span></div><div class="list">${li('박쥐 날개 ×30','하나 4G',btn('120G 팔기','gold'))}${li('철광석 ×12','하나 15G',btn('180G 팔기','gold'))}${li('동굴 거미 알 ×2','하나 90G',btn('180G 팔기','gold'))}</div>
+ <button type="button" class="btn block red">전리품 한꺼번에 팔기 · 480G</button>`]},
+'모험가 협회 지부':{z:'city',kit:'B',kn:'B 양피지',why:'의뢰 · 서류 창 = B(11-28 배치: 퀘스트 · 서류 · 대화)',tabs:['의뢰','이야기','보고'],
+ tree:[['의뢰 탭',['이 마을 의뢰 목록 → 받기 (이 파티의 다음 원정에 붙음)']],['이야기 탭',['이야기 퀘스트 — 대화창(B)으로 이어짐']],['보고 탭',['끝낸 의뢰 → 보상 받기 (돈 · 명성)']]],
+ p:[()=>`<div class="card"><div class="h">굴턱 박쥐 퇴치 <small>협회 의뢰 · ★2</small></div><div class="sub">의뢰인: 굴턱 마을 촌장<br>마을 위 굴에서 박쥐 떼 20마리를 쫓아 주세요.</div><div class="kv"><span>보상</span><span class="gold-t">400G · 명성 3</span></div><div class="btns">${btn('받기','gold')}</div></div>
+ <div class="card"><div class="h">갱도 버섯 모아 오기 <small>협회 의뢰 · ★1</small></div><div class="sub">의뢰인: 여관 주인<br>동굴 버섯 20개.</div><div class="kv"><span>보상</span><span class="gold-t">150G</span></div><div class="btns">${btn('받기','gold')}</div></div>`,
+ ()=>`<div class="card"><div class="h">무너진 갱도의 노래 <small>이야기 · 2장</small></div><div class="sub">밤마다 갱도 밑에서 누가 노래를 부른다는데…</div><div class="btns">${btn('이야기 듣기','gold')}</div></div>`,
+ ()=>`<div class="card hl"><div class="h">굴턱 박쥐 퇴치 <small>끝남</small></div><div class="kv"><span>보상</span><span class="gold-t">400G · 명성 3</span></div><div class="btns">${btn('보상 받기','gold')}</div></div>`]},
+'여관':{z:'city',kit:'D',kn:'D 가죽',why:'여관 = D(11-28 배치: 여관 · 모험가 정보)',tabs:['쉬기'],
+ tree:[['쉬기 (탭 하나)',['파티 상태 보기 — HP · MP · 피로',['「하룻밤 묵기」 → 피로 0 · HP · MP 가득 · 하루 지남']]]],
+ p:[()=>`<div class="card"><div class="h">하룻밤 묵기</div><div class="sub">피로가 0이 되고 HP · MP가 가득 찹니다. 하루가 지납니다.</div><div class="kv"><span>4명 × 40G</span><span class="gold-t">160G</span></div><button type="button" class="btn gold block">묵기 · 160G</button></div>
+ <div class="sec"><b>파티 상태</b><span>1파티</span></div><div class="list">
+ ${['베른 · 전사|35|60|80','리라 · 마법사|70|20|65','토마 · 궁수|55|50|72','에다 · 사제|80|40|58'].map(r=>{const[n,h,m,f]=r.split('|');return `<div class="li"><div class="grow"><b>${n}</b>${bar(h,'hp')}${bar(m,'mp')}<div class="bar fat"><i style="width:${f}%"></i></div></div><span class="sub">피로 ${f}</span></div>`}).join('')}</div>`]},
+'대장간':{z:'city',kit:'E',kn:'E 쇠',why:'대장간 = E(11-28 배치: 대장간 · 제작)',tabs:['고치기','화살','조각 바꾸기'],
+ tree:[['고치기 탭',['파티 장비 내구도 목록 → 하나 고치기 · 모두 고치기']],['화살 탭',['화살 개수 → 채우기']],['조각 바꾸기 탭',['소형 조각 10개 → 주괴 1개 (11-28 결정)']]],
+ p:[()=>`<div class="sec"><b>파티 장비</b><span>내구도</span></div><div class="list">
+ ${li('강철 장검 <small class="muted">베른</small>',`${bar(42,'load')}42 / 100`,btn('84G','gold'))}${li('가죽 갑옷 <small class="muted">토마</small>',`${bar(70,'load')}70 / 100`,btn('36G','gold'))}${li('떡갈나무 지팡이 <small class="muted">리라</small>',`${bar(25,'load')}25 / 100`,btn('110G','gold'))}</div>
+ <button type="button" class="btn gold block">모두 고치기 · 230G</button>`,
+ ()=>`<div class="card"><div class="h">화살</div><div class="kv"><span>토마의 화살통</span><span>38 / 120</span></div>${bar(32,'load')}<button type="button" class="btn gold block">가득 채우기 · 82개 · 164G</button></div>`,
+ ()=>`<div class="card"><div class="h">소형 조각 → 주괴</div><div class="kv"><span>철 조각</span><span>23개</span></div><div class="sub">조각 10개를 주면 철 주괴 1개로 바꿔 줍니다.</div><button type="button" class="btn gold block">주괴 2개로 바꾸기</button></div>`]},
+'워프게이트':{z:'cargo',kit:'C',kn:'C 돌 · 룬',why:'워프게이트 = C(룬 마법 장치 — 미궁 · 마탑 쪽 키트). 건설 중이면 같은 창에 건설 단계가 나옵니다.',tabs:['이동'],
+ tree:[['이동 (탭 하나)',['행선지: 지상 · 모험가 협회 본부',['값 보기 — 기본 + 사람 + 짐 무게','「워프하기」 → 파티째 지상으로']]],['건설 중일 때 (51층부터)',['건설 단계 1 · 2 · 3 → 필요한 재료 · 돈']]],
+ p:[()=>`<div class="card"><div class="h">지상 · 모험가 협회 본부</div><div class="sub">사람 · 펫 · 말 · 짐을 파티째 바로 옮깁니다. 비싸지만 하루도 안 걸립니다.</div></div>
+ <div class="sec"><b>값</b><span>1파티</span></div><div class="list"><div class="li"><div class="grow kv"><span>기본</span><span>1,000G</span></div></div><div class="li"><div class="grow kv"><span>사람 4명 × 200G</span><span>800G</span></div></div><div class="li"><div class="grow kv"><span>짐 18kg × 10G</span><span>180G</span></div></div></div>
+ <div class="kv"><b>합계</b><b class="gold-t">1,980G</b></div><button type="button" class="btn gold block">워프하기 · 1,980G</button><div class="sub">짐이 무거우면 화물 엘리베이터로 먼저 올려 보내면 쌉니다.</div>`]},
+'협회 창고':{z:'cargo',kit:'A',kn:'A 나무 · 금',why:'창고 = A(11-28 배치: 창고 · 가방)',tabs:['맡기기','찾기'],
+ tree:[['맡기기 탭',['파티 가방 목록 → 맡기기 (창고 칸에 들어감)']],['찾기 탭',['창고 칸 → 꺼내기 (가방 무게 안에서)']]],
+ p:[()=>`<div class="sec"><b>파티 가방</b><span>18 / 30kg</span></div><div class="list">${li('철광석 ×12','24kg 중 9kg',btn('맡기기','gold'))}${li('박쥐 날개 ×30','3kg',btn('맡기기','gold'))}${li('동굴 거미 알 ×2','깨지기 쉬움',btn('맡기기','gold'))}</div>
+ <div class="sec"><b>창고 칸</b><span>9 / 36</span></div><div class="slots">${Array.from({length:36},(_,i)=>`<i>${i<9?[12,30,2,5,1,8,3,20,1][i]:''}</i>`).join('')}</div>`,
+ ()=>`<div class="sec"><b>창고 칸</b><span>9 / 36</span></div><div class="list">${li('철 주괴 ×5','20kg',btn('꺼내기','gold'))}${li('도시락 ×8','4kg',btn('꺼내기','gold'))}</div>`]},
+'화물 엘리베이터':{z:'cargo',kit:'E',kn:'E 쇠',why:'화물 엘리베이터 = E(쇠 · 기계 장치). 건설 중이면 같은 창에 건설 단계가 나옵니다.',tabs:['올려 보내기','받은 짐'],
+ tree:[['올려 보내기 탭',['보낼 곳: 지상 · 길드 창고',['실을 짐 고르기 (가방 · 협회 창고에서)','실은 무게 / 한도 → 「올려 보내기」','생명체는 못 탐 — 알은 됨']]],['받은 짐 탭',['지상에서 내려온 짐 (식량 · 화살 등) → 받기']]],
+ p:[()=>`<div class="card"><div class="h">보낼 곳: 지상 · 길드 창고</div><div class="sub red-t">생명체는 탈 수 없어요 — 사람 · 말 · 펫 ✕ / 알은 됩니다.</div></div>
+ <div class="sec"><b>실을 짐</b><span>가방 · 협회 창고</span></div><div class="list">${li('철광석 ×12','24kg',btn('실음','on'))}${li('철 주괴 ×5','20kg · 협회 창고',btn('실음','on'))}${li('동굴 거미 알 ×2','알 — 실을 수 있음',btn('싣기'))}</div>
+ <div class="kv"><span>실은 무게</span><span>44 / 200kg</span></div>${bar(22,'load big')}
+ <div class="kv"><span>다음 출발</span><span>2시간 뒤 · 지상까지 반나절</span></div><button type="button" class="btn gold block">올려 보내기 · 120G</button>`,
+ ()=>`<div class="list">${li('도시락 ×20','길드에서 보냄',btn('받기','gold'))}${li('화살 ×200','길드에서 보냄',btn('받기','gold'))}</div>`]},
+'성문':{z:'cargo',kit:'D',kn:'D 가죽',why:'성문 = D(원정 · 파티 쪽 키트). 원정 창의 「아래로 나아가기」와 같은 일을 마을에서 바로 합니다.',tabs:['다음 길'],
+ tree:[['다음 길 (탭 하나)',['다음 층 정보 — 이름 · 권장 레벨',['출발 전 점검 — 피로 · 식량 · 화살 · 가방 · 부상','「아래로 나아가기」 / 「위로 돌아가기」']]]],
+ p:[()=>`<div class="card"><div class="h">개미굴 3-1 <small>권장 Lv 18</small></div><div class="sub">굴턱 마을 아래로 이어지는 개미굴 깊은 길.</div></div>
+ <div class="sec"><b>출발 전 점검</b><span>1파티</span></div><div class="list">${li('<span class="ok-t">✓</span> 피로','모두 80 아래')}${li('<span class="ok-t">✓</span> 식량','4일분')}${li('<span class="warn">!</span> 화살','38개 — 대장간에서 채우세요')}${li('<span class="ok-t">✓</span> 가방','18 / 30kg')}${li('<span class="ok-t">✓</span> 부상','없음')}</div>
+ <button type="button" class="btn gold block">아래로 나아가기</button><button type="button" class="btn block">위로 돌아가기</button>`]}
+};
+const names=Object.keys(B);let cur=names[0],tab=0;
+const pk=document.getElementById('pk');
+pk.innerHTML='<b>도시 구역</b>'+names.filter(n=>B[n].z==='city').map(n=>`<button data-n="${n}">${n}</button>`).join('')+'<b style="margin-left:10px">화물 구역</b>'+names.filter(n=>B[n].z==='cargo').map(n=>`<button data-n="${n}">${n}</button>`).join('');
+pk.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.n;tab=0;draw()});
+function town(){const b=B[cur],z=SP[b.z],[x0,y0,x1,y1,i]=z.spots[cur];const el=document.getElementById('town');
+ const s=Math.max(170/Math.min(z.H,(y1-y0)+40),360/Math.min(z.W,(x1-x0)+40));
+ const cx=(x0+x1)/2*s,cy=(y0+y1)/2*s;let ox=Math.min(0,Math.max(360-z.W*s,180-cx)),oy=Math.min(0,Math.max(170-z.H*s,85-cy));
+ el.style.backgroundImage=`url(ra_${b.z}${i}.png),url(${z.img})`;el.style.backgroundSize=`${z.W*s}px ${z.H*s}px`;el.style.backgroundPosition=`${ox}px ${oy}px`;
+ document.getElementById('zt').textContent=b.z==='city'?'도시 구역':'화물 구역';}
+function draw(){const b=B[cur];pk.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.n===cur));town();
+ const w=document.getElementById('win');w.dataset.kit=b.kit;document.getElementById('win-title').textContent=cur;
+ document.getElementById('wpath').innerHTML=`<span>굴턱 마을</span><span>${b.z==='city'?'도시 구역':'화물 구역'}</span><span>${cur}</span>`;
+ document.getElementById('pin').innerHTML=(b.tabs.length>1?tabs(b.tabs,tab):'')+b.p[tab]();
+ document.querySelectorAll('#pin .tabs .tab').forEach(t=>t.onclick=()=>{tab=+t.dataset.t;draw()});
+ document.getElementById('sh').innerHTML=`${cur} 창의 구조 <span class="kitt">${b.kn}</span>`;
+ document.getElementById('tree').innerHTML=b.tree.map(([h,sub])=>`<li><b>${h}</b></li>`+sub.map(x=>Array.isArray(x)?x.map(y=>`<li class="lv3">${y}</li>`).join(''):`<li class="lv2">${x}</li>`).join('')).join('');
+ const t2=document.getElementById('tabs2');t2.innerHTML=b.tabs.map((t,i)=>`<button class="${i===tab?'on':''}" data-t="${i}">${t}</button>`).join('');
+ t2.querySelectorAll('button').forEach(x=>x.onclick=()=>{tab=+x.dataset.t;draw()});
+ document.getElementById('why').textContent='키트: '+b.why;}
+const h=decodeURIComponent(location.hash.slice(1));if(B[h])cur=h;draw();
+</script></body></html>
