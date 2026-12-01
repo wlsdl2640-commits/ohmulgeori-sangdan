@@ -55,7 +55,7 @@ ul{margin:0;padding-left:22px;display:grid;gap:4px}
 <p class="sub">「머무르기」를 고르면 탭 대신 실제 마을 그림이 열립니다. 누를 수 있는 건물은 눈에 띄게 표시하고, 아래에 붉은 리본으로 이름을 답니다. 왼쪽 위 단추로 도시 구역 · 화물 구역을 오가고, 건물을 누르면 할 일이 뜹니다. 그림은 도시 구역 MZ3 · 화물 구역은 방금 확정하신 넓은 그림(게이트 · 협회 창고 · 둥근 화물 엘리베이터 · 성벽)입니다.</p></header>
 
 <div class="q"><div class="tag">표시 방법 고르기</div>
-<div class="opts" id="mode"><button data-m="A" class="on">A 금빛 테두리</button><button data-m="B">B 주변 어둡게</button><button data-m="C">C 진한 외곽선 + 깜빡임</button></div>
+<div class="opts" id="mode"><button data-m="A" class="on">A 테두리 (선택 전 흰색 · 선택 시 금빛)</button><button data-m="B">B 주변 어둡게</button><button data-m="C">C 진한 외곽선 + 깜빡임</button></div>
 <div class="tag" style="margin-top:4px">이름표 고르기</div>
 <div class="opts" id="plate"><button data-p="G1">G1 창 제목 리본</button><button data-p="G2" class="on">G2 메뉴판 리본 (확정)</button><button data-p="G3">G3 양피지 틀</button><button data-p="G4">G4 나무 단추 틀</button><button data-p="G5">G5 메뉴판 명패</button></div>
 <p class="sub" style="font-size:13.5px">다섯 가지 모두 게임 안에 이미 있는 그림 · 글꼴(갈무리) · 글자색을 그대로 썼습니다 — G1 창 머리 제목 · G2 메뉴판 제목 · G3 이야기 창 · 영웅 창 양피지 · G4 창 단추 · G5 메뉴판 칸.</p>
@@ -66,7 +66,7 @@ ul{margin:0;padding-left:22px;display:grid;gap:4px}
 </div>
 
 <div class="box"><h3>세 방법</h3>
-<ul><li><b>A 금빛 테두리</b>: 건물 모양을 따라 금빛 도트 선을 두릅니다. 누른 건물은 살짝 밝아집니다.</li>
+<ul><li><b>A 테두리</b>: 건물 모양을 따라 회색빛 흰 도트 선을 두르고, 누른 건물만 금빛 선으로 바뀌며 살짝 밝아집니다.</li>
 <li><b>B 주변 어둡게</b>: 누를 수 없는 곳을 어둡게 깔아 건물만 떠오릅니다. 가장 한눈에 들어오지만 마을 분위기는 덜 보입니다.</li>
 <li><b>C 진한 외곽선 + 깜빡임</b>: 건물 모양을 따라 검은 굵은 선을 두르고 천천히 깜빡입니다. 「눌러 보세요」 느낌이 가장 강합니다.</li></ul>
 <p class="sub">테두리는 건물 모양(지붕 · 벽 · 탑)을 따라갑니다. 화물 구역은 건물을 한 채씩 따로 붙여 만든 그림이라 테두리가 건물 모양과 한 칸도 어긋나지 않고, 도시 구역은 건물이 빽빽해 손으로 윤곽을 짚었습니다. 게임에 넣을 때 윤곽을 한 칸 단위로 다듬겠습니다.</p></div>
@@ -82,7 +82,7 @@ const Z={
 const cv=document.getElementById('cv'),g=cv.getContext('2d'),scene=document.getElementById('scene'),pop=document.getElementById('pop'),cap=document.getElementById('cap');
 let zone=location.hash.startsWith('#cargo')?'cargo':'city',mode='A',sel=-1,imgs={},t0=performance.now();
 const L=(u)=>{const i=new Image();i.src=u;return i};
-for(const k in Z){const i=new Image();i.src=Z[k].src;i.onload=()=>{imgs[k]=i;if(k===zone)build()};Z[k].spots.forEach((s,j)=>{s.ra=L('ra_'+k+j+'.png');s.rc=L('rc_'+k+j+'.png');s.cut=L('cut_'+k+j+'.png')});}
+for(const k in Z){const i=new Image();i.src=Z[k].src;i.onload=()=>{imgs[k]=i;if(k===zone)build()};Z[k].spots.forEach((s,j)=>{s.ra=L('ra_'+k+j+'.png');s.rw=L('rw_'+k+j+'.png');s.rc=L('rc_'+k+j+'.png');s.cut=L('cut_'+k+j+'.png')});}
 const NP={NR1:{w:210,h:35,sl:48,ink:0,ty:.5},NR2:{w:220,h:68,fix:1,ink:0,ty:.3},NS1:{w:206,h:80,sl:54,ink:1,ty:.5},NS2:{w:224,h:80,sl:46,ink:1,ty:.5}};
 const GP=['G1','G2','G3','G4','G5'];let plate=(GP.includes(location.hash.split('&')[1])?location.hash.split('&')[1]:'G2');
 function plateOn(r){r.className='rib';r.removeAttribute('style');if(GP.includes(plate)){r.classList.add('gp',plate);return}const p=NP[plate];
@@ -109,7 +109,7 @@ function frame(t){
   const sp=Z[zone].spots,ph=(Math.sin((t-t0)/400)+1)/2;
   if(mode==='B'){g.fillStyle='rgba(10,6,3,.6)';g.fillRect(0,0,W,H);sp.forEach(s=>g.drawImage(s.cut,0,0,W,H));}
   sp.forEach((s,i)=>{const on=i===sel;
-   if(mode==='A'||mode==='B'){g.globalAlpha=on?1:(mode==='A'?.85:.0);if(g.globalAlpha>0)g.drawImage(s.ra,0,0,W,H);g.globalAlpha=1;
+   if(mode==='A'||mode==='B'){if(on)g.drawImage(s.ra,0,0,W,H);else if(mode==='A'){g.globalAlpha=.9;g.drawImage(s.rw,0,0,W,H);g.globalAlpha=1;}
     if(on){g.globalAlpha=.18;g.globalCompositeOperation='lighter';g.drawImage(s.cut,0,0,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=1;}}
    if(mode==='C'){g.globalAlpha=on?1:.3+.7*ph;g.drawImage(s.rc,0,0,W,H);g.globalAlpha=1;
     g.globalAlpha=(on?.2:.12*ph);g.globalCompositeOperation='lighter';g.drawImage(s.cut,0,0,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=1;}

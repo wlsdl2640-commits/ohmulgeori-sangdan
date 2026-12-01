@@ -249,3 +249,89 @@ description
 [오후 5:37:01] 받음 BG2
 [오후 5:37:01] 받음 WL2
 [오후 5:37:01] 끝 — 7 / 7
+[오후 9:17:33] 보냄 WN2 3aca3ff4-195c-4ae4-b7bd-d6ca3cbb4412
+[오후 9:17:33] 보냄 WN1 db12b073-4dce-4d63-a89b-3d7c9d78e54d
+[오후 9:17:33] 보냄 WN3 8becc006-5c2e-4a0e-a466-ecefadbd8ca9
+[오후 9:18:52] 받음 WN2
+[오후 9:20:04] 받음 WN1
+[오후 9:21:47] 받음 WN3
+[오후 9:21:47] 끝 — 3 / 3
+[오후 10:17:10] 보냄 EZ1 6a5e43f6-5abc-4edf-9c3c-86c51674ac04
+[오후 10:17:10] 보냄 EZ2 b8366352-e7d4-45d6-91b1-3270d9e6876a
+[오후 10:17:10] 보냄 EZ3 71e90db7-36fe-4d81-bda5-2219911f8c7c
+[오후 10:17:10] 보냄 EZ4 4a4d1e99-b99a-48df-845a-aaf42b2639b9
+[오후 10:19:24] 받음 EZ4
+[오후 10:19:34] 받음 EZ3
+[오후 10:19:45] 받음 EZ1
+[오후 10:20:05] 받음 EZ2
+[오후 10:20:05] 끝 — 4 / 4
+[오후 10:36:38] !! EZ2F2 실패 1: 작업 번호 없음: error: Pro Flash inpaint does not support 352x480. Custom size (Beta) requires width and height between 32 and 256 pixels.
+[오후 10:36:38] !! EZ2F3 실패 1: 작업 번호 없음: error: Pro Flash inpaint does not support 352x480. Custom size (Beta) requires width and height between 32 and 256 pixels.
+[오후 10:36:38] !! EZ2F1 실패 1: 작업 번호 없음: error: Pro Flash inpaint does not support 352x480. Custom size (Beta) requires width and height between 32 and 256 pixels.
+[오후 10:36:45] !! EZ2F2 실패 2: 작업 번호 없음: error: Pro Flash inpaint does not support 352x480. Custom size (Beta) requires width and height between 32 and 256 pixels.
+[오후 10:36:46] !! EZ2F3 실패 2: 작업 번호 없음: error: Pro Flash inpaint does not support 352x480. Custom size (Beta) requires width and height between 32 and 256 pixels.
+[오후 10:36:46] !! EZ2F1 실패 2: 작업 번호 없음: error: Pro Flash inpaint does not support 352x480. Custom size (Beta) requires width and height between 32 and 256 pixels.
+[오후 10:36:52] !! EZ2F2 실패 3: 작업 번호 없음: error: Pro Flash inpaint does not support 352x480. Custom size (Beta) requires width and height between 32 and 256 pixels.
+[오후 10:36:52] !! EZ2F1 실패 3: 작업 번호 없음: error: Pro Flash inpaint does not support 352x480. Custom size (Beta) requires width and height between 32 and 256 pixels.
+[오후 10:36:52] !! EZ2F3 실패 3: 작업 번호 없음: error: Pro Flash inpaint does not support 352x480. Custom size (Beta) requires width and height between 32 and 256 pixels.
+[오후 10:36:58] 끝 — 0 / 3
+[오후 10:37:07] 보냄 EZ2F1 b768f203-25f3-4934-bef3-986db7a8187d
+[오후 10:37:07] 보냄 EZ2F3 942c345a-6f97-470d-aa64-7a94a5ae21f2
+[오후 10:37:07] 보냄 EZ2F2 740b44b4-3a40-480d-82cb-90943ae8365b
+[오후 10:37:30] 받음 EZ2F3
+[오후 10:37:30] 받음 EZ2F2
+[오후 10:37:30] 받음 EZ2F1
+[오후 10:37:30] 끝 — 3 / 3
+[오후 11:27:05] !! EB1 실패 1: 작업 번호 없음: error: 448x608 is too large for this aspect ratio (max 448x600). use a smaller size or a different shape.
+[오후 11:27:05] !! EB3 실패 1: 작업 번호 없음: error: 448x608 is too large for this aspect ratio (max 448x600). use a smaller size or a different shape.
+[오후 11:27:05] !! EB2 실패 1: 작업 번호 없음: error: 448x608 is too large for this aspect ratio (max 448x600). use a smaller size or a different shape.
+[오후 11:27:12] !! EB1 실패 2: 작업 번호 없음: error: 448x608 is too large for this aspect ratio (max 448x600). use a smaller size or a different shape.
+[오후 11:27:12] !! EB3 실패 2: 작업 번호 없음: error: 448x608 is too large for this aspect ratio (max 448x600). use a smaller size or a different shape.
+[오후 11:27:12] !! EB2 실패 2: 작업 번호 없음: error: 448x608 is too large for this aspect ratio (max 448x600). use a smaller size or a different shape.
+[오후 11:27:19] !! EB1 실패 3: 작업 번호 없음: error: 448x608 is too large for this aspect ratio (max 448x600). use a smaller size or a different shape.
+[오후 11:27:19] !! EB3 실패 3: 작업 번호 없음: error: 448x608 is too large for this aspect ratio (max 448x600). use a smaller size or a different shape.
+[오후 11:27:19] !! EB2 실패 3: 작업 번호 없음: error: 448x608 is too large for this aspect ratio (max 448x600). use a smaller size or a different shape.
+[오후 11:27:24] 끝 — 0 / 3
+[오후 11:27:30] 보냄 EB1 369a8702-4c7c-4c74-87d4-265605b9f6a1
+[오후 11:27:30] 보냄 EB3 3bd45d23-fe7a-419c-a4c1-5cc414497970
+[오후 11:27:30] 보냄 EB2 8aa45710-a47c-4f2a-83ec-13eac6174be6
+[오후 11:30:18] 받음 EB1
+[오후 11:31:25] 받음 EB3
+[오후 11:33:49] 받음 EB2
+[오후 11:33:49] 끝 — 3 / 3
+[오전 12:14:46] 보냄 ER1 ab9bc2e4-ee82-463d-bc8a-faf339eff38c
+[오전 12:14:46] 보냄 ER2 1cb9e23f-bbc0-4e71-87db-c2f59745f3c8
+[오전 12:14:46] 보냄 ER4 28ec85f2-2738-4677-83ea-5078fb219c89
+[오전 12:14:46] 보냄 ER3 134e44d9-96b2-4f54-adb9-c367684437e6
+[오전 12:17:34] 받음 ER2
+[오전 12:17:34] 받음 ER4
+[오전 12:18:49] 받음 ER1
+[오전 12:19:09] 받음 ER3
+[오전 12:19:09] 끝 — 4 / 4
+[오전 12:25:40] 보냄 CG1x c747eee8-67c0-42e5-b077-dda9985c5d63
+[오전 12:25:40] 보냄 CG2x b0678e41-14fd-4fd3-960a-d9e620131c73
+[오전 12:25:40] 보냄 CG4x f4cb1f0a-7d48-4f88-8d0d-6166f9b7f711
+[오전 12:25:41] 보냄 CG3x 06d5bbbc-adf5-444b-bf53-7b8461ea3f82
+[오전 12:26:48] 받음 CG2x
+[오전 12:26:48] 받음 CG3x
+[오전 12:26:48] 받음 CG4x
+[오전 12:26:48] 받음 CG1x
+[오전 12:26:48] 끝 — 4 / 4
+[오전 12:35:54] 보냄 CS2 78b47de6-6c2d-4b7c-a1b0-a0d61488371c
+[오전 12:35:54] 보냄 CS1 b2e616a8-2ff6-4301-9747-6fee4e1bcd90
+[오전 12:35:54] 보냄 CS4 e4995721-5608-4acc-be99-139fde07c62e
+[오전 12:35:54] 보냄 CS3 46aac6cc-82b1-49c2-b7e2-ad6bc17994d3
+[오전 12:36:50] 받음 CS3
+[오전 12:37:12] 받음 CS4
+[오전 12:37:24] 받음 CS1
+[오전 12:37:34] 받음 CS2
+[오전 12:37:34] 끝 — 4 / 4
+[오전 11:28:44] 보냄 NS2 a24a4591-f595-4c08-9252-4f4fd482a6ef
+[오전 11:28:44] 보냄 NR2 20236af7-13bd-4e68-bb50-24f2c59fcee5
+[오전 11:28:44] 보냄 NS1 bc258b6e-9767-4b7c-aa8e-ee5bdf8147a7
+[오전 11:28:44] 보냄 NR1 3a1eb11e-101b-4506-a21b-57afa6a8c638
+[오전 11:29:41] 받음 NS1
+[오전 11:29:41] 받음 NS2
+[오전 11:29:41] 받음 NR2
+[오전 11:29:41] 받음 NR1
+[오전 11:29:41] 끝 — 4 / 4
