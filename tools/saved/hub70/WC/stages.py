@@ -58,10 +58,12 @@ def pillar_stub(out, top_y, src0, steps):
         a[:d, x0:x1, 3] = 0
     st = Image.fromarray(a); st = outline_top(st, (0, 0, st.width, st.height))
     out.alpha_composite(st, (C - pil.width // 2, top_y))
-def pillar_full(out, cut=None, ext_src=None):
+def pillar_full(out, cut=None, band=None):
     if cut is None: out.alpha_composite(pil, (C - pil.width // 2, 0)); return
     out.alpha_composite(pil.crop((0, 0, pil.width, cut)), (C - pil.width // 2, 0))
-    h = 492 - cut; out.alpha_composite(pil.crop((0, ext_src, pil.width, ext_src + h)), (C - pil.width // 2, cut))
+    a, b = band; y = cut
+    while y < 492:
+        h = min(b - a, 492 - y); out.alpha_composite(pil.crop((0, a, pil.width, a + h)), (C - pil.width // 2, y)); y += h
 def rope(out, x, y0, y1):
     a = np.array(out)
     for y in range(max(0, y0), min(H, y1)):
@@ -88,6 +90,14 @@ def deck_for(kind):
     elif kind == 'nowagon':  # 3단계: 가운데 칸 아래쪽은 CS3 칸 바닥이 보이게(마차 바퀴 없음)
         a = np.array(d); a[0:13, 154:294, 3] = 0; d = Image.fromarray(a)
     return d
+def unlit(im):
+    # 마나가 아직 안 흐름: 푸른 칸(파랑이 빨강보다 25 넘게 큼)을 같은 밝기의 차가운 회색으로 — 빈 유리관 · 빈 통 · 꺼진 유리
+    a = np.array(im).astype(int); rgb = a[:, :, :3]
+    m = (a[:, :, 3] > 0) & (rgb[:, :, 2] > rgb[:, :, 0] + 25)
+    L = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
+    g = np.clip(30 + 0.55 * L, 0, 255)
+    for i, d in enumerate((-2, 0, 8)): a[:, :, i] = np.where(m, np.clip(g + d, 0, 255), a[:, :, i])
+    return Image.fromarray(a.astype('uint8'))
 def stage(n):
     out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     S = SPEC[n]
@@ -111,6 +121,7 @@ def stage(n):
     for f in S.get('front_back', []): f(out)
     out.alpha_composite(deck_for(S.get('deck')), (C - 224, FLOOR - 8))
     for f in S.get('front', []): f(out)
+    if S.get('unlit'): out = unlit(out)
     return out
 
 # ── 단계 정의 ─────────────────────────────────────────────
@@ -141,11 +152,11 @@ def s3_front(out):
     put_bottom(out, crates, 160, 512); put_bottom(out, crates2, 352, 512)
 SPEC = {
   1: dict(top={135: None, -135: None, 90: 374, -90: 424, 45: 424, -45: 374, 0: None},
-          pillar=lambda o: pillar_stub(o, 340, 200, [10, 0, 18, 6, 26, 12, 0, 20, 8]), deck='bare',
+          pillar=lambda o: pillar_stub(o, 340, 200, [10, 0, 18, 6, 26, 12, 0, 20, 8]), deck='bare', unlit=True,
           mid=[lambda o: put_bottom(o, KSa, C, 500)],
           front=[s1_front]),
   2: dict(top={135: 0, -135: 0, 90: 249, -90: 174, 45: 0, -45: 0, 0: 0},
-          pillar=lambda o: pillar_full(o, 380, 268), deck='bare',
+          pillar=lambda o: pillar_full(o, 311, (281, 311)), deck='bare', unlit=True,
           mid=[s2_mid],
           front=[lambda o: (put_bottom(o, M3, 78, 510), put_bottom(o, M3b, 450, 510), put_bottom(o, M1b, 300, 514))]),
   3: dict(top={}, cage={-135: 190, 90: 250, -45: 300, 45: 200}, center=True, deck='nowagon',

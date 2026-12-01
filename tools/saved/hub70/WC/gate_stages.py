@@ -96,6 +96,14 @@ def rings(out, cx, cy, rs, col=(39, 164, 234, 255)):
     d = ImageDraw.Draw(out)
     for r in rs: d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=col, width=2)
 
+def unlit(im):
+    # 마나가 아직 안 흐름: 푸른 칸(파랑이 빨강보다 25 넘게 큼)을 같은 밝기의 차가운 회색으로 — 빈 유리관 · 빈 통 · 꺼진 유리
+    a = np.array(im).astype(int); rgb = a[:, :, :3]
+    m = (a[:, :, 3] > 0) & (rgb[:, :, 2] > rgb[:, :, 0] + 25)
+    L = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
+    g = np.clip(30 + 0.55 * L, 0, 255)
+    for i, d in enumerate((-2, 0, 8)): a[:, :, i] = np.where(m, np.clip(g + d, 0, 255), a[:, :, i])
+    return Image.fromarray(a.astype('uint8'))
 def stage2():
     out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     put_bottom(out, piece('KSa/00.png'), 200, 300)          # 아치 뒤 비계
@@ -107,7 +115,7 @@ def stage2():
     cut = TOP & (a[:, :, 3] > 0); a[cut, 3] = 0; a = outline_cut(a, cut); a = empty_cans(a)
     out.alpha_composite(Image.fromarray(a))
     cy = 112; rope(out, 199, 0, cy + 6); out.alpha_composite(crown, (200 - crown.width // 2, cy))   # 줄로 올리는 아치 머리(왕관)
-    return out
+    return unlit(out)
 def stage3():
     out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     put_bottom(out, piece('KSb/00.png'), 318, 300)          # 오른쪽 뒤에 남은 비계
@@ -116,6 +124,6 @@ def stage3():
     put_bottom(out, puff_blue('08'), 44, 172); put_bottom(out, puff_blue('09'), 356, 168)
     return out
 if __name__ == '__main__':
-    os.makedirs('GS4', exist_ok=True); Image.open('GS1/cut.png').save('GS4/00.png')
+    os.makedirs('GS4', exist_ok=True); unlit(Image.open('GS1/cut.png').convert('RGBA')).save('GS4/00.png')   # 1단계도 마나 없음
     for key, f in (('GS5', stage2), ('GS6', stage3)):
         im = f(); os.makedirs(key, exist_ok=True); im.save(f'{key}/00.png'); print(key, im.getbbox())
