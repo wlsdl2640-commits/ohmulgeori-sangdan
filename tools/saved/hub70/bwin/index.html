@@ -85,17 +85,17 @@ h1{margin:0;font-family:'Galmuri14',sans-serif;font-size:24px;line-height:1.3}
 .phone .ex{position:absolute;right:8px;bottom:8px;z-index:40;font-size:12px;background:rgba(10,8,6,.75);color:#ffe08a;border:2px solid #000;padding:1px 6px}
 </style></head>
 <body><div class="xwrap">
-<header style="display:grid;gap:6px"><div class="tagx">시안 3-3 · 건물을 누르면 열리는 창 — 창 머리 새 디자인</div>
+<header style="display:grid;gap:6px"><div class="tagx">시안 3-3 · 건물을 누르면 열리는 창 — 창 머리 · 마법공학 창틀</div>
 <h1>마을 건물 창과 창의 구조</h1>
-<p class="lead">건물을 누르면 금빛 테두리로 바뀌고, 아래에서 게임 창이 올라옵니다. 창 틀은 게임에 이미 있는 다섯 키트(A 나무 · 금 / B 양피지 / C 돌 · 룬 / D 가죽 / E 쇠)를 11-28 배치 규칙대로 썼고, 워프게이트 · 화물 엘리베이터는 새 키트 F 마법공학 증기기관입니다. 창 안의 숫자는 모두 예시이고, 값은 밸런스 회의에서 정합니다.</p></header>
+<p class="lead">건물을 누르면 금빛 테두리로 바뀌고, 아래에서 게임 창이 올라옵니다. 창 틀은 게임에 이미 있는 다섯 키트(A 나무 · 금 / B 양피지 / C 돌 · 룬 / D 가죽 / E 쇠)를 11-28 배치 규칙대로 썼고, 화물 엘리베이터는 새 키트 F1 마법공학 증기기관입니다(워프게이트는 F1 · F2 고르는 중). 창 머리 벽돌은 지하미궁 안이 5번 검푸른 돌, 지상이 4번 회색 큰 돌입니다. 창 안의 숫자는 모두 예시이고, 값은 밸런스 회의에서 정합니다.</p></header>
 
 <section class="boxx"><h3>모든 건물 창의 공통 구조</h3>
 <div class="flow"><span>마을 그림</span><i>→</i><span>건물 누르기 (흰 테두리 → 금빛)</span><i>→</i><span>창이 아래에서 올라옴 (위쪽에 마을 띠가 남음)</span><i>→</i><span>탭 고르기</span><i>→</i><span>목록에서 하나 고르기</span><i>→</i><span>확인 단추</span></div>
 <p class="note">창 머리는 게임 창과 같습니다: 왼쪽 「뒤로」 · 가운데 건물 이름 · 오른쪽 「닫기」. 그 아래 회색 줄에 지금 위치(굴턱 마을 › 구역 › 건물)가 나옵니다. 「뒤로」 · 「닫기」 · 위쪽 마을 띠 누르기 모두 마을 그림으로 돌아갑니다.</p></section>
 
 <div class="xpick" id="pk"></div>
-<div class="xpick" id="fkr"><b>마법공학 창틀</b><button data-f="F1" class="on">F1 쇠 파이프 · 마나 관</button><button data-f="F2">F2 놋쇠 보일러 · 마나 탱크</button></div>
-<div class="xpick" id="wk"><b>창 머리 벽돌</b><button data-w="A0" class="on">1 흙빛 성벽</button><button data-w="A8">2 잔돌 성벽</button><button data-w="A3">3 거친 돌 성벽</button><button data-w="A5">4 회색 큰 돌</button><button data-w="B5">5 검푸른 돌</button></div>
+<div class="xpick" id="fkr"><b>워프게이트 창틀 (고르는 중)</b><button data-f="F2" class="on">F2 놋쇠 보일러 · 마나 탱크 (추천)</button><button data-f="F1">F1 쇠 파이프 · 마나 관</button></div>
+<div class="xpick" id="wk"><b>창 머리 벽돌 (확정)</b><button data-w="B5" class="on">지하미궁 안 — 5 검푸른 돌 (굴턱 마을)</button><button data-w="A5">지상 — 4 회색 큰 돌 (미리 보기)</button></div>
 
 <div class="xmain">
  <div class="phone" id="phone"><div class="town" id="town"><span class="zt" id="zt"></span></div>
@@ -152,7 +152,7 @@ const B={
  <button type="button" class="btn gold block">모두 고치기 · 230G</button>`,
  ()=>`<div class="card"><div class="h">화살</div><div class="kv"><span>토마의 화살통</span><span>38 / 120</span></div>${bar(32,'load')}<button type="button" class="btn gold block">가득 채우기 · 82개 · 164G</button></div>`,
  ()=>`<div class="card"><div class="h">소형 조각 → 주괴</div><div class="kv"><span>철 조각</span><span>23개</span></div><div class="sub">조각 10개를 주면 철 주괴 1개로 바꿔 줍니다.</div><button type="button" class="btn gold block">주괴 2개로 바꾸기</button></div>`]},
-'워프게이트':{z:'cargo',kit:'F',kn:'F 마법공학 증기기관',why:'워프게이트 = 새 F 마법공학 증기기관(마나 관 · 마나 탱크 · 쇠 파이프). 건설 중이면 같은 창에 건설 단계가 나옵니다.',tabs:['이동'],
+'워프게이트':{z:'cargo',kit:'F',kn:'F 마법공학 증기기관 (F1 · F2 고르는 중)',why:'워프게이트 = 새 F 마법공학 증기기관 — 위 「워프게이트 창틀」 줄에서 F1 · F2를 바꿔 보실 수 있습니다. 건설 중이면 같은 창에 건설 단계가 나옵니다.',tabs:['이동'],
  tree:[['이동 (탭 하나)',['행선지: 지상 · 모험가 협회 본부',['값 보기 — 기본 + 사람 + 짐 무게','「워프하기」 → 파티째 지상으로']]],['건설 중일 때 (51층부터)',['건설 단계 1 · 2 · 3 → 필요한 재료 · 돈']]],
  p:[()=>`<div class="card"><div class="h">지상 · 모험가 협회 본부</div><div class="sub">사람 · 펫 · 말 · 짐을 파티째 바로 옮깁니다. 비싸지만 하루도 안 걸립니다.</div></div>
  <div class="sec"><b>값</b><span>1파티</span></div><div class="list"><div class="li"><div class="grow kv"><span>기본</span><span>1,000G</span></div></div><div class="li"><div class="grow kv"><span>사람 4명 × 200G</span><span>800G</span></div></div><div class="li"><div class="grow kv"><span>짐 18kg × 10G</span><span>180G</span></div></div></div>
@@ -162,7 +162,7 @@ const B={
  p:[()=>`<div class="sec"><b>파티 가방</b><span>18 / 30kg</span></div><div class="list">${li('철광석 ×12','24kg 중 9kg',btn('맡기기','gold'))}${li('박쥐 날개 ×30','3kg',btn('맡기기','gold'))}${li('동굴 거미 알 ×2','깨지기 쉬움',btn('맡기기','gold'))}</div>
  <div class="sec"><b>창고 칸</b><span>9 / 36</span></div><div class="slots">${Array.from({length:36},(_,i)=>`<i>${i<9?[12,30,2,5,1,8,3,20,1][i]:''}</i>`).join('')}</div>`,
  ()=>`<div class="sec"><b>창고 칸</b><span>9 / 36</span></div><div class="list">${li('철 주괴 ×5','20kg',btn('꺼내기','gold'))}${li('도시락 ×8','4kg',btn('꺼내기','gold'))}</div>`]},
-'화물 엘리베이터':{z:'cargo',kit:'F',kn:'F 마법공학 증기기관',why:'화물 엘리베이터 = 새 F 마법공학 증기기관(마나 관 · 마나 탱크 · 쇠 파이프). 건설 중이면 같은 창에 건설 단계가 나옵니다.',tabs:['올려 보내기','받은 짐'],
+'화물 엘리베이터':{z:'cargo',kit:'F1',kn:'F1 쇠 파이프 · 마나 관 (확정)',why:'화물 엘리베이터 = F1 마법공학 증기기관(쇠 파이프 · 마나 관) — 12-01 확정. 건설 중이면 같은 창에 건설 단계가 나옵니다.',tabs:['올려 보내기','받은 짐'],
  tree:[['올려 보내기 탭',['보낼 곳: 지상 · 길드 창고',['실을 짐 고르기 (가방 · 협회 창고에서)','실은 무게 / 한도 → 「올려 보내기」','생명체는 못 탐 — 알은 됨']]],['받은 짐 탭',['지상에서 내려온 짐 (식량 · 화살 등) → 받기']]],
  p:[()=>`<div class="card"><div class="h">보낼 곳: 지상 · 길드 창고</div><div class="sub red-t">생명체는 탈 수 없어요 — 사람 · 말 · 펫 ✕ / 알은 됩니다.</div></div>
  <div class="sec"><b>실을 짐</b><span>가방 · 협회 창고</span></div><div class="list">${li('철광석 ×12','24kg',btn('실음','on'))}${li('철 주괴 ×5','20kg · 협회 창고',btn('실음','on'))}${li('동굴 거미 알 ×2','알 — 실을 수 있음',btn('싣기'))}</div>
@@ -194,9 +194,9 @@ function draw(){const b=B[cur];pk.querySelectorAll('button').forEach(x=>x.classL
  const t2=document.getElementById('tabs2');t2.innerHTML=b.tabs.map((t,i)=>`<button class="${i===tab?'on':''}" data-t="${i}">${t}</button>`).join('');
  t2.querySelectorAll('button').forEach(x=>x.onclick=()=>{tab=+x.dataset.t;draw()});
  document.getElementById('why').textContent='키트: '+b.why;}
-let fk='F1';const fkRow=document.getElementById('fkr');fkRow.querySelectorAll('button').forEach(b=>b.onclick=()=>{fk=b.dataset.f;fkRow.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()});
-let wall='A0';const wk=document.getElementById('wk');
+let fk='F2';const fkRow=document.getElementById('fkr');fkRow.querySelectorAll('button').forEach(b=>b.onclick=()=>{fk=b.dataset.f;fkRow.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+let wall='B5';const wk=document.getElementById('wk');
 function setWall(w){wall=w;document.getElementById('win').dataset.wall=w;wk.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.w===w));}
 wk.querySelectorAll('button').forEach(b=>b.onclick=()=>setWall(b.dataset.w));
-const hs=decodeURIComponent(location.hash.slice(1)).split('&');if(B[hs[0]])cur=hs[0];if(hs[2]){fk=hs[2];fkRow.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.f===fk))}if(hs[1])setWall(hs[1]);else setWall('A0');draw();
+const hs=decodeURIComponent(location.hash.slice(1)).split('&');if(B[hs[0]])cur=hs[0];if(hs[2]){fk=hs[2];fkRow.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.f===fk))}if(hs[1])setWall(hs[1]);else setWall('B5');draw();
 </script></body></html>
