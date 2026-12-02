@@ -1,27 +1,45 @@
 # 대화 인물 움직임 (12-02) — 픽셀랩 animate_image_pixminimax
 
-대표님 12-02: 「기본 일러스트를 프레임 움직임 행동 넣는 것처럼 … 너 자꾸 어디 잘라먹어」 → 「기본 자세에서 내가 말했던 자세들 우리 모험가 행동처럼 다 구현해서 대화 때도 실제로 행동하는 정면 모습으로」 · 「권왕은 손가락부터 손까지 붕대 감은 거 빠졌네, 그거 넣고서 행동 다 뽑아 봐」.
+대표님 12-02: 「기본 일러스트를 프레임 움직임 행동 넣는 것처럼 … 너 자꾸 어디 잘라먹어」 → 「기본 자세에서 내가 말했던 자세들 우리 모험가 행동처럼 다 구현해서 대화 때도 실제로 행동하는 정면 모습으로」 · 「권왕은 손가락부터 손까지 붕대 감은 거 빠졌네」 · 「권왕 옷 소매가 조금씩 다른데?」 · 「소매 단추도, 고쳐 매는 움직임에만 있고 다른 행동 소매에는 별모양 단추가 없어」 · 「두 인물 다 프레임 더 늘려, 행동 속도가 너무 빠른 거 같은데」.
+
+## 지금 쓰는 판 — 동작마다 40장
 
 - 첫 장 = 기본 그림 1/3(`down3b.py` — 3 × 3 medoid + 금색 가는 선 · 짙은 선 살림): 권왕 `m0.png` 192 × 256(기본 3번 · 뒷짐), 헤르미나 `h0.png` 160 × 256(기본 4번 · 두 손 모아 맞이). 픽셀랩 움직임은 한 장 256칸까지라 1/3로 줄였다.
-- 모두 24장(+ 첫 장 = 25장), direction south · view side · seed 11. `strip_<키>.png` = 25장을 가로로 이은 것(0번 = 첫 장).
-- 멈출 장(끝 자세): 모두 24번, **m5만 22번**(23 · 24번은 웃던 얼굴이 끝 장 고정 그림의 굳은 얼굴로 돌아감).
-- 비용: 권왕 192 × 256 → 24장 3장 몫, 헤르미나 160 × 256 → 2장 몫. 모두 26장 + 시험 2장.
+- 동작마다 40장(+ 첫 장 = 41장), direction south · view side. `strip_<키>.png` = 41장을 가로로 이은 띠(0번 = 첫 장). **권왕 대기만 24장**(25장 띠).
+- **끝 장 고정(last_frame)**: 끝 자세 그림을 먼저 만들어 고정해야 정면을 지키고 움직임이 클립에 퍼진다. 고정 없이 40장으로 뽑은 권왕 1 · 2 · 4 · 6 · 대기는 몸이 3/4 · 옆모습으로 돌았다.
+  - 권왕 1 · 2 · 4 · 6 = `endst_<키>.png`: 24장 판의 끝 장에 별 소매 단추를 edit_image_pro_flash(팔레트 고정)로 그린 뒤, 소매 끝 상자 안의 새 금색 칸(+ 둘레 1칸)만 옮김.
+  - 권왕 5 = `end_m5.png`(24장 판 22번 — 웃는 얼굴), 헤르미나 2 · 3 · 6 = `end_h<키>.png`(24장 판 끝 장), 헤르미나 대기 = 처음 그림.
+- `finish40.py <키> <폴더> [idle] [seq=…]`: 몸에서 떨어진 점(4칸 이하) · 몸에서 2칸 넘게 떨어진 조각(가끔 생기는 세로 줄) 지우기 → 움직임이 끝나는 장(바뀐 칸 누적 98%) → 미리보기 GIF · 띠.
 
-| 키 | 동작 | 지시(움직임) |
-|---|---|---|
-| m0 | 대기 | 숨쉬기 · 어깨 조금 · 뜬 눈 한 번 깜빡, 처음 자세로 돌아와 되풀이 |
-| m1 | 팔짱 | 붕대 감은 손을 등 뒤에서 꺼내 굵은 팔을 가슴 앞에 팔짱, 근엄하게 멈춤 |
-| m2 | 주먹 · 허리 | 오른 주먹을 가슴 높이로 쥐어 보이고 왼손은 허리에, 한쪽 입꼬리로 씩 |
-| m4 | 소매 단추 | 두 손을 배 앞으로, 오른손이 왼 소매의 별 단추를 고쳐 맴 |
-| m5 | 코트를 어깨에 | 코트를 벗어 왼어깨에 걸치고 왼손으로 잡음, 셔츠 소매 걷음, 오른 주먹 허리, 호탕한 웃음 — **끝 장을 `m5_last.png`(지난번 5번 그림 1/3)로 고정** |
-| m6 | 회중시계 | 오른손으로 조끼 주머니의 금시계를 꺼내 열어 가슴 높이에서 보고 고개를 듦, 왼손은 붕대 주먹으로 내림 |
-| h0 | 대기 | 숨쉬기 · 한 번 깜빡 · 고개 살짝, 되풀이 |
-| h2 | 안경 | 오른손 검지로 안경을 살짝 밀어 올림, 왼팔은 서류판 |
-| h3 | 깃펜 | 오른손으로 서류판에서 흰 깃펜을 꺼내 어깨 옆으로 들어 보임 |
-| h6 | 안내 | 오른팔을 옆으로 뻗어 손바닥을 펴고 안내하는 몸짓, 밝은 웃음 |
+| 키 | 동작 | 끝 장 고정 | 한 장 | 재생 차례 | 멈출 장 |
+|---|---|---|---|---|---|
+| m0 | 대기(뒷짐 · 숨쉬기) | 없음 · 24장 | 0.12초 | 0 ~ 24 되풀이 | — |
+| m1 | 팔짱 | endst_m1 | 0.08초 | 0 ~ 26 → 40 | 40 |
+| m2 | 주먹 · 허리에 손 | endst_m2 | 0.08초 | 0 ~ 37 → 40 | 40 |
+| m4 | 소매 별 단추 고쳐 매기 | endst_m4 | 0.08초 | 0 ~ 36 → 40 | 40 |
+| m5 | 코트를 벗어 어깨에 | end_m5 | 0.08초 | 0 ~ 30 → 40 | 40 |
+| m6 | 회중시계 | endst_m6 | 0.08초 | 0 ~ 37 → 40 | 40 |
+| h0 | 대기(숨쉬기 · 깜빡) | 처음 = 끝 | 0.10초 | 0 ~ 40 되풀이 | — |
+| h2 | 안경 밀어 올리기 | end_h2 | 0.08초 | 0 ~ 13 → 40 | 40 |
+| h3 | 깃펜 | end_h3 | 0.08초 | 0 ~ 13 → 40 | 40 |
+| h6 | 안내(세 단계) | end_h6 | 0.08초 | 0 ~ 15 · 24 ~ 40(가운데 멈춘 장 줄임) | 40 |
 
-권왕 subject_description: `a very broad-shouldered muscular old gentleman with slicked-back white hair, a scarred closed left eye, a gold monocle, a dark plum long coat over a wine-red waistcoat, a gold watch chain, and both hands wrapped in white bandages from fingers to wrists` · initial_pose: `standing upright facing the viewer with both hands clasped behind his back`
+## 지시
 
-**소매 끝 맞추기(12-02 대표님 「권왕 옷 소매가 조금씩 다른데?」)**: 기본 그림이 뒷짐이라 소매 끝(커프스)이 등 뒤에 가려 있어, 동작마다 AI가 소매 끝을 새로 지어냈다(흰 셔츠 소매가 보이거나 · 단추가 없거나 · 젖힌 띠가 있거나). → m1 · m2 · m4 · m6을 소매 끝을 못 박은 지시로 다시 뽑음(seed 11 그대로, m6은 시계 판이 보이게도): subject_description `a very broad-shouldered muscular old gentleman, slicked-back white hair, scarred closed left eye, gold monocle, dark plum long coat with plain cuffs bearing three gold buttons (no white shirt cuffs), wine-red waistcoat, hands wrapped in white bandages from fingers to wrists` + 움직임 끝에 `Both coat sleeves keep identical plain dark cuffs with three small gold buttons; no white shirt cuffs.` 작업 13ee6fab(m1) · b6acb21f(m2) · e46dd240(m4) · 9df0ad63(m6). m0(뒷짐 대기) · m5(코트를 벗음)는 그대로. **가려진 부분이 동작에서 드러나는 옷 · 소품은 지시에 생김새를 적어야 동작끼리 같다.**
+- 권왕 subject_description: `a very broad-shouldered muscular old gentleman, slicked-back white hair, scarred closed left eye, gold monocle, dark plum long coat whose cuffs bear three gold buttons and a gold star cufflink (no white shirt cuffs), wine-red waistcoat, hands wrapped in white bandages from fingers to wrists` · initial_pose `standing upright facing the viewer with both hands clasped behind his back`. 움직임 지시는 `Facing the viewer the whole time, he slowly …` + `Calm, unhurried, continuous movement. Both cuffs keep three gold buttons and a gold star cufflink; no white shirt cuffs.`
+- 권왕 대기(24장)는 처음 지시: `a very broad-shouldered muscular old gentleman with slicked-back white hair, a scarred closed left eye, a gold monocle, a dark plum long coat over a wine-red waistcoat, a gold watch chain, and both hands wrapped in white bandages from fingers to wrists`.
+- 헤르미나 subject_description: `an elf receptionist with long pointed ears, auburn hair in a bun, round gold glasses, a wine-red uniform jacket with gold buttons, a brass star medal, dark brown leather gloves, a dark pencil skirt, carrying a wooden clipboard` · initial_pose `standing upright facing the viewer, gloved hands clasped together in front of her waist, the clipboard resting in the crook of her left arm`. 움직임은 `Slowly and gracefully, over the whole clip, …`. 6번은 「가슴께로 천천히 → 잠깐 멈춤 → 넓게 펼침」 세 단계로 나눠야(seed 23) 팔이 2장 만에 뻗지 않았다.
 
-헤르미나 subject_description: `an elf receptionist with long pointed ears, auburn hair in a bun, round gold glasses, a wine-red uniform jacket with gold buttons, a brass star medal, dark brown leather gloves, a dark pencil skirt, carrying a wooden clipboard` · initial_pose: `standing upright facing the viewer, gloved hands clasped together in front of her waist, the clipboard resting in the crook of her left arm`
+## 배운 것
+
+- **첫 장에 가려진 부분은 동작마다 AI가 따로 지어낸다** — 소매 끝 · 별 소매 단추 · 붕대는 지시에 똑같이 적는다.
+- **픽셀랩 움직임은 앞 몇 장에서 동작을 끝내고 멈춰 있는 버릇**(24장 판: 동작이 2 ~ 7장 안) → 40장 + 끝 장 고정 + 단계로 나눈 지시 + 한 장 0.08초 재생.
+- 권왕 대기를 40장으로 세 번 뽑았는데(끝 장 고정 · 「돌지 않음」 지시 · 처음 지시) 모두 옆모습으로 돌았다 → 24장 대기를 느리게.
+- 고정 없이 40장이면 권왕이 3/4으로 돈다(1 · 2 · 4 · 6) — 큰 사람 · 긴 코트 + view side의 버릇으로 보임.
+
+## 작업 기록
+
+- 1차 24장(12-02 오후): m1 31f6804f · m2 e01899c1 · m4 00cae802 · m5 e6fb606c · m6 84a8f7f1 · m0 4fc10966(지금 대기) · h2 ef601c8b · h3 729f1d8d · h6 095d567b · h0 84088110.
+- 2차 소매 끝(24장): m1 13ee6fab · m2 b6acb21f · m4 e46dd240 · m6 9df0ad63.
+- 3차 40장: 헤르미나 h2 62fb1b7d · h3 755501ff · h0 ffd6657d · h6 fea24e19(세 단계 · seed 23), 권왕 m5 83396b9a, 별 단추 끝 장 그리기 e351e332 · 66837861 · c2d4d22a · 0bc53b14, 끝 장 고정 m1 ec770617 · m2 e28e49ca · m4 262240b6 · m6 88884d81. 버린 것: 고정 없는 m1 5fe02c06 · m2 dc09a7ad · m4 15a0a358 · m6 ed75b0f1(3/4으로 돎), 대기 be44728c · d07fca5a · 5251d2b9(옆모습으로 돎), 헤르미나 6 첫 40장 7faa777c(팔이 2장 만에 뻗음).
+- 픽셀랩: 1차 28장(시험 2 포함) · 소매 끝 12장 · 40장 다시 116장 = 156장.
