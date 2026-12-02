@@ -1,0 +1,12 @@
+n0a 2c451135-4ab3-4fdb-92dd-c0f4179e763a 대기 seed47
+n0b 10437a36-8ed1-4da9-a712-f180b6efccc8 대기 seed23
+n0c 768c9e19-ff3a-4462-aa6c-a7ddafd4f958 대기 seed5
+n1a 659f1478-4026-4c27-93b3-9678a19685d4 손목 석궁 seed47
+n1b e644621b-cd68-4011-b5a7-fb4eee8f9d8e 손목 석궁 seed23
+n1c 34ae6a4d-ae2b-4f41-b395-9e8e6f1ca121 손목 석궁 seed5
+n2a ff73df74-7893-4380-a8e1-9412ad5cc2ce 화살깃 seed47
+n2b 66421769-006e-4378-a6fa-6c38ff8b8c83 화살깃 seed23
+n2c 8e7be860-46db-45be-880f-da2729aa238c 화살깃 seed5
+n3a 87080668-39dc-4560-8781-b090f141cf1a 늑대 두건 seed47
+n3b e2180291-2f5c-40b4-99ae-a746fafb2b02 늑대 두건 seed23
+n3c 3f335afe-2b97-4bdd-86a7-9d05993febfa 늑대 두건 seed5
