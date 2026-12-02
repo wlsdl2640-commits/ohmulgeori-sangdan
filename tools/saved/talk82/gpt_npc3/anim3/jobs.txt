@@ -1,0 +1,18 @@
+o0 cd3ddbcd-e400-4f86-b0f2-29a8b442533c 오스윈 대기
+o1 8f7e404c-fde3-4e1d-9f2e-de6939a77c60 오스윈 망치 내려 짚기
+o2 24ab698a-5419-4263-9d1c-a500ee8cfa54 오스윈 흙먼지 털기
+o3 b03e9b17-bb6a-439b-bf6e-77b99ac0ff4a 오스윈 채석 끌 보여 주기
+o0b 9633afe8-03a9-440c-bf9a-f57918b8c241 대기 다시 seed23
+o0c 5f327980-8fc0-4bf8-b5c0-a81d335fd3cf 대기 다시 seed47
+o1b 5f813282-4baa-43c1-8682-ad59d51088df 망치 다시 seed23
+o1c 99bc8cec-9682-4f4d-8ee8-8bc8cd232dee 망치 다시 seed47
+o2b ef2019c8-2042-4f59-9638-a185c14047e1 먼지 다시 seed23
+o2c 26c1f0ae-62cb-478c-9028-f866d802b54a 먼지 다시 seed47
+o3b 0fe6b290-e389-4afa-9084-ecb955d9f713 끌 다시 seed23
+o3c 49754183-afa9-448e-8c80-13c288277d11 끌 다시 seed47
+o4b 33c62491-6fcd-4f4f-9ee5-92dd548a783e 콧수염 seed23
+o4c 5bd5f1fe-9bd2-4e23-96ec-5d72f5da0de8 콧수염 seed47
+o5c 89ccb5f5-0330-40a2-8917-db93a28a830a 모자챙 seed47
+o5d 47465196-d8f8-49b1-9295-a4786508b9a2 모자챙 seed71
+o6b ffde04d0-1b99-487d-932c-bda8994e5a5f 장갑 털기(손은 몸 옆) seed47
+o6c 28cb86bb-f1b0-4a89-ac1a-a499d4d6fd46 장갑 털기(손은 몸 옆) seed23

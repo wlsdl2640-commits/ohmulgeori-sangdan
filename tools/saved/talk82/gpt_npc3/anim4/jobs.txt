@@ -1,0 +1,12 @@
+l0b 36c24984-fea9-4160-8de2-39658c7e82de 대기 seed47
+l0c 0d7a72c0-2e18-4278-ac50-d4e93356d2dc 대기 seed71
+l1b 49663925-fd95-4105-b5aa-b123d60ff882 팔보호대 seed47
+l1c d5e929d7-5065-44a7-8342-51b0caf47c16 팔보호대 seed71
+l2b 6337775d-2e64-4ecf-9bbb-1ca2804f3a65 시위 퉁기기 seed47
+l2c e96e97de-ab0a-45b3-b8f4-d89621eb3074 시위 퉁기기 seed71
+l3b 20ea3b4d-f0d5-483d-8a23-03e4af560c11 손목 석궁 seed47
+l3c d874d153-73b4-4e48-bdfc-8db33af96095 손목 석궁 seed71
+l4b a06e50d4-e35c-461b-9a68-e8be583b6567 등 화살깃 만지기 seed47
+l4c 0682cf32-c3cf-48f0-ba57-1d9854afb41d 등 화살깃 만지기 seed23
+l5b 6260b880-e7ac-4e52-a0a2-c0fde460463c 늑대 두건 고쳐 쓰기 seed47
+l5c e6b19848-bd2c-4e24-805c-6151aea3c9ec 늑대 두건 고쳐 쓰기 seed23
