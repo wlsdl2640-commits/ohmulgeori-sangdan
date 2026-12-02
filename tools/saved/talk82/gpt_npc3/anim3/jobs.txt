@@ -16,3 +16,7 @@ o5c 89ccb5f5-0330-40a2-8917-db93a28a830a 모자챙 seed47
 o5d 47465196-d8f8-49b1-9295-a4786508b9a2 모자챙 seed71
 o6b ffde04d0-1b99-487d-932c-bda8994e5a5f 장갑 털기(손은 몸 옆) seed47
 o6c 28cb86bb-f1b0-4a89-ac1a-a499d4d6fd46 장갑 털기(손은 몸 옆) seed23
+o7a 50287112-d286-49cc-9a72-924a5c6d6d3f 채석 끌 다시(가죽 고리 · 같은 끌 · 손 제자리) seed47
+o7b 6b10bbc1-7f87-4977-92ae-0fe0e88c2ff2 채석 끌 다시 seed11
+o7c 95b024cd-3d92-4c06-b652-278016e87da2 채석 끌 다시 seed71
+o7d 406084fb-1af0-4509-993f-16c9e0f3eae9 채석 끌 다시 seed5
