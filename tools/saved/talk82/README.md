@@ -24,3 +24,7 @@
   - GPT 시안 `gpt_npc3/<hermina|master|cargo>/f1 ~ f8.png`(반 크기) · 지시문 prompt.txt · 정리 스크립트 `gpt_npc3/prep.py`(run.log 경로 → raw · cut · half · sheet). 원본은 저장소 밖 D:\work\ai-test\codex_npc3. 참고 그림 = 확정 마법사 GPT 8번(지팡이 고친 판) + 지금 hermina_0(접수원 디자인 · 협회 색). 마스터는 다른 게임 이름을 지시문에 넣지 않음.
   - 첫 지시(헤르미나 사람 · 마스터 서로 다른 디자인 8가지)로 돌던 둘은 대표님 디자인 지시가 와서 멈추고 다시 돌림. GPT 5시간 한도 3%.
   - 고르기 판: 접수원 https://claude.ai/artifact/DSjZnUe5bUqMuEVtcMsfgE (추천 2번 — 안경 밀어 올림). 마스터 · 화물 담당은 접수원을 고른 뒤 하나씩.
+- 12-02 대표님: **접수원은 4번이 기본, 1 · 2 · 3 · 6번 자세가 대화마다 필요에 맞게 바뀌게** — 「같은 그림이어야 하고 자세만 바뀌는 것」, 픽셀랩으로 되는지.
+  - 기본 4번 다듬기 `gpt_npc3/hermina/polish/hermina4_polish.png`(191 × 763 · 48색): 마법사 순서(snap.py → 자동 50색 + 눈동자 호박색 · 안경 금색 · 홍채 주황을 더한 59색 `pal_h.png` → outline.py → 작업대 repair(잔티 0) → correct_pixelart 0.1 → resnap). 외톨이 점 11.3 → 7.5%.
+  - 자세 방법: 프레임 · 뼈대 도구는 256 × 256까지 · 그림 전체를 새로 그려 못 씀 → **Pro Flash 부분 다시 그리기(inpaint)** — 가린 곳 밖은 원본 칸을 그대로 되붙인다(확인: 가린 곳 밖 바뀐 칸 0). 한 번에 256칸이라 그림 전체(왼쪽 41칸 넓힘 `pose/base_pad.png` 232 × 763)를 주변 참고(context, 3배까지)로 주고 나눠 그림.
+  - 2번 자세 `pose/pose2.png`: ① 얼굴 옆 ~ 팔꿈치 · 옛 소매(232 × 256, 9장 · p2_mask) ② 허리 — 두 손 → 왼손 하나로 서류판(208 × 160, 6장 · p2b_mask) ③ 팔 아래 재킷 옆선(96 × 96, 5장 · p2c_mask) → `snap_changed.py`로 바뀐 칸만 48색에 맞춤. 바뀐 칸 14,301(16%) 모두 팔 · 손 자리. 픽셀랩 20.2장(남은 5,399.4). 판 https://claude.ai/artifact/DSjZnUe5bUqMuEVtcMsfgE (2판).
