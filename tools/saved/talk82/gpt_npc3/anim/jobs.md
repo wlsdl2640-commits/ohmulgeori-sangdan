@@ -18,7 +18,7 @@
 | m2 | 주먹 · 허리에 손 | endst_m2 | 0.08초 | 0 ~ 37 → 40 | 40 |
 | m4 | 소매 별 단추 고쳐 매기 | endst_m4 | 0.08초 | 0 ~ 36 → 40 | 40 |
 | m5 | 코트를 벗어 어깨에 | end_m5 | 0.08초 | 0 ~ 30 → 40 | 40 |
-| m6 | 회중시계(손안에 쥐고 봄) | end6_back | 0.08초 | 0 ~ 33 → 40 | 40 |
+| m6 | 회중시계(손안에 쥐고 봄) | 없음(기본 그림 + 지시만, seed 47) | 0.08초 | 0 ~ 36 → 40 | 40 |
 | h0 | 대기(숨쉬기 · 깜빡) | 처음 = 끝 | 0.10초 | 0 ~ 40 되풀이 | — |
 | h2 | 안경 밀어 올리기 | end_h2 | 0.08초 | 0 ~ 13 → 40 | 40 |
 | h3 | 깃펜 | end_h3 | 0.08초 | 0 ~ 13 → 40 | 40 |
@@ -44,3 +44,4 @@
 - 3차 40장: 헤르미나 h2 62fb1b7d · h3 755501ff · h0 ffd6657d · h6 fea24e19(세 단계 · seed 23), 권왕 m5 83396b9a, 별 단추 끝 장 그리기 e351e332 · 66837861 · c2d4d22a · 0bc53b14, 끝 장 고정 m1 ec770617 · m2 e28e49ca · m4 262240b6 · m6 88884d81. 버린 것: 고정 없는 m1 5fe02c06 · m2 dc09a7ad · m4 15a0a358 · m6 ed75b0f1(3/4으로 돎), 대기 be44728c · d07fca5a · 5251d2b9(옆모습으로 돎), 헤르미나 6 첫 40장 7faa777c(팔이 2장 만에 뻗음).
 - 픽셀랩: 1차 28장(시험 2 포함) · 소매 끝 12장 · 40장 다시 116장 = 156장.
 - 4차 회중시계(12-02 대표님 「회중시계가 손 안으로 오고, 정면에서는 손등이랑 살짝 튀어나온 회중시계 뒷면만 보이는 형태」): 끝 장 `end6_back.png` = endst_m6에서 시계를 돌린 edit_image_pro_flash 시안 둘(177e0039 · c29ff066 — 얼굴 · 넥타이까지 바뀜) 가운데 c29ff066의 손 · 시계 뒷면 · 손목(x 64 ~ 100, y 54 ~ 92)만 옮기고, 옛 시계 판 자리(x 84 ~ 110, y 40 ~ 76)는 기본 그림(뒷짐이라 앞이 깨끗함)의 넥타이 · 조끼로 메움. 그 끝 장을 고정해 40장 두 벌(1b0fd203 seed 11 · 7ddf2eee seed 29) → seed 11을 씀(seed 29는 가운데 장에서 넥타이가 흰 셔츠로 바뀜). 픽셀랩 28장.
+  - **대표님 「처음부터 기본 자세에 프롬프트 넣어서 뽑아, 니가 직접 수정한 거에서 하지 말고」 → 위 판은 버림(end6_back.png 지움).** 기본 그림 + 지시만, 끝 장 고정 없이 40장 세 벌(be620016 seed 11 — 3/4으로 돎 · 281ca68c seed 29 · b22e5092 seed 47) → **seed 47**(처음부터 끝까지 정면, 손안에 쥔 시계 금빛 윗부분만 손가락 위로, 흰 판 안 보임). 지시: `Facing the viewer the whole time, without turning his body: with his right white-bandaged hand he slowly takes the gold pocket watch out of his waistcoat pocket, flips the lid open and raises it in front of his chest, holding it inside his hand with the watch face turned toward himself, so the viewer sees only the back of his bandaged hand and the small rounded gold back of the watch peeking out above his fingers, never the white watch face. He looks down at the watch, then raises his eyes to the viewer. …` 픽셀랩 15장.
