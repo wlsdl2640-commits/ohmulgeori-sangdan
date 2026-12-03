@@ -1,0 +1,12 @@
+p0a 441c08dc-de39-45dc-84f4-c8407563a325 대기 seed47
+p0b 1679e7cb-c73c-4c00-a20f-41987b79e3d7 대기 seed13
+p0c 03d7a740-0059-4075-9638-f8a88fd59bd0 대기 seed29
+p1a 8168d2e3-375b-4856-8080-ed5c027a0258 꼬리표 확인 seed47
+p1b 964f7ed0-35c5-4ce9-8a54-633e6758be95 꼬리표 확인 seed13
+p1c 76c58567-5c6f-4e35-a587-422e4324293f 꼬리표 확인 seed29
+p2a 2d96e4bd-deef-4e26-8f48-81b934028a0d 상자 내밀기 seed47
+p2b 3197f522-90c5-43a5-91d6-288271d569cf 상자 내밀기 seed13
+p2c 0b3515f3-610f-4e27-a8fa-7492b97f03b8 상자 내밀기 seed29
+p3a 9de5dcc9-5a3a-4d74-aac6-7fca347a233d 가방 끈 고쳐 쥐기 seed47
+p3b 2b1b59ae-1fe7-4562-af3f-95328b417d98 가방 끈 고쳐 쥐기 seed13
+p3c 5bbf7ac8-1f08-4c4c-9067-c9b1b688689b 가방 끈 고쳐 쥐기 seed29

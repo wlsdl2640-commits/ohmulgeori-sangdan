@@ -1,0 +1,15 @@
+m0a 182b7951-d870-4e09-87c1-58d1d3b3d1a0 대기 seed47
+m0b 18095490-eece-4439-b669-c30b612772fa 대기 seed13
+m0c d9e3dc10-1799-4bc6-b90c-1a29d2437b4c 대기 seed29
+m1a 7713c26b-4814-4e5f-9b71-789fc5267ab5 두루마리 펼쳐 확인 seed47
+m1b be13fd8a-35f4-4d5c-bc5e-06de3004354e 두루마리 펼쳐 확인 seed13
+m1c 77261d49-a77c-4a9c-8c80-bd748311bc75 두루마리 펼쳐 확인 seed29
+m2a a31a20fc-0935-462d-8f29-8bd26e6bd00f 짐 무게 가늠 seed47
+m2b 98be8062-70a9-4d51-996e-9fea107b7941 짐 무게 가늠 seed13
+m2c 24189277-809e-41db-8de5-52f2b075e72f 짐 무게 가늠 seed29
+m3a ade07d3f-cddc-4da8-888d-1d51cd70d442 엄지로 옆 가리키기 seed47
+m3b 29ca4778-5401-4be3-85d7-c18007a73ee2 엄지로 옆 가리키기 seed13
+m3c cda5b3cf-84be-4040-b377-af1a2d7f5abe 엄지로 옆 가리키기 seed29
+m1b2 bca3e203-41d6-4326-a090-cdfe01634f79 두루마리 펼쳐 확인(다시 — 앞선 m1b는 픽셀랩 과부하로 실패) seed13
+m4b 90063fd3-82a6-48e2-881b-8ad56a71bc9e 무게 가늠(2차 — 손을 오므려 위아래로 두 번) seed13
+m4d 3f468e8c-aa31-4724-8f89-d6c5b4410d77 무게 가늠(2차 — 손을 오므려 위아래로 두 번) seed61
