@@ -1,0 +1,12 @@
+z0b fd19f553-5817-49c0-8f65-9b4c8996e799 대기 seed13
+z0c 333298b5-9254-496e-853b-f6607fd3f3d4 대기 seed29
+z0a 2d953161-db41-40f6-a34c-227a60ef221a 대기 seed47
+z1b 86593db3-64b0-40bf-a2e6-a96716183927 지팡이 보석 빛 seed13
+z1c cbd72b19-d6d0-4b00-beed-ad455e8b24f2 지팡이 보석 빛 seed29
+z1a 1d731fee-b2c5-4bd6-9983-c4d78f185fc9 지팡이 보석 빛 seed47
+z2b b30a4de5-3fa2-4a9c-a670-0355f2d11722 모자챙 내리며 윙크 seed13
+z2c bcb73d9d-e294-4c38-8625-84daa28ee711 모자챙 내리며 윙크 seed29
+z2a cfc59c4b-ca46-41c1-abd1-74bca26df6b9 모자챙 내리며 윙크 seed47
+z3b 6fc66f91-a2c4-431d-96b8-e5546c82aa57 물약 꺼내 흔들기 seed13
+z3c 72c7274f-0947-4825-8047-551be58ebdca 물약 꺼내 흔들기 seed29
+z3a 3d3d722c-d9c9-4e29-b203-741d4ec9db9c 물약 꺼내 흔들기 seed47
