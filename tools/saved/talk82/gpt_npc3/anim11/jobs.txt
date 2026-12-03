@@ -1,0 +1,3 @@
+a0b d419cca6-820a-427d-bd25-3455dfeb95c8 대기 seed13
+a0a b06bdc56-0cb3-4e87-bc69-4c206d934488 대기 seed47
+a0c 9786a7bc-6d25-4a13-afbd-0c5e9d9b64fb 대기 seed61
