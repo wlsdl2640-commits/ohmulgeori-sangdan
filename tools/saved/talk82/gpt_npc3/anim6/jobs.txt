@@ -1,0 +1,19 @@
+t0a b554f943-e1f0-47d3-b627-de3ab0b28d10 대기 seed47
+t0b f8e22b4e-004c-4ba8-9c39-659c2c03dda1 대기 seed71
+t0c 25ee196b-4aa1-4ea7-9112-c03b46212efe 대기 seed5
+t1a dfe9de87-c1a3-402d-9715-b9b5f4db5d2e 버섯 꺼내 보이기 seed47
+t1b 28434414-32b1-4d41-a404-d5c2bf3838e1 버섯 꺼내 보이기 seed71
+t1c 6f242534-1c26-4aa4-b28a-78f8dec8ca01 버섯 꺼내 보이기 seed5
+t2a 19f9ddc2-bf6d-43bd-a78b-251cda777005 손 흔들기 seed47
+t2b 0c837230-4345-4479-ad29-093db4007e80 손 흔들기 seed71
+t2c cc6ea0a6-852e-4234-9699-635e8edbecd2 손 흔들기 seed5
+t3a 3de2e076-3036-444a-8996-e37a0d776db3 웃으며 배 두드리기 seed47
+t3b a1a082a5-ed81-4ae6-927a-281a03264264 웃으며 배 두드리기 seed71
+t3c 27220bb5-50b9-4941-9b31-82de318f2f39 웃으며 배 두드리기 seed5
+t4a fe0ab4f2-d240-494a-8985-481c75de0f39 버섯 꺼내 보이기(2차 귀 옆) seed47
+t4b 576d8dd2-5b55-4490-84f3-07886029ba1e 버섯 꺼내 보이기(2차 귀 옆) seed13
+t4c 546357d0-0e5e-4cd6-b1cb-039c618a9167 버섯 꺼내 보이기(2차 귀 옆) seed29
+t5a 99dde0c8-698c-423a-82d8-b3360eb00854 조끼 주머니 버섯(3차) seed47
+t5b 34506edc-f816-4acc-8c5a-86640351a97b 조끼 주머니 버섯(3차) seed13
+t6a f0326063-296b-4894-a7ad-eb9ef98d70eb 바구니 끈 추슬러 올리기(3차) seed47
+t6b 9fe66c3a-336c-431a-a8bb-d6f2c03a0c99 바구니 끈 추슬러 올리기(3차) seed13
