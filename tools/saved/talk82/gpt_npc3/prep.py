@@ -8,7 +8,7 @@ from cut import cut, half
 D = sys.argv[1]
 log = open(os.path.join(D, 'run.log'), encoding='utf-8', errors='replace').read()
 paths = {}
-for m in re.finditer(r'^\s*(\d)\.\s*\[[^\]]*\]\(/?(D:/Tools/codex-home/generated_images/[^)]+\.png)\)', log, re.M):
+for m in re.finditer(r'^\s*(\d)\.\s*\[[^\]]*\]\(<?/?(D:/Tools/codex-home/generated_images/[^)>]+\.png)>?\)', log, re.M):
     paths[int(m.group(1))] = m.group(2)
 for sub in ('raw', 'cut', 'half'):
     os.makedirs(os.path.join(D, sub), exist_ok=True)
