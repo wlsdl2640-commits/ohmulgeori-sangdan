@@ -1,0 +1,1 @@
+# 시설 인물 GPT 정면 시안 (12-04 대표님 「시설 NPC들도 ㄱㄱ 대기 장면만」) — cast.json → gen.py → run.sh → prep.py · 판: 브루노 https://claude.ai/artifact/U4HMRntArfFkkru2PkTXwD (1번, 손 고침 → bruno2) · 이사벨 https://claude.ai/artifact/LHkhZy2FKzhJTAH7TM4WKP · 대기 모음 https://claude.ai/artifact/QxJaaSKUErA89VfMMe6PLx
