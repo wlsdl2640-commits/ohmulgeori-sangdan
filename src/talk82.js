@@ -115,6 +115,13 @@ function talkArt(key, mirror) {
   const u = TALK82_ART[key]; if (!u) return '';
   return `<img class="tk-art${mirror ? ' mir' : ''}" src="${u}" alt="">`;
 }
+// 12-05 새 대화 창: 정면 대기 띠(FRONT82)를 2배로 — 없으면 옛 전신 그림
+const FRONT82 = typeof FRONT82_DATA !== 'undefined' ? FRONT82_DATA : {};
+function talkFront(key) {
+  const F = FRONT82[key];
+  if (F) return `<div class="tk-fig" style="width:${F.w * 2}px;height:${F.h * 2}px;background-image:url(${F.src});background-size:${F.w * 2 * (F.n + 1)}px ${F.h * 2}px;--tk-end:-${F.w * 2 * F.n}px;animation-duration:${F.n / 10}s"></div>`;
+  const u = TALK82_ART[key]; return u ? `<img class="tk-fig old" src="${u}" alt="">` : '';
+}
 function talkOpen(q, kind, p, onDone) {
   const Q = SQ82[q], st = sqState()[q], T = TALK82[q]; if (!T) { if (onDone) onDone(); return; }
   const lines = kind === 'meet' ? T.meet : (T.steps[kind] || []);
@@ -128,15 +135,23 @@ function talkDraw() {
     box.addEventListener('click', ev => { const b = ev.target.closest('[data-tk]'); if (!b) { talkNext(); return; } ev.stopPropagation(); if (b.dataset.tk === 'book') talkReward(b.dataset.b); else if (b.dataset.tk === 'skip') { TK.i = TK.lines.length - 1; talkNext(); } }); }
   const L = TK.lines[TK.i]; if (!L) { box.hidden = true; return; }
   const ck = CHAR_OF_Q[TK.q], C = CHAR82[ck], a = TK.a, me = L[0] === 'p';
-  const nm = me ? (a ? (typeof fullName82 === 'function' ? fullName82(a) : a.name) : '길드') : C.name;
+  // 그림 · 두 창 뼈대는 대화가 바뀔 때만 새로 — 같은 대화 안에서는 글과 앞뒤만 바꿔 창이 움직이게
+  if (box.dataset.q !== TK.q + ':' + TK.kind) {
+    box.dataset.q = TK.q + ':' + TK.kind;
+    const myNm = a ? (typeof fullName82 === 'function' ? fullName82(a) : a.name) : '길드';
+    box.innerHTML = `<div class="tk-stage">${talkFront(ck)}</div><div class="tk-boxes">
+      <div class="tk-box n off"><div class="tk-name">${esc(C.name + ' · ' + C.tag)}</div><div class="tk-txt"></div><div class="tk-act"></div></div>
+      <div class="tk-box p off"><div class="tk-name">${esc(myNm)}</div><div class="tk-txt"></div><div class="tk-act"></div></div></div>`;
+  }
   const txt = L[1].replace(/\{p\}/g, a ? a.name : '길드').replace(/\{g\}/g, (S.company || '우리 길드'));
   const last = TK.i === TK.lines.length - 1, Q = SQ82[TK.q], st = sqState()[TK.q], reward = last && TK.kind === Q.steps.length - 1 && st && !st.done && st.s === Q.steps.length - 1;
-  const myArt = a ? talkArt(jobBase(a.cls), false) : '', npcArt = talkArt(ck, true);
+  const on = box.querySelector(me ? '.tk-box.p' : '.tk-box.n'), off = box.querySelector(me ? '.tk-box.n' : '.tk-box.p');
+  on.querySelector('.tk-txt').textContent = txt;
+  on.querySelector('.tk-act').innerHTML = reward ? `<div class="tk-pick"><span>스킬북 하나를 고르세요 · ${fmt(Q.gold)}G</span>${Q.books.map(b => `<button type="button" class="btn sm gold" data-tk="book" data-b="${b}">${esc(SKILLS[b].name)} <small>${esc(skTag(b))}</small></button>`).join('')}</div>`
+    : `<div class="tk-foot"><button type="button" class="btn sm" data-tk="skip">넘기기</button><span class="tk-next">${last ? '끝 ▸' : '다음 ▸'}</span></div>`;
+  off.querySelector('.tk-act').innerHTML = '';
+  on.classList.replace('off', 'on'); off.classList.replace('on', 'off');
   box.hidden = false;
-  box.innerHTML = `<div class="tk-stage"><div class="tk-l${me ? ' on' : ''}">${myArt}</div><div class="tk-r${me ? '' : ' on'}">${npcArt}</div></div>
-    <div class="tk-box"><div class="tk-name ${me ? 'l' : 'r'}">${esc(nm)}</div><div class="tk-txt">${esc(txt)}</div>
-    ${reward ? `<div class="tk-pick"><span>스킬북 하나를 고르세요 · ${fmt(Q.gold)}G</span>${Q.books.map(b => `<button type="button" class="btn sm gold" data-tk="book" data-b="${b}">${esc(SKILLS[b].name)} <small>${esc(skTag(b))}</small></button>`).join('')}</div>`
-      : `<div class="tk-foot"><button type="button" class="btn sm" data-tk="skip">넘기기</button><span class="tk-next">${last ? '끝 ▸' : '다음 ▸'}</span></div>`}</div>`;
 }
 function talkNext() {
   if (!TK.q) return;
@@ -145,7 +160,7 @@ function talkNext() {
   if (!last) { TK.i++; talkDraw(); return; }
   talkClose();
 }
-function talkClose() { const box = document.getElementById('talk82'); if (box) box.hidden = true; const f = TK.done; TK.q = null; if (f) f(); renderPanel && renderPanel(true); saveGame(); }
+function talkClose() { const box = document.getElementById('talk82'); if (box) { box.hidden = true; box.dataset.q = ''; } const f = TK.done; TK.q = null; if (f) f(); renderPanel && renderPanel(true); saveGame(); }
 function talkReward(book) {
   const id = TK.q, st = sqState()[id];
   st.wait = 0; const m = sqReport(id, book);
@@ -234,20 +249,25 @@ PANELS.assoc = () => {
 (function () {
   if (typeof document === 'undefined' || !document.head || document.getElementById('talk82css')) return;
   const st = document.createElement('style'); st.id = 'talk82css';
-  st.textContent = `#talk82{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;flex-direction:column;align-items:stretch;pointer-events:auto}
+  st.textContent = `#talk82{position:fixed;inset:0;z-index:60;pointer-events:auto;background:linear-gradient(rgba(8,10,16,0) 30%,rgba(8,10,16,.55))}
 #talk82[hidden]{display:none}
-#talk82 .tk-stage{position:relative;height:min(36vh,280px);pointer-events:none}
-#talk82 .tk-l,#talk82 .tk-r{position:absolute;bottom:0;width:min(40vw,260px);height:100%;overflow:hidden;opacity:.45;filter:brightness(.6);transition:opacity .15s}
-#talk82 .tk-l{left:4%} #talk82 .tk-r{right:4%}
-#talk82 .on{opacity:1;filter:none}
-#talk82 .tk-art{position:absolute;left:-30%;top:0;width:160%;height:auto;image-rendering:pixelated}
-#talk82 .tk-art.mir{transform:scaleX(-1)}
-#talk82 .tk-box{background:#f1e2c0;color:#3a2614;border-top:4px solid #8a5a2a;border-bottom:4px solid #8a5a2a;padding:12px max(18px,env(safe-area-inset-left)) 14px;min-height:96px;display:grid;gap:6px;box-shadow:0 -3px 0 #5a3a1a}
-#talk82 .tk-name{font-weight:700;font-size:15px;font-family:var(--font15);color:#7a2a14}
-#talk82 .tk-name.r{text-align:right}
+#talk82 .tk-stage{position:absolute;left:0;right:0;bottom:0;top:0;overflow:hidden;pointer-events:none}
+#talk82 .tk-fig{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);image-rendering:pixelated;background-repeat:no-repeat;animation:tk82idle 4s steps(40) infinite}
+#talk82 .tk-fig.old{width:min(70vw,340px);height:auto;bottom:40px;animation:none}
+@keyframes tk82idle{from{background-position:0 0}to{background-position:var(--tk-end) 0}}
+#talk82 .tk-boxes{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 16px));height:150px}
+#talk82 .tk-box{position:absolute;height:112px;padding:10px 14px 12px;background:#e9d5a4;color:#3a2612;border:3px solid #5a3d1c;box-shadow:inset 0 0 0 3px #f4e6c0,inset 0 0 0 5px #c9ac72,4px 4px 0 rgba(0,0,0,.55);display:grid;align-content:start;gap:4px;transition:transform .22s ease,filter .22s ease}
+#talk82 .tk-box.n{left:16px;right:0;bottom:26px}
+#talk82 .tk-box.p{left:0;right:16px;bottom:0}
+#talk82 .tk-box.on{z-index:3;transform:translateY(-10px)}
+#talk82 .tk-box.off{z-index:1;transform:translateY(6px);filter:brightness(.6) saturate(.7)}
+#talk82 .tk-name{font-weight:700;font-size:15px;font-family:var(--font15);color:#7a2a14;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#talk82 .tk-box.p .tk-name{color:#2a4a6a}
 #talk82 .tk-txt{font-size:15px;font-family:var(--font15);line-height:1.6}
 #talk82 .tk-foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#7a5a3a}
 #talk82 .tk-pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#talk82 .tk-box.on:has(.tk-pick){height:auto;min-height:112px}
+@media (prefers-reduced-motion:reduce){#talk82 .tk-box{transition:none}#talk82 .tk-fig{animation:none}}
 .ov-b.talk{background:#8a2a14;color:#fff4d0;cursor:pointer}
 .card.chr .chr-art{width:96px;height:auto;image-rendering:pixelated;margin-right:10px;align-self:flex-start}
 .card.chr .aff{color:#c8304a;letter-spacing:2px}`;
