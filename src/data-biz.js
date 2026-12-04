@@ -22,13 +22,13 @@ const shopStands = lv => 2 + Math.min(lv, 8) + Math.floor(Math.max(0, lv - 8) / 
 const ASSOC_BLD = ['smithy', 'library', 'temple', 'tower'];
 const BUILD_ORDER = ['shop', 'warehouse', 'inn', 'training', 'temple', 'alchemy', 'smithy', 'tower'];   // 빌드 62: 은행을 뺐다
 
-/* ───────── 신전의 축복 (매달 하나) ───────── */
+/* ───────── 대성당의 축복 (매달 하나 — 루미너스교, 12-04 유일교로 바꿈) ───────── */
 const BLESSINGS = {
-  war:     { name: '전쟁신 바르크의 축복', short: '전쟁', desc: '공격력과 마법 피해 +15%' },
-  earth:   { name: '대지모 테라의 축복',   short: '대지', desc: '최대 HP +15%, 방어력 +10%' },
-  wind:    { name: '바람신 실피의 축복',   short: '바람', desc: '이동속도 +15%, 회피 +5%p' },
-  moon:    { name: '달의 여신 루나의 축복', short: '달빛', desc: '밤에 몰려드는 몬스터가 줄고, 피로가 25% 덜 쌓인다' },
-  harvest: { name: '풍요신 하베스의 축복', short: '풍요', desc: '부속품을 얻을 확률 +15%, 경험치 +15%' }
+  war:     { name: '용맹의 축복', short: '전쟁', desc: '공격력과 마법 피해 +15%' },
+  earth:   { name: '굳건함의 축복', short: '대지', desc: '최대 HP +15%, 방어력 +10%' },
+  wind:    { name: '바람의 축복',   short: '바람', desc: '이동속도 +15%, 회피 +5%p' },
+  moon:    { name: '달빛 안식의 축복', short: '달빛', desc: '밤에 몰려드는 몬스터가 줄고, 피로가 25% 덜 쌓인다' },
+  harvest: { name: '풍요의 축복', short: '풍요', desc: '부속품을 얻을 확률 +15%, 경험치 +15%' }
 };
 const BLESS_IDS = Object.keys(BLESSINGS);
 

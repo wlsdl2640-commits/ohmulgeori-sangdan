@@ -372,7 +372,7 @@ function newExp(fid, sup, start = 1) {
 function cantGo(a) {
   if (!a || a.status !== 'idle') return '원정 중이에요';
   if (a.inj) return `${a.name}이(가) 다쳐서 치료가 필요해요`;
-  if (a.post) return `${a.name}은(는) 신전에서 일하고 있어요`;
+  if (a.post) return `${a.name}은(는) 대성당에서 일하고 있어요`;
   if ((a.sleep || 0) >= SLEEP.block) return `${a.name}이(가) 너무 피곤해요. 여관에서 더 자야 해요`;
   return '';
 }
@@ -1543,7 +1543,7 @@ function wipe(p) {
   S.stats.wipes = (S.stats.wipes || 0) + 1;
   log(`${p.name}이(가) ${F.name}에서 전멸했다. 협회 구조대가 모두를 데려왔지만 가져오던 짐과 장비는 잃었다.`, 'bad');
   S.flags.firstInj = 1;
-  queueModal({ title: `${p.name} 전멸`, body: [`${F.name}에서 파티가 모두 쓰러졌다. 지나가던 협회 구조대 덕분에 목숨은 건졌지만 모두 크게 다쳤고, 가져오던 부속품과 장비, 물약은 잃었다.`, '다친 길드원는 신전에서 치료해야 다시 원정에 나갈 수 있다. 무리하지 말자.'] });
+  queueModal({ title: `${p.name} 전멸`, body: [`${F.name}에서 파티가 모두 쓰러졌다. 지나가던 협회 구조대 덕분에 목숨은 건졌지만 모두 크게 다쳤고, 가져오던 부속품과 장비, 물약은 잃었다.`, '다친 길드원는 대성당에서 치료해야 다시 원정에 나갈 수 있다. 무리하지 말자.'] });
   p.last = { got: {}, gear: 0, kills: e.kills, field: e.field, wiped: 1 };
   p.exp = null;
   changed();
@@ -1564,7 +1564,7 @@ function arrive(p) {
   if (e.area === 'arena') log(`${p.name}이(가) 투기장에서 돌아왔다.`);
   else if (e.area === 'wave') log(`${p.name}이(가) 성문에서 돌아왔다.`);
   else log(`${p.name}이(가) 돌아왔다. 부속품 ${n}개(약 ${val}G어치)${e.gbag.length ? `, 장비 ${e.gbag.length}개` : ''}, 처치 ${e.kills}마리.`, 'good');
-  if (hurt.length) log(`부상자 ${hurt.map(a => a.name).join(', ')}이(가) ${S.bld.temple ? '신전 치료실로 옮겨졌다' : '여관 방에 눕혀졌다. 신전이 있으면 훨씬 빨리 낫는다'}.`, 'bad');
+  if (hurt.length) log(`부상자 ${hurt.map(a => a.name).join(', ')}이(가) ${S.bld.temple ? '대성당 치료실로 옮겨졌다' : '여관 방에 눕혀졌다. 대성당이 있으면 훨씬 빨리 낫는다'}.`, 'bad');
   if (hurt.length && !S.flags.firstInj) { S.flags.firstInj = 1; queueModal({ title: '첫 부상자', body: STORY.firstInj }); }
   HOOKS.toast(`${p.name} 귀환 · 부속품 ${n}개${e.gbag.length ? ` · 장비 ${e.gbag.length}개` : ''}${hurt.length ? ` · 부상 ${hurt.length}명` : ''}`);
   p.last = { got, gear: e.gbag.length, kills: e.kills, field: e.field, hurt: hurt.length, stats: e.stats || null, names: Object.fromEntries(team.map(a => [a.id, a.name])), area: e.area };

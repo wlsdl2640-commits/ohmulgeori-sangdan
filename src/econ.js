@@ -78,7 +78,7 @@ function migrate(v) {
   rollCands(); genReq(); genReq();
   return s;
 }
-// v0.2 → v0.3: 필드 50단계, 피로, 마차, 신전 (옛 던전 입구 위치는 v0.5에서 없어졌다)
+// v0.2 → v0.3: 필드 50단계, 피로, 마차, 대성당 (옛 던전 입구 위치는 v0.5에서 없어졌다)
 function migrate3() {
   S.v = Math.max(S.v || 0, 3);
   S.bld.temple = S.bld.temple || 0;
@@ -140,7 +140,7 @@ function migrate4() {
   if (!S.flags.v05) {
     S.flags.v05 = 1;
     const body = STORY.v05.slice();
-    if (back.length) body.push(`묘지에 이름을 올렸던 ${back.join(', ')}은(는) 사실 진료소에 누워 있었다. 크게 다친 채로 길드에 돌아왔으니 신전에서 치료해 주자.`);
+    if (back.length) body.push(`묘지에 이름을 올렸던 ${back.join(', ')}은(는) 사실 진료소에 누워 있었다. 크게 다친 채로 길드에 돌아왔으니 대성당에서 치료해 주자.`);
     body.push(`지금까지 공략한 던전에 맞춰 길드는 ${RANKS[S.rank].name}랭크 「${RANKS[S.rank].title}」(으)로 시작한다.`);
     S.modals.push({ title: 'v0.5 업데이트', body });
   }
@@ -247,7 +247,7 @@ function deleteParty(pid) {
 function toggleMember(pid, aid) {
   const p = S.parties.find(x => x.id === pid), a = advById(aid);
   if (!p || !a || p.exp || a.status !== 'idle') return;
-  if (!p.members.includes(aid) && a.post) { HOOKS.toast(`${a.name}은(는) 신전에서 일하는 중이에요`); return; }
+  if (!p.members.includes(aid) && a.post) { HOOKS.toast(`${a.name}은(는) 대성당에서 일하는 중이에요`); return; }
   if (!p.members.includes(aid) && isPorter(a) && portersOf(p).length >= porterCap(p)) { HOOKS.toast(p.big ? '파티의 짐꾼 계열은 두 명까지예요' : '짐꾼 계열은 파티당 한 명만 넣을 수 있어요'); return; }
   if (!p.members.includes(aid) && !isPorter(a) && fightersOf(p).length >= fighterCap(p)) { HOOKS.toast(`${p.raidOnly ? '레이드대는' : '파티는'} 짐꾼 계열을 빼고 ${fighterCap(p)}명까지예요`); return; }
   if (p.members.includes(aid)) p.members = p.members.filter(x => x !== aid);
@@ -558,16 +558,16 @@ function trainStat(aid, k) {
   return '';
 }
 
-/* ───────── 신전 ───────── */
+/* ───────── 대성당 ───────── */
 function blessRoll() {
   if (!S.bld.temple) return;
   const last = S.bless && S.bless.id;
   const id = pickOne(BLESS_IDS.filter(k => k !== last));
   S.bless = { id, from: today() };
   S.advs.forEach(clampVitals);
-  log(`신전에서 이번 달 「${BLESSINGS[id].name}」을(를) 내려 주었다. ${BLESSINGS[id].desc}`, 'good');
+  log(`대성당에서 이번 달 「${BLESSINGS[id].name}」을(를) 내려 주었다. ${BLESSINGS[id].desc}`, 'good');
 }
-// 다친 모험가: 신전(없으면 여관 방)에서 시간이 지나면 낫고, 처치·치유사·수술로 앞당긴다
+// 다친 모험가: 대성당(없으면 여관 방)에서 시간이 지나면 낫고, 처치·치유사·수술로 앞당긴다
 const patients = () => S.advs.filter(a => a.inj);
 const healers = () => S.advs.filter(a => a.post === 'temple');
 const healerSlots = () => Math.min(4, S.bld.temple || 0);
@@ -588,16 +588,16 @@ const dayHeal = (a, plan) => healRate() + ((plan || healPlan()).get(a.id) || 0);
 function postHealer(aid, on) {
   const a = advById(aid);
   if (!a) return '';
-  if (!on) { if (a.post) { a.post = null; log(`${a.name}이(가) 신전 일을 마쳤다.`); changed(); } return ''; }
-  if (!S.bld.temple) return '신전이 있어야 해요.';
-  if (!isHealer(a.cls)) return '성직자 계열과 성기사만 신전에서 환자를 돌볼 수 있어요.';
+  if (!on) { if (a.post) { a.post = null; log(`${a.name}이(가) 대성당 일을 마쳤다.`); changed(); } return ''; }
+  if (!S.bld.temple) return '대성당이 있어야 해요.';
+  if (!isHealer(a.cls)) return '성직자 계열과 성기사만 대성당에서 환자를 돌볼 수 있어요.';
   if (a.status !== 'idle') return '원정 중이에요.';
   if (a.inj) return '다친 길드원는 일할 수 없어요.';
-  if (healers().length >= healerSlots()) return `치유사 자리는 ${healerSlots()}명까지예요. 신전을 넓혀 주세요.`;
+  if (healers().length >= healerSlots()) return `치유사 자리는 ${healerSlots()}명까지예요. 대성당을 넓혀 주세요.`;
   const p = partyOf(a.id);
   if (p) { if (p.exp) return '원정 중인 파티에 있어요.'; p.members = p.members.filter(x => x !== a.id); }
   a.post = 'temple';
-  log(`${a.name}이(가) 신전에서 환자를 돌보기 시작했다.`);
+  log(`${a.name}이(가) 대성당에서 환자를 돌보기 시작했다.`);
   changed();
   return '';
 }
@@ -621,7 +621,7 @@ function treat(aid, kind) {
   if (!a || !a.inj) return '';
   const rem = injLeft(a);
   if (kind === 'op') {
-    if (!canOp()) return '신전에 역병의사나 명의가 있어야 수술할 수 있어요.';
+    if (!canOp()) return '대성당에 역병의사나 명의가 있어야 수술할 수 있어요.';
     if (a.inj.op) return '이미 수술을 받았어요.';
     const c = opCost(a);
     if (S.gold < c) return '수술비가 모자라요.';
@@ -634,7 +634,7 @@ function treat(aid, kind) {
   if (treatedToday(a)) return '오늘은 이미 처치를 받았어요. 내일 다시 할 수 있어요.';
   let k = null, pts = 0;
   if (kind === 'herb') { if ((S.inv.herb || 0) < HERB_USE) return `히포크리초가 ${HERB_USE}개 필요해요.`; k = 'herb'; pts = HERB_PTS; addTo(S.inv, 'herb', -HERB_USE); }
-  else if (kind === 'med') { if (!S.bld.temple) return '약재 처방은 신전에서만 할 수 있어요.'; k = medPick(rem); if (!k) return '쓸 수 있는 약재가 없어요.'; pts = ITEMS[k].med * MED_MUL; addTo(S.inv, k, -1); }
+  else if (kind === 'med') { if (!S.bld.temple) return '약재 처방은 대성당에서만 할 수 있어요.'; k = medPick(rem); if (!k) return '쓸 수 있는 약재가 없어요.'; pts = ITEMS[k].med * MED_MUL; addTo(S.inv, k, -1); }
   else if (kind === 'pot') { k = potPick(rem); if (!k) return '회복 물약이 없어요.'; pts = POT_TREAT[k]; addTo(S.inv, k, -1); }
   else return '';
   a.inj.day = today();
@@ -764,7 +764,7 @@ function upgrade(bid) {
   const cost = B.cost[lv];
   if (S.gold < cost) return '돈이 모자라요.';
   S.gold -= cost; S.bld[bid] = lv + 1;
-  if (bid === 'temple' && lv === 0) { blessRoll(); queueModal({ title: '신전', body: STORY.temple.concat([`이번 달에는 「${BLESSINGS[S.bless.id].name}」: ${BLESSINGS[S.bless.id].desc}`]) }); }
+  if (bid === 'temple' && lv === 0) { blessRoll(); queueModal({ title: '대성당', body: STORY.temple.concat([`이번 달에는 「${BLESSINGS[S.bless.id].name}」: ${BLESSINGS[S.bless.id].desc}`]) }); }
   if (bid === 'airfield' && lv === 0) queueModal({ title: '비행장', body: S.fields.roots && S.fields.roots.cleared ? STORY.skyOpen : STORY.airfield });
   if (bid === 'stable' && lv === 0) queueModal({ title: '마구간', body: STORY.stable });
   if (bid === 'library' && lv === 0) queueModal({ title: '도서관', body: STORY.library });
@@ -1147,7 +1147,7 @@ function settle() {
   if (gone.length) lines.push(`두 달째 봉급을 못 받은 ${gone.join(', ')}은(는) 길드를 떠난다. 원정 중이면 돌아온 뒤에 떠난다.`);
   S.salesLast = S.salesM || 0; S.salesM = 0;   // 빌드 69: 상점 판매액은 달마다 새로 센다
   if (RENT_ON && !S.flags.guildHQ) lines.push(`다음 달 자릿세는 ${g$(rentBase())}에 그달 상점 판매액의 ${S.flags.guildDown ? '1.5%' : '3%'}를 더한 값이다.${S.flags.guildDown ? ' 지하미궁 통로의 길드 본부를 토벌하면 자릿세가 끝난다.' : ''}`);
-  if (S.bld.temple) { blessRoll(); lines.push(`신전: 이번 달에는 「${BLESSINGS[S.bless.id].name}」. ${BLESSINGS[S.bless.id].desc}`); }
+  if (S.bld.temple) { blessRoll(); lines.push(`대성당: 이번 달에는 「${BLESSINGS[S.bless.id].name}」. ${BLESSINGS[S.bless.id].desc}`); }
   leagueMonth(lines);
   log(`${pm}월 정산을 마쳤다.`, unpaid.length ? 'bad' : '');
   queueModal({ title: `${pm}월 정산`, body: lines });

@@ -160,7 +160,7 @@ PANELS.co_money = () => {
     <div class="sub">${S.gold >= cost ? '지금 가진 돈으로 낼 수 있어요.' : '돈이 모자라요. 자릿세를 못 내면 창고가 털리고, 봉급이 두 달 밀리면 길드원가 떠나요.'} 날짜는 게임을 켜 둔 동안에만 흘러요.</div>
   </div>
   ${ledgerBox()}
-  ${S.bld.temple && S.bless ? `<div class="sec"><b>신전의 축복</b><span>다음 정산까지</span></div><div class="card hl"><div class="h">${BLESSINGS[S.bless.id].name}</div><div class="sub">${BLESSINGS[S.bless.id].desc}</div></div>` : ''}`;
+  ${S.bld.temple && S.bless ? `<div class="sec"><b>대성당의 축복</b><span>다음 정산까지</span></div><div class="card hl"><div class="h">${BLESSINGS[S.bless.id].name}</div><div class="sub">${BLESSINGS[S.bless.id].desc}</div></div>` : ''}`;
 };
 PANELS.co_spon = () => Object.entries(SPONSORS).map(([k, P]) => {
   const t = spn(k), open = sponsorOpen(k);
@@ -234,12 +234,12 @@ function templeBox() {
     ${careFoot()}`;
 }
 const careFoot = () => `<div class="row sub"><span class="grow">히포크리초 ${S.inv.herb || 0}개 · 처치는 환자마다 하루 한 번</span><button type="button" class="btn sm" data-act="buy" data-it="herb" data-q="6"${S.gold < buyPrice('herb') * 6 ? ' disabled' : ''}>히포크리초 6개 ${buyPrice('herb') * 6}G</button><button type="button" class="btn sm${S.autoTreat ? ' on' : ''}" data-act="autotreat">자동 처치 ${S.autoTreat ? '켬' : '끔'}</button></div>`;
-// 신전이 없을 때: 여관 방에서 쉬며 약초·물약으로 응급 처치만
+// 대성당이 없을 때: 여관 방에서 쉬며 약초·물약으로 응급 처치만
 function innCare() {
   const pats = patients();
   if (!pats.length) return '';
   const plan = healPlan();
-  return `<div class="sub red-t">다친 길드원 ${pats.length}명이 여관 방에 누워 있어요. 신전을 지으면 하루 ${Math.round(healRate())} → ${(4 + 4) * (spn('clinic') >= 2 ? 1.5 : 1)}씩 낫고 약재·치유사·수술도 쓸 수 있어요.</div>
+  return `<div class="sub red-t">다친 길드원 ${pats.length}명이 여관 방에 누워 있어요. 대성당을 지으면 하루 ${Math.round(healRate())} → ${(4 + 4) * (spn('clinic') >= 2 ? 1.5 : 1)}씩 낫고 약재·치유사·수술도 쓸 수 있어요.</div>
     <div class="list">${pats.map(a => careRow(a, plan)).join('')}</div>${careFoot()}`;
 }
 function towerBox() {
@@ -286,7 +286,7 @@ function bldCard(id, full) {
   const sum = !full && lv && id === 'temple' && patients().length ? `<span class="sub red-t">환자 ${patients().length}명</span>` : '';
   return `<div class="card${lv ? '' : ' dim'}"><div class="row"><div class="grow"><div class="h">${B.name} <small>${lv ? (id === 'farm' ? lv + '동' : 'Lv' + lv) : '미건설'}</small></div><div class="sub">${B.desc}${lv ? ' · 지금: ' + B.eff(lv) : ''}</div></div>${btn}</div>${body}${open || sum ? `<div class="row">${sum}<span class="grow"></span>${open}</div>` : ''}</div>`;
 }
-PANELS.fac = () => BUILD_ORDER.filter(id => !ASSOC_BLD.includes(id) && (SHOP_ON || id !== 'shop') && id !== 'salvage').map(id => bldCard(id, false)).join('') + `<div class="card dim"><div class="sub">대장간 · 도서관 · 대신전 · 마탑은 미궁탑에 있는 모험가 협회 시설이에요. 처음부터 열려 있고 이용료가 없어요.</div></div>`;
+PANELS.fac = () => BUILD_ORDER.filter(id => !ASSOC_BLD.includes(id) && (SHOP_ON || id !== 'shop') && id !== 'salvage').map(id => bldCard(id, false)).join('') + `<div class="card dim"><div class="sub">대장간 · 도서관 · 대대성당 · 마탑은 미궁탑에 있는 모험가 협회 시설이에요. 처음부터 열려 있고 이용료가 없어요.</div></div>`;
 PANELS.b = w => bldCard(w.b, true);
 // 빌드 72: 모험가 협회 로비 (미궁탑) — 길드 랭크 심사 · 의뢰 게시판 · 길드 랭킹으로 가는 창
 PANELS.assoc = () => `<div class="card"><div class="h">라비린토스 모험가 협회</div><div class="sub">오래전 이 도시에 처음 생긴 열세 길드가 뭉쳐 세운 기관. 모든 모험가 길드는 협회에 가입한다.</div></div>
@@ -296,8 +296,8 @@ PANELS.assoc = () => `<div class="card"><div class="h">라비린토스 모험가
 function eqIcons(a) { return SLOTS.filter(([s]) => slotShown(a, s)).map(([s, n]) => (a.eq[s] ? gArt(a.eq[s], 1) : `<span class="ico empty" title="${n}"></span>`)).join(''); }
 function advState(a, p) {
   if (a.status === 'away') return `<span class="warn">${esc(p ? p.name : '')} 원정 중</span>`;
-  if (a.inj) return `<span class="red-t">${INJ[a.inj.sev].name} · ${S.bld.temple ? '신전에서' : '여관 방에서'} 치료 중</span>`;
-  if (a.post) return '<span class="ok-t">신전에서 환자를 돌보는 중</span>';
+  if (a.inj) return `<span class="red-t">${INJ[a.inj.sev].name} · ${S.bld.temple ? '대성당에서' : '여관 방에서'} 치료 중</span>`;
+  if (a.post) return '<span class="ok-t">대성당에서 환자를 돌보는 중</span>';
   if ((a.sleep || 0) >= SLEEP.block) return `<span class="warn">여관에서 자는 중${p ? ' · ' + esc(p.name) : ''}</span>`;
   return p ? `대기 · ${esc(p.name)}` : '대기 · 파티 없음';
 }
@@ -441,12 +441,12 @@ function advDetail(a) {
   const licR = licReqs(a), licOk = licR.every(r => r.ok);
   const lic = Ln ? `<div class="li"><div class="grow stack"><span>다음: ${LICENSE[a.rank + 1].name} <span class="muted">· 능력 ×${LICENSE[a.rank + 1].mul}</span></span><span class="sub">${licR.map(r => `<span class="${r.ok ? 'ok-t' : 'red-t'}">${r.label} ${fmt(r.cur)}/${fmt(r.need)}</span>`).join(' · ')} · <span class="${S.gold >= Ln.fee ? '' : 'red-t'}">심사비 ${fmt(Ln.fee)}G</span></span><span class="sub muted">우두머리·주인 처치는 필드 보스(1-10·20·30·40·50)와 던전 주인을 함께 센 수예요. 던전·레이드 공략은 던전 주인을 처음 쓰러뜨리거나 레이드를 끝냈을 때예요.</span></div><button type="button" class="btn sm gold" data-mact="lic"${idle && licOk && S.gold >= Ln.fee ? '' : ' disabled'}>심사</button></div>` : '<div class="li"><span class="sub gold-t">가장 높은 라이선스예요.</span></div>';
   const promo = nextJobs(a.cls).map(c => { const why = promoWhy(a, c), Q = JOB_REQ[jobTier(c)]; return `<div class="li job"><img class="por" src="${portrait(Object.assign({}, a, { cls: c }))}" alt=""><div class="grow"><span>${CLASSES[c].name} <span class="muted">· ${jobTier(c)}차 · 기본 스킬 ${SKILLS[CLASSES[c].innate].name}</span></span><span class="sub">${CLASSES[c].desc}</span><span class="sub gold-t">${trText(c)}</span>${jobReqText(c) ? `<span class="sub muted">추가 조건: ${jobReqText(c)}</span>` : ''}${why ? `<span class="sub red-t">${why}</span>` : ''}</div><button type="button" class="btn sm gold" data-mact="promo" data-c="${c}"${why ? ' disabled' : ''}>전직 ${fmt(Q.fee)}G</button></div>`; }).join('');
-  const post = isHealer(a.cls) && S.bld.temple ? `<div class="li"><div class="grow"><span>신전 치유사</span><span class="sub">${a.post ? '신전에서 환자를 돌보고 있어요. 원정에는 나가지 않아요.' : `신전에 두면 환자를 하루 +${Math.round(healPow(a))}씩 치료해요.${SURGEONS.includes(a.cls) ? ' 수술도 해요.' : ''}`}</span></div><button type="button" class="btn sm${a.post ? '' : ' gold'}" data-mact="post"${idle && !a.inj && (a.post || healers().length < healerSlots()) ? '' : ' disabled'}>${a.post ? '내리기' : `배치 ${healers().length}/${healerSlots()}`}</button></div>` : '';
+  const post = isHealer(a.cls) && S.bld.temple ? `<div class="li"><div class="grow"><span>대성당 치유사</span><span class="sub">${a.post ? '대성당에서 환자를 돌보고 있어요. 원정에는 나가지 않아요.' : `대성당에 두면 환자를 하루 +${Math.round(healPow(a))}씩 치료해요.${SURGEONS.includes(a.cls) ? ' 수술도 해요.' : ''}`}</span></div><button type="button" class="btn sm${a.post ? '' : ' gold'}" data-mact="post"${idle && !a.inj && (a.post || healers().length < healerSlots()) ? '' : ' disabled'}>${a.post ? '내리기' : `배치 ${healers().length}/${healerSlots()}`}</button></div>` : '';
   const tab = UI.advTab || 'sum';
   const tabs = [['sum', '개요'], ['stat', '능력치'], ['job', '전직'], ['skill', '스킬'], ['gear', '장비'], ['etc', '관리']];
   const bar = `<div class="tabs adv">${tabs.map(([id, n]) => `<button type="button" class="tab${tab === id ? ' on' : ''}" data-mact="atab" data-t="${id}">${n}</button>`).join('')}</div>`;
   const notes = `${idle ? '' : '<div class="sub red-t">원정 중에는 보기만 할 수 있어요.</div>'}
-    ${a.inj ? `<div class="sec"><b>부상</b><span>${S.bld.temple ? '신전' : '여관 방'}에서 치료 중</span></div><div class="list">${careRow(a, healPlan(), 'mact')}</div>` : ''}
+    ${a.inj ? `<div class="sec"><b>부상</b><span>${S.bld.temple ? '대성당' : '여관 방'}에서 치료 중</span></div><div class="list">${careRow(a, healPlan(), 'mact')}</div>` : ''}
     ${(a.sleep || 0) >= SLEEP.block ? `<div class="sub warn">숙면 피로 ${Math.round(a.sleep)} · ${SLEEP.block} 아래로 내려갈 때까지 여관에서 자야 원정에 나갈 수 있어요.</div>` : ''}`;
   let body = '';
   if (tab === 'sum') body = `
@@ -484,7 +484,7 @@ function advDetail(a) {
     <div class="list">${slots}${wagonSlotRows(a)}</div>
     <div class="sub muted">합성은 대장간에서, 룬 새기기 · 희귀 이상 장비의 옵션 재감정은 마탑에서 해요.</div>${notes}`; }
   else body = `
-    ${post ? `<div class="sec" style="margin-top:0"><b>신전</b><span>치유사 배치</span></div><div class="list">${post}</div>` : ''}
+    ${post ? `<div class="sec" style="margin-top:0"><b>대성당</b><span>치유사 배치</span></div><div class="list">${post}</div>` : ''}
     <div class="sec"><b>이력</b><span>${CLASSES[a.cls].name} Lv${a.lv}</span></div>
     <div class="card"><div class="sub">${esc(a.bio)}</div><div class="stats"><span>처치 <b>${fmt(a.kills || 0)}</b></span><span>개인 명성 <b>${Math.floor(a.pf || 0)}</b></span><span>봉급 <b>${fmt(salaryOf(a))}G/월</b></span><span>훈련 <b>${trainedTotal(a)}</b>번</span></div></div>
     ${a.lv >= RETIRE_LV ? `<div class="sec"><b>은퇴</b><span>명예의 전당</span></div><div class="row"><span class="sub grow">Lv${a.lv}이에요. 명예의 전당에 동상을 세우고 은퇴시킬 수 있어요.</span><button type="button" class="btn sm gold" data-act="sub" data-id="hall">전당 열기</button></div>` : ''}
@@ -531,7 +531,7 @@ function ammoBrief(a) {
   return out.length ? ' · ' + out.join(' · ') : '';
 }
 function memberRow(a, btns) {
-  const d = derive(a), why = cantGo(a) ? (a.inj ? INJ[a.inj.sev].name : a.post ? '신전 근무' : (a.sleep || 0) >= SLEEP.block ? '자는 중' : '') : '';
+  const d = derive(a), why = cantGo(a) ? (a.inj ? INJ[a.inj.sev].name : a.post ? '대성당 근무' : (a.sleep || 0) >= SLEEP.block ? '자는 중' : '') : '';
   return `<div class="li mrow tap" data-act="advopen" data-id="${a.id}" role="button" tabindex="0" aria-label="${esc(a.name)} 정보"><img class="por" src="${portrait(a)}" alt=""><div class="grow stack"><span>${esc(a.name)} <span class="muted">${CLASSES[a.cls].name} Lv${a.lv}</span> <span class="mrow-i" aria-hidden="true">정보 ›</span>${why ? ` <span class="red-t">${why}</span>` : ''}</span><span class="sub">HP ${pct(a.hp, d.maxHp)}% · MP ${pct(a.mp, d.maxMp)}%${(a.fat || 0) > 0 ? ` · 피로 ${Math.round(a.fat)}` : ''}${ammoBrief(a)}</span></div><div class="btns">${btns}</div></div>`;
 }
 // 어느 파티에도 없는 길드원: 파티에 넣는 단추가 파티마다 하나씩

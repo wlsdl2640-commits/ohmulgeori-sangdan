@@ -219,7 +219,7 @@ const mskSta = (s, f) => (s.sta === 'el' ? EL_STA[mskEl(s, f)] || null : s.sta |
 /* ── 새 치료 소모품 · 조제법 ── */
 Object.assign(ITEMS, {
   eyedrop:  { name: '안약', v: 60, w: 1, icon: 'potion', c: '#a8c8ff', sup: 1, cure: ['blind'], desc: '눈에 넣으면 눈멂이 걷힌다.' },
-  holyvial: { name: '성수', v: 90, w: 1, icon: 'potion', c: '#f8f0c8', sup: 1, cure: ['curse'], desc: '신전에서 축복한 물. 저주를 씻어 낸다.' }
+  holyvial: { name: '성수', v: 90, w: 1, icon: 'potion', c: '#f8f0c8', sup: 1, cure: ['curse'], desc: '대성당에서 축복한 물. 저주를 씻어 낸다.' }
 });
 ITEMS.antidote.cure.push('venom'); ITEMS.antidote.desc = '중독과 맹독을 푼다.';
 ITEMS.warmer.cure.push('freeze'); ITEMS.warmer.desc = '얼어붙은 몸을 덥혀 냉기와 빙결을 푼다.';

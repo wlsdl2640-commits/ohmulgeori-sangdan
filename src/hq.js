@@ -13,7 +13,7 @@ const FLOOR_INFO = {
   alchemy:  { name: '연금술 공방', win: 'b:alchemy' },
   kitchen:  { name: '주방', win: 'b:kitchen' },
   training: { name: '훈련소', win: 'adv' },
-  temple:   { name: '신전', win: 'b:temple' },
+  temple:   { name: '대성당', win: 'b:temple' },
   inn:      { name: '여관', win: 'adv' },
   pen:      { name: '사육장', win: 'b:pen' },
   farm:     { name: '재배소', win: 'b:farm' },   // 빌드 65: 비닐하우스 (farm68.js)

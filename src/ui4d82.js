@@ -84,7 +84,7 @@ body.ui4w .ui4back{display:none}
 })();
 // ───────── 길드원 창 목록 카드 시안 (회의 f4 2 — 카드에는 초상 · 이름 · 직업 · 레벨 · 자격증 · 차수 · 상태 · 장비 칸만, 스킬 나열은 뺀다) ─────────
 //   window.UI4D_ADV = 'A' 간결 카드 한 줄씩 · 'B' 카드 격자(넓으면 3 ~ 4칸, 좁으면 2칸) · 'C' 표 한 줄
-const ui4State = a => { const p = partyOf(a.id); if (a.inj) return ['부상', 'red-t']; if (a.status === 'away') return [`원정 중 · ${p ? esc(p.name) : ''}`, 'gold-t']; if (a.post) return ['신전 치유사', '']; return [p ? `대기 · ${esc(p.name)}` : '대기', 'ok-t']; };
+const ui4State = a => { const p = partyOf(a.id); if (a.inj) return ['부상', 'red-t']; if (a.status === 'away') return [`원정 중 · ${p ? esc(p.name) : ''}`, 'gold-t']; if (a.post) return ['대성당 치유사', '']; return [p ? `대기 · ${esc(p.name)}` : '대기', 'ok-t']; };
 const _advCard82u = advCard;
 advCard = function (a) {   // eslint-disable-line no-func-assign
   const V0 = typeof window !== 'undefined' && window.UI4D_ADV; if (!V0) return _advCard82u(a);
