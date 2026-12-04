@@ -8,26 +8,32 @@
    · 일러스트: data-talk82.js TALK82_ART(픽셀랩 전신 — tools/saved/talk82). 상체는 위쪽만 보이게 잘라 쓴다. 오른쪽을 보게 그렸고, 등장인물(오른쪽 자리)은 좌우를 뒤집는다.
    · 호감도 0 ~ 3: 단계 하나를 마칠 때마다 +1(최대 3). 본 대화는 인물 탭에서 다시 볼 수 있다. */
 const CHAR82 = {
-  arnold:  { q: 'gerben',  name: '아르놀트 그레이',    tag: '다른 길드 궁수 · 1계층',          bio: '잃어버린 짐까지 꼼꼼히 기록하는 다른 길드의 궁수. 말수가 적고, 떠난 동료의 사격 기록을 아직 품고 다닌다.' },
-  elarien: { q: 'silvaen', name: '엘라리엔 실바노어',  tag: '엘프 묘목지기 · 2계층',            bio: '세계수 왕실에 보낼 묘목을 돌보는 엘프. 협곡의 젖은 흙 턱에 묘목을 잠시 맡겨 둘 자리를 찾는다.' },
+  lennart: { q: 'gerben',  name: '레나르트 그레이',    tag: '펜브란 길드 선임 궁수',           bio: '펜브란 길드의 선임 궁수. 말수가 적고 동료의 물건을 끝까지 챙긴다. 비어 있는 예비 화살통 끈을 아직 메고 다닌다.' },
+  oswin:   { q: 'silvaen', name: '오스윈 던릭',        tag: '리오베른 길드 채석반 광부',       bio: '점토 협곡에서 채석하고 작업길을 보수하는 리오베른 길드의 광부. 무뚝뚝하지만 작업 순서를 꼼꼼히 따진다.' },
   tom:     { q: 'forden',  name: '톰 하빅',            tag: '굴턱 마을 버섯 채집꾼 · 3계층',     bio: '일개미가 버섯밭을 비우는 때를 아는 굴턱 마을 채집꾼. 웃음이 많고 손이 크다.' },
   hermina: { q: 'assoc1',  name: '헤르미나 블랙우드',  tag: '모험가 협회 접수원',              bio: '라비린토스 모험가 협회의 접수원. 새 길드의 첫 의뢰를 맡겼다. 서류에는 엄격하고 사람에게는 다정하다.' }
 };
 const CHAR_OF_Q = {}; for (const k in CHAR82) CHAR_OF_Q[CHAR82[k].q] = k;
+// 인물 탭 그림: 옛 전신 그림이 없으면 정면 대기 첫 장(반 크기)
+function chrArt(k, nm) {
+  if (TALK82_ART[k]) return `<img class="chr-art" src="${TALK82_ART[k]}" alt="${esc(nm)} 전신">`;
+  const F = typeof FRONT82_DATA !== 'undefined' && FRONT82_DATA[k]; if (!F) return '';
+  return `<div class="chr-art front" role="img" aria-label="${esc(nm)} 전신" style="width:${F.w / 2}px;height:${F.h / 2}px;background-image:url(${F.src});background-size:${F.w / 2 * (F.n + 1)}px ${F.h / 2}px"></div>`;
+}
 // 대화: [말하는 쪽 'n'(인물) | 'p'(우리 파티), 글] — {p}는 우리 쪽 말하는 모험가 이름, {g}는 길드 이름
 const TALK82 = {
   gerben: {
-    meet: [['n', '거기, 잠깐. 처음 보는 길드구나. 나는 아르놀트 그레이. 다른 길드 궁수다.'], ['p', '{p}입니다. 무슨 일이세요?'], ['n', '이 밀밭 어딘가에 동료의 화살통이 떨어져 있다. 지난 원정에서 돌아오지 못한 녀석 거야.'], ['n', '허수아비 무리 사이를 지나갈 거라면… 눈여겨봐 줄 수 있겠나.'], ['p', '찾아볼게요. 지나는 길이니까요.']],
+    meet: [['n', '거기, 잠깐. 처음 보는 길드구나. 나는 레나르트 그레이. 펜브란 길드 선임 궁수다.'], ['p', '{p}입니다. 무슨 일이세요?'], ['n', '이 밀밭 어딘가에 동료의 화살통이 떨어져 있다. 지난 원정에서 돌아오지 못한 녀석 거야.'], ['n', '허수아비 무리 사이를 지나갈 거라면… 눈여겨봐 줄 수 있겠나.'], ['p', '찾아볼게요. 지나는 길이니까요.']],
     steps: [
-      [['p', '아르놀트 씨, 화살통을 찾았어요. 그런데 안이 비어 있어요.'], ['n', '…이빨 자국이군. 들늑대가 물어 간 거다.'], ['n', '화살은 상관없어. 녀석의 활 조각이 그 안에 있었을 거야. 늑대 굴을 쫓아 줄 수 있겠나.']],
+      [['p', '레나르트 씨, 화살통을 찾았어요. 그런데 안이 비어 있어요.'], ['n', '…이빨 자국이군. 들늑대가 물어 간 거다.'], ['n', '화살은 상관없어. 녀석의 활 조각이 그 안에 있었을 거야. 늑대 굴을 쫓아 줄 수 있겠나.']],
       [['p', '늑대 굴 앞에서 이걸 찾았어요. 부러진 활 조각이요.'], ['n', '……'], ['n', '고맙다. 들판 끝 돌무더기에 함께 묻어 주고 싶다. 같이 가 주겠나.']],
       [['n', '여기면 바람이 잘 지나간다. 녀석도 좋아할 거야.'], ['p', '좋은 동료였나 봐요.'], ['n', '사격 기록을 남기던 놈이었지. 우리 길드엔 이제 이걸 쓸 사람이 없다. 너희가 가져가라.']]] },
   silvaen: {
-    meet: [['n', '어머, 사람이네요. 놀라게 했다면 미안해요. 저는 엘라리엔 실바노어.'], ['n', '세계수 왕실에 보낼 묘목을 돌보고 있어요. 그런데 이 아이가 지쳐서… 잠시 쉬게 할 흙을 찾고 있답니다.'], ['p', '{p}예요. 저희가 도울 일이 있을까요?'], ['n', '물이 스미는 흙 턱이 있다고 들었어요. 함께 봐 주실래요?']],
+    meet: [['n', '어이, 거기. 리오베른 길드 채석반 오스윈 던릭이오.'], ['p', '{p}입니다. 무슨 일 있으세요?'], ['n', '수로 벽이 무너졌소. 굴턱 마을로 보수용 점토를 보내던 길이 끊겼지.'], ['n', '순서대로 하겠소. 먼저 무너진 물길부터 봐야 하오. 2-8까지 같이 가 주겠소?'], ['p', '좋아요. 앞장설게요.']],
     steps: [
-      [['n', '흙은 좋아요. 촉촉하고 따뜻해요. 그런데…'], ['p', '박쥐들이 어린잎을 뜯어 먹고 있네요.'], ['n', '네. 저 아이들을 조금만 멀리 보내 주시겠어요? 다치게 하지는 말고요… 아니, 어려우려나요.']],
-      [['p', '박쥐들이 물러났어요.'], ['n', '보세요, 잎을 폈어요! 고마워요.'], ['n', '마지막으로 뿌리에 감아 줄 약초가 필요해요. 길드 창고에 있다면 조금만 나눠 주실 수 있을까요?']],
-      [['n', '이름표에 길드 이름도 함께 적었어요. 숲은 도와준 이를 잊지 않거든요.'], ['p', '영광이에요.'], ['n', '왕실 서고에서 옮겨 온 책이 있어요. 여행에 쓸모가 있을 거예요.']]] },
+      [['p', '물길이 무너진 벽 아래로 막혀 있어요. 둑에는 황소벌레가 잔뜩이고요.'], ['n', '역시. 벽은 내가 손보겠소. 하지만 수레가 다닐 둑부터 비워야 하오.'], ['n', '물턱 황소벌레를 열 마리쯤 쫓아 주시오. 그래야 다음 일을 시작할 수 있소.']],
+      [['p', '둑길을 비웠어요.'], ['n', '좋소. 끌로 가장자리를 다시 다졌으니 수레가 넘어지진 않을 거요.'], ['n', '마지막이오. 마을로 보낼 물자국 점토 다섯 개만 길드 창고에서 내주시오.']],
+      [['n', '점토 수레가 떠났소. 굴턱 마을 수로도 곧 막을 수 있을 거요.'], ['p', '순서대로 하니까 금방이네요.'], ['n', '…고맙소. 리오베른 길드 창고에서 꺼내 온 책이오. 하나 골라 가시오.']]] },
   forden: {
     meet: [['n', '오오, 새 얼굴이구먼! 굴턱 마을에 온 걸 환영하네. 나는 톰 하빅, 버섯 따는 사람이지.'], ['p', '{p}입니다. 마을이 조용하네요.'], ['n', '일개미들이 채집길까지 밀려 나와서 말이야. 버섯 정원에 들어가질 못하고 있다네.'], ['n', '정원 안쪽에서 개미들이 언제 자리를 비우는지 좀 봐 주겠나? 해 질 녘이 수상하거든.']],
     steps: [
@@ -233,7 +239,7 @@ function charBox() {
   if (!known.length) return '<div class="sub muted">아직 알게 된 인물이 없어요. 원정에서 만나면 여기에 적혀요.</div>';
   return known.map(k => { const C = CHAR82[k], Q = SQ82[C.q], st = sqState()[C.q], aff = st.aff || 0;
     const seen = (st.seen || []).map(s => `<button type="button" class="btn sm" data-act="talkre" data-q="${C.q}" data-k="${s}">${s === 'meet' ? '첫 만남' : `${+s + 1}단계`}</button>`).join('');
-    return `<div class="card chr"><div class="row">${TALK82_ART[k] ? `<img class="chr-art" src="${TALK82_ART[k]}" alt="${esc(C.name)} 전신">` : ''}<div class="grow stack">
+    return `<div class="card chr"><div class="row">${chrArt(k, C.name)}<div class="grow stack">
       <div class="h">${esc(C.name)} <small>${esc(C.tag)}</small></div><div class="sub">${esc(C.bio)}</div>
       <div class="sub">호감도 <b class="aff">${'♥'.repeat(aff)}${'♡'.repeat(3 - aff)}</b> · 만난 날 ${(st.day || 0) + 1}일째</div>
       <div class="sub">${st.done ? '<span class="ok-t">이야기를 마쳤어요</span>' : `퀘스트 ${st.s + 1}/${Q.steps.length} · ${esc(Q.steps[st.s].txt)}`}</div>
@@ -302,6 +308,7 @@ Object.assign(ACT, { fac82talk: d => talkFac(d.k) });
 @media (prefers-reduced-motion:reduce){#talk82 .tk-box{transition:none}#talk82 .tk-fig{animation:none}}
 .ov-b.talk{background:#8a2a14;color:#fff4d0;cursor:pointer}
 .card.chr .chr-art{width:96px;height:auto;image-rendering:pixelated;margin-right:10px;align-self:flex-start}
+.card.chr .chr-art.front{flex:none;background-repeat:no-repeat}
 .card.chr .aff{color:#c8304a;letter-spacing:2px}`;
   document.head.appendChild(st);
 })();

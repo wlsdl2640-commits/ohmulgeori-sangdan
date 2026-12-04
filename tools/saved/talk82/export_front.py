@@ -7,6 +7,8 @@ G = R / 'tools/saved/talk82/gpt_npc3'
 SRC = {   # CHAR82 키 → 띠 (대표님이 고른 대기)
     'hermina': 'anim/strip_h0.png',    # 헤르미나 블랙우드 h0
     'tom': 'anim6/strip_t0a.png',      # 톰 하빅 t0a
+    'lennart': 'anim5/strip_n0a.png',  # 레나르트 그레이 n0a
+    'oswin': 'anim3/strip_o0c.png',    # 오스윈 던릭 o0c
     'bruno': 'anim15/strip_b0a.png',   # 시설: 브루노 케셀른 b0a
     'isabel': 'anim16/strip_i0b.png',  # 시설: 이사벨 로더넬 i0b
     'sophia': 'anim17/strip_s0c.png',  # 시설: 소피아 웰도른 s0c
