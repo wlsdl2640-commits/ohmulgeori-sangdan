@@ -25,7 +25,7 @@ const FLOOR_INFO = {
 const SEATS = 6;   // 여관 한 장소의 자리 (2층 침대 셋)
 
 /* 빌드 72 (11-21 01:45 사용자): 장소를 세 구역으로 — 미궁탑(협회 시설) · 길드 본부(메인) · 도시 시설. 구역 단추(#zonebar)로 넘어가고, 구역 안에서는 옆으로 넘긴다.
-   미궁탑: 모험가 협회 로비 · 대장간 · 도서관 · 대신전 · 마탑 / 길드 본부: 로비 · 창고 · 모험가 숙소 · 주방 · 연금술 연구실 · 훈련소 · 사육장 · 재배소 · 마구간 · 던전 수거소 · 비행장 / 도시: 선술집 · 항구
+   미궁탑: 모험가 협회 로비 · 대장간 · 도서관 · 대성당 · 마탑 / 길드 본부: 로비 · 창고 · 모험가 숙소 · 주방 · 연금술 연구실 · 훈련소 · 사육장 · 재배소 · 마구간 · 던전 수거소 · 비행장 / 도시: 선술집 · 항구
    like: 아직 그림이 없는 장소가 빌려 쓰는 장면 (협회 로비 = 상점 장면 · 창고 = 던전 수거소 장면 — 빌린 장면은 어디를 눌러도 그 장소의 창) */
 Object.assign(FLOOR_INFO, {
   assoc:     { name: '모험가 협회 로비', win: 'assoc', art: 'assoc' },
@@ -43,7 +43,7 @@ function hqArtView(f) {   // 그림 장면: 화면을 꽉 채우게 자른 그�
   v = mkCanvas(W, H); HQ.views[key] = v; const g = v[1], k = Math.max(W / im.width, H / im.height), sw = W / k, sh = H / k;
   g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(im, (im.width - sw) / 2, im.height - sh, sw, sh, 0, 0, W, H); return v[0];
 }
-FLOOR_INFO.shop.name = '길드 본부 로비'; FLOOR_INFO.inn.name = '모험가 숙소'; FLOOR_INFO.alchemy.name = '연금술 연구실'; FLOOR_INFO.temple.name = '대신전'; FLOOR_INFO.salvage.under = 0; FLOOR_INFO.smithy.under = 0;
+FLOOR_INFO.shop.name = '길드 본부 로비'; FLOOR_INFO.inn.name = '모험가 숙소'; FLOOR_INFO.alchemy.name = '연금술 연구실'; FLOOR_INFO.temple.name = '대성당'; FLOOR_INFO.salvage.under = 0; FLOOR_INFO.smithy.under = 0;
 const HQ_ZONES = {
   tower: { name: '미궁탑', ids: ['assoc', 'gearshop', 'potshop', 'smithy', 'library', 'temple', 'tower'], open: ['assoc', 'gearshop', 'potshop', 'smithy', 'library', 'temple', 'tower'] },   // open: 짓지 않았어도 보이는 장소 (누르면 짓기 창)
   guild: { name: '길드 본부', ids: ['shop', 'warehouse', 'inn', 'kitchen', 'alchemy', 'training', 'pen', 'farm', 'stable', 'airfield'], open: ['shop', 'warehouse', 'inn', 'kitchen', 'alchemy'] },

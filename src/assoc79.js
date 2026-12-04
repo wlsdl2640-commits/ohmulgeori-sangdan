@@ -64,7 +64,7 @@ function lic79Box() {
       <button type="button" class="btn sm${miss ? '' : ' gold'}" data-act="b79lic" data-id="${a.id}"${miss || !idle ? ' disabled' : ''}>심사</button></div>`; });
   L.sort((x, y) => (y.includes('btn sm gold') ? 1 : 0) - (x.includes('btn sm gold') ? 1 : 0));
   return `<div class="sec"><b>자격증 심사</b><span>한 명씩 · 길드에 있을 때</span></div><div class="list">${L.join('') || '<div class="li"><span class="sub muted">길드원이 없어요.</span></div>'}</div>
-    <div class="sec"><b>협회 시설</b><span>미궁탑 · 무료</span></div><div class="sub muted">대장간 · 도서관 · 대신전 · 마탑은 협회 시설이라 길드가 짓지 않고 무료로 써요.</div>`;
+    <div class="sec"><b>협회 시설</b><span>미궁탑 · 무료</span></div><div class="sub muted">대장간 · 도서관 · 대성당 · 마탑은 협회 시설이라 길드가 짓지 않고 무료로 써요.</div>`;
 }
 function plog79Box() {
   return Object.keys(PLOG79).filter(f => FIELDS[f]).map(f => { const [nm, tip] = PLOG79[f], L = b79().log[f];
