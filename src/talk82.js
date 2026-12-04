@@ -106,7 +106,7 @@ startExp = function (p, fid, o) {   // eslint-disable-line no-func-assign
   return r;
 };
 // ── 대화 창 ──
-const TK = { q: null, kind: null, lines: [], i: 0, p: null, done: null };
+const TK = { q: null, kind: null, lines: [], i: 0, p: null, done: null, fac: null };
 function talkSpeaker(p) {
   const team = p ? teamOf(p).filter(a => !a.down) : S.advs.slice(0, 1);
   return team[0] || S.advs[0] || null;
@@ -124,6 +124,7 @@ function talkFront(key) {
 }
 function talkOpen(q, kind, p, onDone) {
   const Q = SQ82[q], st = sqState()[q], T = TALK82[q]; if (!T) { if (onDone) onDone(); return; }
+  TK.fac = null;
   const lines = kind === 'meet' ? T.meet : (T.steps[kind] || []);
   Object.assign(TK, { q, kind, lines, i: 0, p, done: onDone, a: talkSpeaker(p) });
   if (st && st.seen && !st.seen.includes(String(kind))) st.seen.push(String(kind));
@@ -134,7 +135,7 @@ function talkDraw() {
   if (!box) { box = document.createElement('div'); box.id = 'talk82'; (document.getElementById('app') || document.body).appendChild(box);
     box.addEventListener('click', ev => { const b = ev.target.closest('[data-tk]'); if (!b) { talkNext(); return; } ev.stopPropagation(); if (b.dataset.tk === 'book') talkReward(b.dataset.b); else if (b.dataset.tk === 'skip') { TK.i = TK.lines.length - 1; talkNext(); } }); }
   const L = TK.lines[TK.i]; if (!L) { box.hidden = true; return; }
-  const ck = CHAR_OF_Q[TK.q], C = CHAR82[ck], a = TK.a, me = L[0] === 'p';
+  const ck = TK.fac || CHAR_OF_Q[TK.q], C = TK.fac ? FAC82[TK.fac] : CHAR82[ck], a = TK.a, me = L[0] === 'p';
   // 그림 · 두 창 뼈대는 대화가 바뀔 때만 새로 — 같은 대화 안에서는 글과 앞뒤만 바꿔 창이 움직이게
   if (box.dataset.q !== TK.q + ':' + TK.kind) {
     box.dataset.q = TK.q + ':' + TK.kind;
@@ -144,7 +145,7 @@ function talkDraw() {
       <div class="tk-box p off"><div class="tk-name">${esc(myNm)}</div><div class="tk-txt"></div><div class="tk-act"></div></div></div>`;
   }
   const txt = L[1].replace(/\{p\}/g, a ? a.name : '길드').replace(/\{g\}/g, (S.company || '우리 길드'));
-  const last = TK.i === TK.lines.length - 1, Q = SQ82[TK.q], st = sqState()[TK.q], reward = last && TK.kind === Q.steps.length - 1 && st && !st.done && st.s === Q.steps.length - 1;
+  const last = TK.i === TK.lines.length - 1, Q = SQ82[TK.q], st = TK.fac ? null : sqState()[TK.q], reward = !TK.fac && last && TK.kind === Q.steps.length - 1 && st && !st.done && st.s === Q.steps.length - 1;
   const on = box.querySelector(me ? '.tk-box.p' : '.tk-box.n'), off = box.querySelector(me ? '.tk-box.n' : '.tk-box.p');
   on.querySelector('.tk-txt').textContent = txt;
   on.querySelector('.tk-act').innerHTML = reward ? `<div class="tk-pick"><span>스킬북 하나를 고르세요 · ${fmt(Q.gold)}G</span>${Q.books.map(b => `<button type="button" class="btn sm gold" data-tk="book" data-b="${b}">${esc(SKILLS[b].name)} <small>${esc(skTag(b))}</small></button>`).join('')}</div>`
@@ -155,12 +156,13 @@ function talkDraw() {
 }
 function talkNext() {
   if (!TK.q) return;
+  if (TK.fac) { if (TK.i < TK.lines.length - 1) { TK.i++; talkDraw(); } else talkClose(); return; }
   const Q = SQ82[TK.q], st = sqState()[TK.q], last = TK.i >= TK.lines.length - 1;
   if (last && TK.kind === Q.steps.length - 1 && st && !st.done) return;   // 마지막은 보상을 골라야 닫힌다
   if (!last) { TK.i++; talkDraw(); return; }
   talkClose();
 }
-function talkClose() { const box = document.getElementById('talk82'); if (box) { box.hidden = true; box.dataset.q = ''; } const f = TK.done; TK.q = null; if (f) f(); renderPanel && renderPanel(true); saveGame(); }
+function talkClose() { const box = document.getElementById('talk82'); if (box) { box.hidden = true; box.dataset.q = ''; } const f = TK.done; TK.q = null; TK.fac = null; if (f) f(); renderPanel && renderPanel(true); saveGame(); }
 function talkReward(book) {
   const id = TK.q, st = sqState()[id];
   st.wait = 0; const m = sqReport(id, book);
@@ -246,6 +248,36 @@ PANELS.assoc = () => {
   return head + `<div class="sec"><b>알게 된 인물</b><span>호감도 · 퀘스트 · 지난 대화</span></div>` + charBox();
 };
 // ── 모양 ──
+// ── 12-05 시설 인물 대화: 미궁탑 협회 시설 넷(굴턱 마을 시설은 마을이 생기면) ──
+// 대사는 회의 g2 성격 · 표시만 바탕으로 한 임시 인사 — 새 설정은 넣지 않음
+const FAC82 = {
+  bruno:  { bld: 'smithy',  name: '브루노 케셀른',   tag: '미궁탑 대장간 책임자', lines: [
+    ['n', '대장간에 온 걸 환영하네. 여기 책임자 브루노 케셀른일세.'], ['n', '만들 물건이 있으면 말하게. 언제 받을 수 있는지는 내가 정하고, 정한 날은 반드시 지키지.'],
+    ['p', '{p}입니다. 믿음직하네요.'], ['n', '부속품만 넉넉히 가져오게. 나머지는 망치가 알아서 하니까.']] },
+  isabel: { bld: 'library', name: '이사벨 로더넬',   tag: '미궁탑 도서관 기록 사서', lines: [
+    ['n', '도서관에 오신 걸 환영해요. 기록 사서 이사벨 로더넬이에요.'], ['n', '{g}의 원정 기록도 여기 쌓이고 있어요. 지난번과 달라진 길이 있으면 꼭 알려 주세요.'],
+    ['p', '그런 것까지 다 기억하세요?'], ['n', '작은 차이가 다음 원정대를 살리거든요.']] },
+  sophia: { bld: 'temple',  name: '소피아 웰도른',   tag: '대성당 치유 책임자', lines: [
+    ['n', '어서 오세요. 대성당 치유 책임자 소피아 웰도른이에요.'], ['n', '다친 분이 있으면 데려오세요. 어디가 어떻게 아픈지, 끝까지 들을게요.'],
+    ['p', '{p}예요. 든든하네요.'], ['n', '서두르지 않아도 돼요. 낫는 데는 시간도 약이니까요.']] },
+  judith: { bld: 'tower',   name: '유디트 렌바르트', tag: '마탑 마법 연구관', lines: [
+    ['n', '잠깐만요, 이것만 적고요… 됐다. 마탑 마법 연구관 유디트 렌바르트예요.'], ['n', '룬을 새기거나 장비 옵션을 다시 감정하고 싶으면 여기로 와요.'],
+    ['p', '바빠 보이시네요.'], ['n', '결과는 나온 순간 적어야 해요. 미루면 반드시 틀리게 기억하거든요.']] }
+};
+const FAC_OF_BLD = {}; for (const k in FAC82) FAC_OF_BLD[FAC82[k].bld] = k;
+function talkFac(k) {
+  const F = FAC82[k]; if (!F || TK.q) return;
+  Object.assign(TK, { q: 'fac:' + k, kind: 0, lines: F.lines, i: 0, p: null, done: null, fac: k, a: talkSpeaker(null) });
+  (S.fac82 = S.fac82 || {})[k] = 1;
+  talkDraw();
+}
+const _panelB82t = PANELS.b;
+PANELS.b = w => {   // 시설 창 맨 위에 인물 · 말 걸기, 처음 열 때는 저절로 인사
+  const k = FAC_OF_BLD[w.b], F = FAC82[k]; if (!F) return _panelB82t(w);
+  if (!(S.fac82 && S.fac82[k])) setTimeout(() => talkFac(k), 200);
+  return `<div class="card"><div class="row"><div class="grow stack"><span class="h">${esc(F.name)}</span><span class="sub">${esc(F.tag)}</span></div><button type="button" class="btn sm" data-act="fac82talk" data-k="${k}">말 걸기</button></div></div>` + _panelB82t(w);
+};
+Object.assign(ACT, { fac82talk: d => talkFac(d.k) });
 (function () {
   if (typeof document === 'undefined' || !document.head || document.getElementById('talk82css')) return;
   const st = document.createElement('style'); st.id = 'talk82css';
