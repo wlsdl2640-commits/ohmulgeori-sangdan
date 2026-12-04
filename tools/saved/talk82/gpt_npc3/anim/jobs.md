@@ -45,3 +45,8 @@
 - 픽셀랩: 1차 28장(시험 2 포함) · 소매 끝 12장 · 40장 다시 116장 = 156장.
 - 4차 회중시계(12-02 대표님 「회중시계가 손 안으로 오고, 정면에서는 손등이랑 살짝 튀어나온 회중시계 뒷면만 보이는 형태」): 끝 장 `end6_back.png` = endst_m6에서 시계를 돌린 edit_image_pro_flash 시안 둘(177e0039 · c29ff066 — 얼굴 · 넥타이까지 바뀜) 가운데 c29ff066의 손 · 시계 뒷면 · 손목(x 64 ~ 100, y 54 ~ 92)만 옮기고, 옛 시계 판 자리(x 84 ~ 110, y 40 ~ 76)는 기본 그림(뒷짐이라 앞이 깨끗함)의 넥타이 · 조끼로 메움. 그 끝 장을 고정해 40장 두 벌(1b0fd203 seed 11 · 7ddf2eee seed 29) → seed 11을 씀(seed 29는 가운데 장에서 넥타이가 흰 셔츠로 바뀜). 픽셀랩 28장.
   - **대표님 「처음부터 기본 자세에 프롬프트 넣어서 뽑아, 니가 직접 수정한 거에서 하지 말고」 → 위 판은 버림(end6_back.png 지움).** 기본 그림 + 지시만, 끝 장 고정 없이 40장 세 벌(be620016 seed 11 — 3/4으로 돎 · 281ca68c seed 29 · b22e5092 seed 47) → **seed 47**(처음부터 끝까지 정면, 손안에 쥔 시계 금빛 윗부분만 손가락 위로, 흰 판 안 보임). 지시: `Facing the viewer the whole time, without turning his body: with his right white-bandaged hand he slowly takes the gold pocket watch out of his waistcoat pocket, flips the lid open and raises it in front of his chest, holding it inside his hand with the watch face turned toward himself, so the viewer sees only the back of his bandaged hand and the small rounded gold back of the watch peeking out above his fingers, never the white watch face. He looks down at the watch, then raises his eyes to the viewer. …` 픽셀랩 15장.
+
+## 12-04 m5 다시(코트 안에 팔이 또 있던 것 고침)
+- 처음/끝 = 예전 fin_m5/00 · 40, 지시: 팔을 내린 채 어깨를 젖혀 코트가 등 뒤로 흘러내림(코트를 벌리지 않음)
+- 시드 11·47·61(예전 지시 다시) 모두 코트를 벌릴 때 손이 또 생김 → 새 지시 61·23·89 중 **23**(2cb024da-954b-4613-97e0-69d08d96cb02) 채택, 89는 색이 바뀜
+- strip_m5.png 교체
