@@ -382,6 +382,12 @@ html, body { overflow-x: hidden; }
 .tri.l { border-right: 7px solid currentColor; border-left: 0; }
 .tri.r { border-left: 7px solid currentColor; border-right: 0; }
 #hero-cv { width: 132px; height: 148px; image-rendering: pixelated; }
+.hero-stage.fig { width: auto; padding: 6px 0 8px; }   /* 빌드 82: 정면 대기(176 × 256) */
+.hero-fig { image-rendering: pixelated; background-repeat: no-repeat; animation: heroidle 4s steps(40) infinite; }
+@keyframes heroidle { from { background-position: 0 0; } to { background-position: var(--hf-end) 0; } }
+@media (prefers-reduced-motion: reduce) { .hero-fig { animation: none; } }
+.hero-stage.fig + .hero-side .hero-sk { grid-template-columns: repeat(2, 50px); }
+.hero-stage.fig .hero-nav, .hero-stage.fig .hero-xp { padding: 0 4px; }
 .hero-lv { font-size: 15px; font-family: var(--font15); font-weight: 700; line-height: 1; color: #ffd84a; letter-spacing: 0; text-shadow: 2px 2px 0 #3a2a14, -1px 0 0 #3a2a14, 0 -1px 0 #3a2a14, 1px 0 0 #3a2a14, 0 1px 0 #3a2a14, -1px -1px 0 #3a2a14, 1px -1px 0 #3a2a14, -1px 1px 0 #3a2a14; }
 .hero-lv small { font-size: 12px; color: #ffe8a0; }
 .hero-xp { display: flex; align-items: center; gap: 4px; width: 100%; }

@@ -640,6 +640,14 @@ function heroPortrait(a, z, W, H) {
   return (HPOR[key] = c.toDataURL());
 }
 
+/* 빌드 82: 모험가 정면 숨쉬기 대기(12-04 「우리 모험가 일러스트는 모험가 창에만」) — 기본 직업 그림 · 40장 0.1초
+   그림은 한 번만 <style>에 넣고(창을 다시 그릴 때마다 큰 글을 안 만들게) 숨 박자는 시계에 맞춰 이어 간다 */
+const HFIG = {};
+function heroFront(a) {
+  const k = 'adv_' + jobBase(a.cls), F = typeof FRONT82_DATA !== 'undefined' && FRONT82_DATA[k]; if (!F) return '';
+  if (!HFIG[k]) { const st = document.createElement('style'); st.textContent = `.hero-fig.${k}{width:${F.w}px;height:${F.h}px;background-image:url(${F.src});background-size:${F.w * (F.n + 1)}px ${F.h}px;--hf-end:-${F.w * F.n}px}`; document.head.appendChild(st); HFIG[k] = 1; }
+  return `<div class="hero-fig ${k}" role="img" aria-label="${esc(a.name)} 전신" style="animation-delay:-${((performance.now() / 1000) % 4).toFixed(2)}s"></div>`;
+}
 // 빌드 66: 오른쪽 위 큰 초상(heroBust — 머리 · 어깨를 잘라 어두운 칸에)은 사용자 요청으로 뺐다
 /* ───────── 화면 ───────── */
 const ARR_L = '<span class="tri l"></span>', ARR_R = '<span class="tri r"></span>';
@@ -652,13 +660,14 @@ function heroPanel(a) {
     else hexes.push(`<div class="hex empty" title="빈 스킬 칸"><img src="${hexURL(null)}" alt=""></div>`);
   }
   const p = partyOf(a.id), mates = p ? p.members.map(advById).filter(Boolean) : S.advs.slice(0, 10);
+  const fig = heroFront(a);
   const thumbs = mates.map(m => `<button type="button" class="hthumb${m.id === a.id ? ' on' : ''}" data-mact="hgo" data-aid="${m.id}"><img src="${heroPortrait(m, 2, 50, 60)}" alt=""><span>${esc(m.name)}</span></button>`).join('');
   return `
     <div class="hero">
       <div class="hero-top">
-        <div class="hero-stage">
+        <div class="hero-stage${fig ? ' fig' : ''}">
           <div class="hero-nav"><button type="button" class="hero-arr" data-mact="hprev" aria-label="이전 길드원">${ARR_L}</button><span class="hero-cls">${esc(CLASSES[a.cls].name)}</span><button type="button" class="hero-arr" data-mact="hnext" aria-label="다음 길드원">${ARR_R}</button></div>
-          <canvas id="hero-cv" width="${HERO.W}" height="${HERO.H}"></canvas>
+          ${fig || `<canvas id="hero-cv" width="${HERO.W}" height="${HERO.H}"></canvas>`}
           <div class="hero-lv">Lv.${a.lv}</div>
           <div class="hero-xp"><div class="hbar"><i style="width:${(xp * 100).toFixed(1)}%"></i></div><button type="button" class="hero-mag${UI.heroDet === false ? '' : ' on'}" data-mact="hdet" aria-label="자세히"><img src="${pxURL('mag')}" alt=""></button></div>
         </div>

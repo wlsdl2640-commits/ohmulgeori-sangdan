@@ -13,11 +13,18 @@ SRC = {   # CHAR82 키 → 띠 (대표님이 고른 대기)
     'isabel': 'anim16/strip_i0b.png',  # 시설: 이사벨 로더넬 i0b
     'sophia': 'anim17/strip_s0c.png',  # 시설: 소피아 웰도른 s0c
     'judith': 'anim18/strip_j0a.png',  # 시설: 유디트 렌바르트 j0a
+    # 우리 모험가 (12-04 「모험가 창에만」 — hero.js가 기본 직업으로 고른다)
+    'adv_mage': 'anim9/strip_z0b.png',     # 마법사 z0b
+    'adv_warrior': 'anim10/strip_w0b.png', # 전사 w0b
+    'adv_archer': 'anim11/strip_a0b.png',  # 궁수 a0b
+    'adv_rogue': 'anim12/strip_r0b.png',   # 도적 r0b
+    'adv_cleric': 'anim13/strip_p0b.png',  # 성직자 p0b
+    'adv_porter': 'anim14/strip_q0a.png',  # 짐꾼 q0a
 }
 out = {}
 for k, f in SRC.items():
     p = G / f; im = Image.open(p); n = 41; w = im.width // n
     out[k] = {'w': w, 'h': im.height, 'n': n - 1, 'src': 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode()}
-js = '/* 빌드 82 새 대화 창 정면 대기 띠 (tools/saved/talk82/export_front.py, 손으로 고치지 말 것) — talk82.js가 쓴다 */\nconst FRONT82_DATA = ' + json.dumps(out, ensure_ascii=False) + ';\n'
+js = '/* 빌드 82 새 대화 창 정면 대기 띠 (tools/saved/talk82/export_front.py, 손으로 고치지 말 것) — talk82.js · hero.js(adv_*)가 쓴다 */\nconst FRONT82_DATA = ' + json.dumps(out, ensure_ascii=False) + ';\n'
 (R / 'src/data-front82.js').write_text(js, encoding='utf-8')
 print({k: (v['w'], v['h'], v['n'], len(v['src'])) for k, v in out.items()})
