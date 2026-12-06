@@ -389,6 +389,45 @@ html, body { overflow-x: hidden; }
 .hero-stage.fig + .hero-side .hero-sk { grid-template-columns: repeat(2, 50px); }
 .hero-stage.fig + .hero-side .hero-sk .hex:nth-child(3n+2) { transform: none; }
 .hero-stage.fig + .hero-side .hero-sk .hex:nth-child(even) { transform: translateY(26px); }
+/* 빌드 83 시안: 스킬 칸 새 모양 (window.HSK) */
+.hsk { width: 100%; display: grid; gap: 4px; image-rendering: pixelated; }
+.hsk * { box-sizing: border-box; }
+.hsk img { display: block; width: 36px; height: 42px; image-rendering: pixelated; }
+.hsk-pip { display: flex; gap: 2px; }
+.hsk-pip i { width: 6px; height: 6px; background: #3a2a18; box-shadow: 0 0 0 1px #7a5a30; }
+.hsk-pip i.on { background: #ffd84a; box-shadow: 0 0 0 1px #8a5a10; }
+.max .hsk-pip i.on { background: #8af070; box-shadow: 0 0 0 1px #2a6a1a; }
+/* A 목록 */
+.hsk-mA { align-content: center; }
+.hsk-row { display: flex; align-items: center; gap: 5px; padding: 2px 4px 2px 2px; background: #f4e4b8; border: 2px solid #6a4420; box-shadow: inset 0 -2px 0 #c8a868; }
+.hsk-row img { width: 24px; height: 28px; border: 2px solid #2a1a0c; }
+.hsk-row .hsk-tx { min-width: 0; display: grid; gap: 2px; }
+.hsk-row b { font-size: 12px; line-height: 1.1; color: #3a2612; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hsk-row.empty { background: #d8c49a; border-style: dashed; box-shadow: none; }
+.hsk-row.empty b { color: #8a7050; font-weight: 400; }
+.hsk-hole { width: 28px; height: 32px; flex: none; background: #2a2018; border: 2px solid #4a3a28; }
+/* B 네모 석판 두 줄 (옆 칸 폭 약 80px) */
+.hsk-mB { grid-template-columns: repeat(2, 36px); justify-content: center; gap: 6px; }
+.hsk-tile { width: 36px; height: 46px; display: grid; justify-items: center; align-content: start; gap: 2px; padding: 3px 0; background: #5a3e22; border: 2px solid #2a1a0c; box-shadow: inset 0 0 0 1px #c8a060; }
+.hsk-tile img { width: 24px; height: 28px; border: 1px solid #1a1008; }
+.hsk-tile .hsk-pip { gap: 1px; } .hsk-tile .hsk-pip i { width: 4px; height: 4px; }
+.hsk-tile.empty { background: #3a2a1a; box-shadow: inset 0 0 0 1px #6a5032; }
+.hsk-tile.max { box-shadow: inset 0 0 0 1px #ffe07a; border-color: #7a5010; }
+/* C 그림 아래 가로 한 줄: 기본 넷은 크게 · 레벨로 여는 다섯은 작게(잠긴 칸도) */
+.hsk-mC { display: flex; align-items: flex-end; justify-content: center; gap: 8px; padding: 6px 4px; background: #e8d4a0; border: 8px solid transparent; border-image: var(--f-inset) 4 fill; }
+.hsk-big { display: flex; gap: 4px; }
+.hsk-sm { display: grid; grid-template-columns: repeat(3, 30px); gap: 3px; padding-left: 8px; border-left: 2px dotted #a88a58; }
+.hsk-c { display: grid; justify-items: center; align-content: center; gap: 3px; background: #4a3420; border: 2px solid #2a1a0c; box-shadow: inset 0 0 0 2px #b8905a; }
+.hsk-c.big { width: 44px; height: 56px; }
+.hsk-c.big img { width: 30px; height: 35px; }
+.hsk-c:not(.big) { width: 30px; height: 26px; }
+.hsk-c:not(.big) img { width: 16px; height: 19px; }
+.hsk-c:not(.big) .hsk-pip { display: none; }
+.hsk-c.big .hsk-pip i { width: 5px; height: 5px; }
+.hsk-c.empty { background: #2e2218; box-shadow: inset 0 0 0 2px #6a5032; }
+.hsk-c.lock { background: #1e1812; box-shadow: none; border-color: #4a3a28; }
+.hsk-c.lock span { font-size: 9px; letter-spacing: -1px; color: #a89070; font-family: var(--font15); }
+.hsk-c.max { box-shadow: inset 0 0 0 2px #ffe07a; }
 .hero-stage.fig .hero-nav, .hero-stage.fig .hero-xp { padding: 0 4px; }
 .hero-lv { font-size: 15px; font-family: var(--font15); font-weight: 700; line-height: 1; color: #ffd84a; letter-spacing: 0; text-shadow: 2px 2px 0 #3a2a14, -1px 0 0 #3a2a14, 0 -1px 0 #3a2a14, 1px 0 0 #3a2a14, 0 1px 0 #3a2a14, -1px -1px 0 #3a2a14, 1px -1px 0 #3a2a14, -1px 1px 0 #3a2a14; }
 .hero-lv small { font-size: 12px; color: #ffe8a0; }
