@@ -387,6 +387,8 @@ html, body { overflow-x: hidden; }
 @keyframes heroidle { from { background-position: 0 0; } to { background-position: var(--hf-end) 0; } }
 @media (prefers-reduced-motion: reduce) { .hero-fig { animation: none; } }
 .hero-stage.fig + .hero-side .hero-sk { grid-template-columns: repeat(2, 50px); }
+.hero-stage.fig + .hero-side .hero-sk .hex:nth-child(3n+2) { transform: none; }
+.hero-stage.fig + .hero-side .hero-sk .hex:nth-child(even) { transform: translateY(26px); }
 .hero-stage.fig .hero-nav, .hero-stage.fig .hero-xp { padding: 0 4px; }
 .hero-lv { font-size: 15px; font-family: var(--font15); font-weight: 700; line-height: 1; color: #ffd84a; letter-spacing: 0; text-shadow: 2px 2px 0 #3a2a14, -1px 0 0 #3a2a14, 0 -1px 0 #3a2a14, 1px 0 0 #3a2a14, 0 1px 0 #3a2a14, -1px -1px 0 #3a2a14, 1px -1px 0 #3a2a14, -1px 1px 0 #3a2a14; }
 .hero-lv small { font-size: 12px; color: #ffe8a0; }
