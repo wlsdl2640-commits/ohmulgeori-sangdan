@@ -286,7 +286,7 @@ PANELS.b = w => {
   if (!seen || !UI.tkl83 || UI.tkl83.k !== k) UI.tkl83 = { k, i: 0 };
   const body = _panelB82t(w), D = FRONT82_DATA[k], bg = typeof ROOM_ART !== 'undefined' && ROOM_ART[w.b] ? ROOM_ART[w.b] : '';
   const L = F.lines, i = Math.min(UI.tkl83.i, L.length - 1), ln = L[i], me = ln[0] === 'p', who = me ? (talkSpeaker(null) || {}).name || '우리 길드' : F.name;
-  const txt = esc(ln[1].replace('{p}', who).replace('{g}', S.name || '우리 길드'));
+  const txt = esc(ln[1].replace(/{p}/g, who).replace(/{g}/g, S.company || '우리 길드'));
   const fig = D ? `<div class="tkl-fig" style="background-image:url(${D.src});--fw:${D.w}px;--fh:${D.h}px;--fe:-${D.w * D.n}px"></div>` : '';
   const npc = `<div class="tkl-n" style="background-image:url(${bg})"><div class="tkl-tag"><b>${esc(F.name)}</b><span>${esc(F.tag)}</span></div>${fig}
     <div class="tkl-box${me ? ' me' : ''}"><b>${esc(me ? who : F.name)}</b><div>${txt}</div><div class="tkl-ft"><span>${i + 1} / ${L.length}</span><button type="button" class="btn sm gold" data-act="tkl83" data-k="${k}">${i + 1 < L.length ? '다음 ▸' : '처음부터'}</button></div></div></div>`;
