@@ -1,9 +1,6 @@
-/* 빌드 82 — UI 4단계 시안: 파티 창 (11-30 대표님 「승인할게 여러 개 만들어서 시안으로」 · 회의 f4)
-   게임에는 꺼 둠 — window.UI4D = 'A' | 'B' | 'C'일 때만 원정대 창을 새 배치로 그린다(시안 찍기용). 내용은 지금 파티 카드(_partyCard82)를 묶음별로 나눠 다시 놓는다.
-   A = 세 묶음 탭(현황 · 개입 / 편성 · 출발 / 방침 · 비콘) — 회의 추천
-   B = 왼쪽 파티 목록 + 오른쪽 고른 파티(세 묶음 탭) — 넓은 화면 두 칸 · 좁으면 목록 → 상세 한 화면씩
-   C = 한 화면 + 접기(현황은 펼침 · 나머지는 접음)
-   공통: 위쪽 「결정 대기」 띠 — 던전 입구 · 이야기를 기다리는 파티를 이름과 함께, 누르면 그 파티로. 넓은 화면은 창을 화면 7 ~ 8할로(body.ui4w). */
+/* 빌드 82 — UI 4단계: 파티 창 (11-30 대표님 「승인할게 여러 개 만들어서 시안으로」 · 회의 f4 → 12-07 대표님 A 확정)
+   파티 카드(_partyCard82)를 세 묶음 탭(현황 · 개입 / 편성 · 출발 / 방침 · 비콘)으로 나눠 보여 준다. 파티 탭 · 원정대 · 레이드 · 새 파티는 원래 창 그대로.
+   위쪽 「결정 대기」 띠 — 던전 입구 · 이야기를 기다리는 파티를 이름과 함께, 누르면 그 파티로. */
 const UI4_G = [['now', '현황 · 개입'], ['form', '편성 · 출발'], ['pol', '방침 · 비콘']];
 function ui4Split(p) {
   const html = _partyCard82(p), seg = html.split('<div class="sec"'), pick = t => seg.filter(s => s.includes(`<b>${t}</b>`)).map(s => '<div class="sec"' + s).join('');
@@ -27,59 +24,25 @@ function ui4Wait() {
 }
 const ui4Grp = () => (UI4_G.some(g => g[0] === UI.ui4g) ? UI.ui4g : 'now');
 function ui4Tabs(G) { return `<div class="tabs ui4t">${UI4_G.map(([k, n]) => `<button type="button" class="tab${G === k ? ' on' : ''}" data-act="ui4g" data-g="${k}">${n}</button>`).join('')}</div>`; }
-function ui4Summary(p, on) {
-  const e = p.exp, team = teamOf(p), hp = team.length ? team.reduce((s, a) => s + Math.max(0, a.hp) / Math.max(1, derive(a).maxHp), 0) / team.length : 0;
-  const st = e ? whereStr(e) : team.length ? `대기 · ${team.length}명` : '비어 있음', wait = e && (e.wait === 'gate' || e.wait === 'talk');
-  return `<button type="button" class="ui4p${on ? ' on' : ''}${wait ? ' wait' : ''}" data-act="exptab" data-id="${p.id}"><span class="n">${esc(p.name)}${wait ? ' <i>!</i>' : ''}</span><span class="s">${esc(st)}</span>
-    <span class="hpb"><i style="width:${Math.round(hp * 100)}%"></i></span><span class="s">${team.map(a => esc(a.name)).join(' · ') || '—'}${e ? ` · 짐 ${usedOf(p)}/${capOf(p)}` : ''}</span></button>`;
-}
 const _expPanel82u = PANELS.exp;
+// 12-07 대표님 A 확정: 파티 탭(원정대 · 레이드 · 새 파티 그대로) 아래 파티 카드를 세 묶음 탭으로, 맨 위에 「결정 대기」 띠
 PANELS.exp = () => {
-  const V0 = typeof window !== 'undefined' && window.UI4D;
-  if (!V0) return _expPanel82u();
-  const regs = regularParties(); let tab = UI.expTab; if (!regs.some(p => p.id === tab)) tab = regs.some(p => p.id === S.view) ? S.view : regs[0] && regs[0].id;
-  UI.expTab = tab; const p = findP(tab); if (!p) return _expPanel82u();
-  const G = ui4Grp(), parts = ui4Split(p), wait = ui4Wait();
-  if (V0 === 'A') {
-    const bar = `<div class="tabs exp">${regs.map(x => `<button type="button" class="tab${tab === x.id ? ' on' : ''}" data-act="exptab" data-id="${x.id}">${esc(x.name)}<small>${x.exp ? esc(whereStr(x.exp)) : `대기 · ${x.members.length}명`}</small></button>`).join('')}</div>`;
-    return wait + bar + ui4Tabs(G) + `<div class="ui4body">${parts[G]}</div>`;
-  }
-  if (V0 === 'B') {
-    const list = `<div class="ui4list"><div class="sec" style="margin-top:0"><b>파티</b><span>${regs.length}개</span></div>${regs.map(x => ui4Summary(x, x.id === tab)).join('')}</div>`;
-    const det = `<div class="ui4det"><button type="button" class="btn sm ui4back" data-act="ui4list">‹ 파티 목록</button>${ui4Tabs(G)}<div class="ui4body">${parts[G]}</div></div>`;
-    return wait + `<div class="ui4two${UI.ui4det ? ' det' : ''}">${list}${det}</div>`;
-  }
-  // C: 한 화면 + 접기
-  const sec = (k, n, open) => `<details class="card ui4c"${open ? ' open' : ''}><summary><b>${n}</b></summary>${parts[k]}</details>`;
-  const bar = `<div class="tabs exp">${regs.map(x => `<button type="button" class="tab${tab === x.id ? ' on' : ''}" data-act="exptab" data-id="${x.id}">${esc(x.name)}<small>${x.exp ? esc(whereStr(x.exp)) : `대기 · ${x.members.length}명`}</small></button>`).join('')}</div>`;
-  return wait + bar + sec('now', '현황 · 개입', true) + sec('form', '편성 · 출발', !p.exp) + sec('pol', '방침 · 비콘', false);
+  const keep = partyCard, regs = regularParties();
+  partyCard = function (p) {   // eslint-disable-line no-func-assign
+    if (!regs.some(x => x.id === p.id)) return keep(p);
+    const G = ui4Grp(), parts = ui4Split(p);
+    return ui4Tabs(G) + `<div class="ui4body">${parts[G]}</div>`;
+  };
+  let h; try { h = _expPanel82u(); } finally { partyCard = keep; }   // eslint-disable-line no-func-assign
+  return ui4Wait() + h;
 };
 ACT.ui4g = d => { UI.ui4g = d.g; };
-ACT.ui4list = () => { UI.ui4det = 0; };
-const _expTab82u = ACT.exptab; ACT.exptab = d => { if (typeof window !== 'undefined' && window.UI4D === 'B') UI.ui4det = 1; return _expTab82u(d); };
 ACT.ui4go = d => { UI.expTab = +d.id || d.id; UI.ui4g = 'now'; const p = findP(UI.expTab); if (p) { S.view = p.id; if (p.exp && p.exp.wait === 'talk') openWin('battle'); } };
 (function () {
   if (typeof document === 'undefined' || !document.head) return;
   const st = document.createElement('style'); st.textContent = `
 .ui4wait{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;margin-bottom:6px;background:#5a2414;color:#ffe8b0;border:2px solid #c8783a;border-radius:4px;font-size:12px}
-.tabs.ui4t{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0}
-.ui4two{display:grid;grid-template-columns:1fr;gap:10px}
-.ui4two .ui4det{display:none}.ui4two.det .ui4list{display:none}.ui4two.det .ui4det{display:block}
-.ui4p{display:grid;gap:2px;width:100%;text-align:left;margin-bottom:6px;padding:8px 10px;border:2px solid #6a4428;border-radius:4px;background:#2a2018;color:#f2dca4;cursor:pointer}
-.ui4p.on{border-color:#e8b84a;background:#3a2a1a}.ui4p.wait{box-shadow:inset 4px 0 0 #c8402a}
-.ui4p .n{font-weight:700}.ui4p .n i{color:#ff7a5a;font-style:normal}.ui4p .s{font-size:12px;opacity:.85}
-.ui4p .hpb{height:5px;background:#1a1410;border-radius:2px;overflow:hidden}.ui4p .hpb i{display:block;height:100%;background:#5ac85a}
-details.ui4c>summary{cursor:pointer;font-size:15px;font-family:var(--font15);padding:4px 0}
-body.ui4w .win{width:min(1100px,78%)!important}
-body.ui4w .ui4two{grid-template-columns:minmax(220px,30%) 1fr}
-body.ui4w .ui4two .ui4list,body.ui4w .ui4two .ui4det{display:block}
-body.ui4w .ui4back{display:none}
-@media (orientation:landscape){body.ui4w #app{max-width:none!important}}
-@media (max-height:460px){body.ui4w .win{width:100%!important}
- body.ui4w .ui4wait{padding:2px 6px;margin-bottom:4px;font-size:12px} body.ui4w .ui4wait .btn{min-height:24px;padding:1px 8px}
- body.ui4w .tabs.ui4t{margin:3px 0} body.ui4w .tabs.ui4t .tab,body.ui4w .tabs.exp .tab{min-height:26px;padding:2px 6px;font-size:12px}
- body.ui4w .tabs.exp .tab small{display:inline;margin-left:4px} body.ui4w .ui4two{grid-template-columns:minmax(200px,32%) 1fr} body.ui4w .ui4back{display:none}
- body.ui4w .ui4two .ui4list,body.ui4w .ui4two .ui4det{display:block}}`;
+.tabs.ui4t{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0}`;
   document.head.appendChild(st);
 })();
 // ───────── 길드원 창 목록 카드 시안 (회의 f4 2 — 카드에는 초상 · 이름 · 직업 · 레벨 · 자격증 · 차수 · 상태 · 장비 칸만, 스킬 나열은 뺀다) ─────────
