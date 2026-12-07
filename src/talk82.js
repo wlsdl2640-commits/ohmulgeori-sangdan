@@ -278,12 +278,37 @@ function talkFac(k) {
   talkDraw();
 }
 const _panelB82t = PANELS.b;
-PANELS.b = w => {   // 시설 창 맨 위에 인물 · 말 걸기, 처음 열 때는 저절로 인사
+// 12-07 대표님 확정(「왼쪽은 건물 · 시설 창, 오른쪽에 NPC + 어울리는 뒷배경 + 대화창」): 가로 화면은 나란히, 세로 화면은 위에 NPC 장면 · 아래 시설 창
+//   처음 열면 첫 대사부터, 「다음 ▸」로 넘긴다(화면 전체를 덮는 대화 창은 띄우지 않는다)
+PANELS.b = w => {
   const k = FAC_OF_BLD[w.b], F = FAC82[k]; if (!F) return _panelB82t(w);
-  if (!(S.fac82 && S.fac82[k])) setTimeout(() => talkFac(k), 200);
-  return `<div class="card"><div class="row"><div class="grow stack"><span class="h">${esc(F.name)}</span><span class="sub">${esc(F.tag)}</span></div><button type="button" class="btn sm" data-act="fac82talk" data-k="${k}">말 걸기</button></div></div>` + _panelB82t(w);
+  const seen = S.fac82 && S.fac82[k]; (S.fac82 = S.fac82 || {})[k] = 1;
+  if (!seen || !UI.tkl83 || UI.tkl83.k !== k) UI.tkl83 = { k, i: 0 };
+  const body = _panelB82t(w), D = FRONT82_DATA[k], bg = typeof ROOM_ART !== 'undefined' && ROOM_ART[w.b] ? ROOM_ART[w.b] : '';
+  const L = F.lines, i = Math.min(UI.tkl83.i, L.length - 1), ln = L[i], me = ln[0] === 'p', who = me ? (talkSpeaker(null) || {}).name || '우리 길드' : F.name;
+  const txt = esc(ln[1].replace('{p}', who).replace('{g}', S.name || '우리 길드'));
+  const fig = D ? `<div class="tkl-fig" style="background-image:url(${D.src});--fw:${D.w}px;--fh:${D.h}px;--fe:-${D.w * D.n}px"></div>` : '';
+  const npc = `<div class="tkl-n" style="background-image:url(${bg})"><div class="tkl-tag"><b>${esc(F.name)}</b><span>${esc(F.tag)}</span></div>${fig}
+    <div class="tkl-box${me ? ' me' : ''}"><b>${esc(me ? who : F.name)}</b><div>${txt}</div><div class="tkl-ft"><span>${i + 1} / ${L.length}</span><button type="button" class="btn sm gold" data-act="tkl83" data-k="${k}">${i + 1 < L.length ? '다음 ▸' : '처음부터'}</button></div></div></div>`;
+  return `<div class="tkl"><div class="tkl-w">${body}</div>${npc}</div>`;
 };
-Object.assign(ACT, { fac82talk: d => talkFac(d.k) });
+Object.assign(ACT, { fac82talk: d => talkFac(d.k), tkl83: d => { const n = FAC82[d.k].lines.length, c = UI.tkl83 && UI.tkl83.k === d.k ? UI.tkl83.i : 0; UI.tkl83 = { k: d.k, i: (c + 1) % n }; } });
+(function () {
+  if (typeof document === 'undefined' || !document.head) return;
+  const st = document.createElement('style'); st.textContent = `.tkl{display:grid;gap:6px;min-height:100%;grid-template-columns:minmax(0,1fr)}
+.tkl-w{min-width:0;overflow:auto}
+.tkl-n{position:relative;order:-1;height:300px;overflow:hidden;background:#1c1610 center bottom/cover no-repeat;border:3px solid #5a3d1c;box-shadow:inset 0 0 0 2px #c9ac72;image-rendering:auto}
+.tkl-tag{position:absolute;left:6px;top:6px;z-index:2;display:grid;padding:2px 8px;background:rgba(20,12,6,.78);border:2px solid #000;color:#ffe08a;font-size:12px;line-height:1.35}
+.tkl-tag span{color:#e6d3a8;font-size:11px}
+.tkl-fig{position:absolute;left:50%;bottom:58px;width:var(--fw);height:var(--fh);transform:translateX(-50%) scale(.9);transform-origin:50% 100%;image-rendering:pixelated;background-repeat:no-repeat;animation:tkl83 4s steps(40) infinite}
+@keyframes tkl83{from{background-position:0 0}to{background-position:var(--fe) 0}}
+.tkl-box{position:absolute;left:5px;right:5px;bottom:5px;z-index:3;padding:6px 9px;background:#e9d5a4;color:#3a2612;border:3px solid #5a3d1c;box-shadow:inset 0 0 0 2px #f4e6c0,3px 3px 0 rgba(0,0,0,.55);font-size:12.5px;line-height:1.5}
+.tkl-box>b{display:block;color:#7a2a14;font-size:12px}.tkl-box.me>b{color:#2a4a6a}
+.tkl-ft{display:flex;justify-content:space-between;align-items:center;margin-top:3px;font-size:11px;color:#7a5a3a}
+.tkl-ft .btn{min-height:24px;padding:0 8px}
+@media (orientation:landscape){.win:has(.tkl){width:min(860px,88%)}.tkl{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.tkl-n{order:0;position:sticky;top:0;height:calc(100vh - 92px)}}`;
+  document.head.appendChild(st);
+})();
 (function () {
   if (typeof document === 'undefined' || !document.head || document.getElementById('talk82css')) return;
   const st = document.createElement('style'); st.id = 'talk82css';
