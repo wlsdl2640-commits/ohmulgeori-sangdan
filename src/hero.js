@@ -648,8 +648,7 @@ function heroFront(a) {
   if (!HFIG[k]) { const st = document.createElement('style'); st.textContent = `.hero-fig.${k}{width:${F.w}px;height:${F.h}px;background-image:url(${F.src});background-size:${F.w * (F.n + 1)}px ${F.h}px;--hf-end:-${F.w * F.n}px}`; document.head.appendChild(st); HFIG[k] = 1; }
   return `<div class="hero-fig ${k}" role="img" aria-label="${esc(a.name)} 전신" style="animation-delay:-${((performance.now() / 1000) % 4).toFixed(2)}s"></div>`;
 }
-/* 빌드 83 시안: 모험가 창 스킬 칸 새 모양 (12-07 대표님 「스킬칸도 디자인 바꿔야 해」) — window.HSK = 'A' | 'B' | 'C'일 때만, 고르면 하나만 남긴다
-   A 목록(네모 그림 + 이름 + 숙련 눈금) · B 네모 석판 두 줄(그림 + 눈금) · C 기본 네 칸은 크게 · 레벨로 여는 칸은 작게(잠긴 칸도 보임) */
+/* 빌드 83: 모험가 창 스킬 칸 = 목록(네모 그림 + 이름 + 숙련 눈금) — 12-07 대표님 A안 */
 const SQI = {};
 function sqIcoURL(id) {
   if (SQI[id]) return SQI[id];
@@ -661,28 +660,19 @@ function sqIcoURL(id) {
   return (SQI[id] = c.toDataURL());
 }
 const hskPips = lv => `<span class="hsk-pip">${Array.from({ length: SM_MAX }, (_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</span>`;
-function hskAlt(a) {
-  const M = typeof window !== 'undefined' && window.HSK; if (!M) return '';
-  const eq = skEquipped(a), n = skillSlots(a), all = MAX_SKILLS + SKILL_SLOT_LV.length, cells = [];
-  for (let k = 0; k < all; k++) {
-    const id = k < n && eq[k], sk = id && SKILLS[id], lv = sk ? smLv(a, id) : 0, lock = k >= n, need = lock ? SKILL_SLOT_LV[k - MAX_SKILLS] : 0;
-    if (M === 'A') { if (lock) continue; cells.push(sk ? `<div class="hsk-row${lv >= SM_MAX ? ' max' : ''}"><img src="${sqIcoURL(id)}" alt=""><span class="hsk-tx"><b>${esc(sk.name)}</b>${hskPips(lv)}</span></div>` : `<div class="hsk-row empty"><span class="hsk-hole"></span><span class="hsk-tx"><b>빈 칸</b></span></div>`); }
-    else if (M === 'B') { if (lock) continue; cells.push(`<div class="hsk-tile${sk ? '' : ' empty'}${lv >= SM_MAX ? ' max' : ''}" title="${sk ? esc(sk.name) : '빈 스킬 칸'}">${sk ? `<img src="${sqIcoURL(id)}" alt="">` : ''}${sk ? hskPips(lv) : ''}</div>`); }
-    else cells.push(`<div class="hsk-c${k < MAX_SKILLS ? ' big' : ''}${sk ? '' : lock ? ' lock' : ' empty'}${lv >= SM_MAX ? ' max' : ''}" title="${sk ? esc(sk.name) : lock ? 'Lv.' + need + '에 열림' : '빈 스킬 칸'}">${sk ? `<img src="${sqIcoURL(id)}" alt="">` + hskPips(lv) : lock ? `<span>Lv${need}</span>` : ''}</div>`);
+function hskList(a) {
+  const eq = skEquipped(a), n = skillSlots(a), cells = [];
+  for (let k = 0; k < n; k++) {
+    const id = eq[k], sk = id && SKILLS[id], lv = sk ? smLv(a, id) : 0;
+    cells.push(sk ? `<div class="hsk-row${lv >= SM_MAX ? ' max' : ''}" title="${esc(sk.name)} · ${skTag(id)} · 숙련 ${lv}/${SM_MAX}"><img src="${sqIcoURL(id)}" alt=""><span class="hsk-tx"><b>${esc(sk.name)}</b>${hskPips(lv)}</span></div>` : `<div class="hsk-row empty" title="빈 스킬 칸"><span class="hsk-hole"></span><span class="hsk-tx"><b>빈 칸</b></span></div>`);
   }
-  return M === 'C' ? `<div class="hsk hsk-mC"><div class="hsk-big">${cells.slice(0, MAX_SKILLS).join('')}</div><div class="hsk-sm">${cells.slice(MAX_SKILLS).join('')}</div></div>` : `<div class="hsk hsk-m${M}">${cells.join('')}</div>`;
+  return `<div class="hsk hsk-mA">${cells.join('')}</div>`;
 }
 // 빌드 66: 오른쪽 위 큰 초상(heroBust — 머리 · 어깨를 잘라 어두운 칸에)은 사용자 요청으로 뺐다
 /* ───────── 화면 ───────── */
 const ARR_L = '<span class="tri l"></span>', ARR_R = '<span class="tri r"></span>';
 function heroPanel(a) {
   const need = expNeed(a.lv), xp = a.lv >= lvCap(a) ? 1 : Math.min(1, a.exp / need);
-  const slots = skillSlots(a), hexes = [];
-  for (let k = 0; k < slots; k++) {
-    const id = skEquipped(a)[k], s = id && SKILLS[id];   // 빌드 82: 끼운 스킬만
-    if (s) { const lv = smLv(a, id); hexes.push(`<div class="hex${lv >= SM_MAX ? ' max' : ''}" title="${esc(s.name)} · ${skTag(id)} · 숙련 ${lv}/${SM_MAX}"><img src="${hexURL(skillGlyph(s), s.kind, lv >= SM_MAX, id)}" alt=""><span class="hx-n">${lv}/${SM_MAX}</span></div>`); }
-    else hexes.push(`<div class="hex empty" title="빈 스킬 칸"><img src="${hexURL(null)}" alt=""></div>`);
-  }
   const p = partyOf(a.id), mates = p ? p.members.map(advById).filter(Boolean) : S.advs.slice(0, 10);
   const fig = heroFront(a);
   const thumbs = mates.map(m => `<button type="button" class="hthumb${m.id === a.id ? ' on' : ''}" data-mact="hgo" data-aid="${m.id}"><img src="${heroPortrait(m, 2, 50, 60)}" alt=""><span>${esc(m.name)}</span></button>`).join('');
@@ -695,8 +685,8 @@ function heroPanel(a) {
           <div class="hero-lv">Lv.${a.lv}</div>
           <div class="hero-xp"><div class="hbar"><i style="width:${(xp * 100).toFixed(1)}%"></i></div><button type="button" class="hero-mag${UI.heroDet === false ? '' : ' on'}" data-mact="hdet" aria-label="자세히"><img src="${pxURL('mag')}" alt=""></button></div>
         </div>
-        ${window.HSK === 'C' ? '' : `<div class="hero-side">${hskAlt(a) || `<div class="hero-sk">${hexes.join('')}</div>`}</div>`}
-      </div>${window.HSK === 'C' ? hskAlt(a) : ''}
+        <div class="hero-side">${hskList(a)}</div>
+      </div>
       <div class="hero-party">${thumbs}</div>
       <div class="traits hero-traits">${(a.traits || []).map(id => TRAITS[id] ? `<span class="trait${TRAITS[id].job ? ' job' : ''}${TRAITS[id].neg ? ' neg' : ''}" title="${esc(TRAITS[id].desc)}"><b>${TRAITS[id].name}</b></span>` : '').join('')}${a.hero ? '<span class="trait awk"><b>용사</b></span>' : ''}${MAST_IDS.filter(k => mastTier(a, k)).map(k => `<span class="trait mast${mastOn(a, k) ? '' : ' off'}" title="${esc(mastFxText(MASTERY[k].fx[mastTier(a, k) - 1]) + ' · ' + mastCond(k))}"><b>${mastName(k, mastTier(a, k))}</b></span>`).join('')}</div>
     </div>
