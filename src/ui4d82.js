@@ -45,35 +45,16 @@ ACT.ui4go = d => { UI.expTab = +d.id || d.id; UI.ui4g = 'now'; const p = findP(U
 .tabs.ui4t{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0}`;
   document.head.appendChild(st);
 })();
-// ───────── 길드원 창 목록 카드 시안 (회의 f4 2 — 카드에는 초상 · 이름 · 직업 · 레벨 · 자격증 · 차수 · 상태 · 장비 칸만, 스킬 나열은 뺀다) ─────────
-//   window.UI4D_ADV = 'A' 간결 카드 한 줄씩 · 'B' 카드 격자(넓으면 3 ~ 4칸, 좁으면 2칸) · 'C' 표 한 줄
+// ───────── 길드원 창 목록 카드 (회의 f4 2 → 12-07 대표님 A 간결 카드 확정) ─────────
+//   카드에는 초상 · 이름 · 직업 · 레벨 · 자격증 · 차수 · 상태 · HP/MP · 장비 칸만, 스킬 나열은 뺀다
 const ui4State = a => { const p = partyOf(a.id); if (a.inj) return ['부상', 'red-t']; if (a.status === 'away') return [`원정 중 · ${p ? esc(p.name) : ''}`, 'gold-t']; if (a.post) return ['대성당 치유사', '']; return [p ? `대기 · ${esc(p.name)}` : '대기', 'ok-t']; };
-const _advCard82u = advCard;
 advCard = function (a) {   // eslint-disable-line no-func-assign
-  const V0 = typeof window !== 'undefined' && window.UI4D_ADV; if (!V0) return _advCard82u(a);
   const [st, sc] = ui4State(a), nm = esc(typeof fullName82 === 'function' ? fullName82(a) : a.name), tags = `${licTag(a)}${tierTag(a.cls)}`;
-  if (V0 === 'C') return `<button type="button" class="ui4row" data-act="advopen" data-id="${a.id}"><img class="por" src="${portrait(a)}" alt=""><span class="n">${nm}</span><span class="c">${CLASSES[a.cls].name} Lv${a.lv}</span><span class="t">${tags}</span><span class="st ${sc}">${st}</span><span class="b"><span class="bar hp"><i data-hp="${a.id}"></i></span><span class="bar fat"><i data-fat="${a.id}"></i></span></span></button>`;
-  const body = `<div class="h">${nm}</div><div class="sub">${CLASSES[a.cls].name} Lv${a.lv} ${tags}</div><div class="sub ${sc}">${st}</div>
-    <div class="bar hp"><i data-hp="${a.id}"></i></div><div class="bar mp"><i data-mp="${a.id}"></i></div><div class="eqs">${eqIcons(a)}</div>`;
-  if (V0 === 'B') return `<div class="card ui4tile" role="button" tabindex="0" data-act="advopen" data-id="${a.id}"><img class="por" src="${portrait(a)}" alt="">${body}</div><!--ui4t-->`;
-  return `<button type="button" class="card advc ui4adv" data-act="advopen" data-id="${a.id}"><div class="row"><img class="por" src="${portrait(a)}" alt=""><div class="grow">${body}</div></div></button>`;
+  return `<button type="button" class="card advc ui4adv" data-act="advopen" data-id="${a.id}"><div class="row"><img class="por" src="${portrait(a)}" alt=""><div class="grow"><div class="h">${nm}</div><div class="sub">${CLASSES[a.cls].name} Lv${a.lv} ${tags}</div><div class="sub ${sc}">${st}</div>
+    <div class="bar hp"><i data-hp="${a.id}"></i></div><div class="bar mp"><i data-mp="${a.id}"></i></div><div class="eqs">${eqIcons(a)}</div></div></div></button>`;
 };
 (function () {
   if (typeof document === 'undefined' || !document.head) return;
-  const st = document.createElement('style'); st.textContent = `
-.ui4tile .por{width:64px;height:64px}.ui4tile .bar{width:100%}.ui4tile .eqs{justify-content:center}
-.ui4row{display:grid;grid-template-columns:36px minmax(90px,1.3fr) 1fr auto 1fr 90px;align-items:center;gap:8px;width:100%;padding:4px 8px;margin-bottom:3px;background:#2a2018;border:1px solid #6a4428;border-radius:3px;color:#f2dca4;text-align:left;cursor:pointer;font-size:12px}
-.ui4row .por{width:32px;height:32px}.ui4row .n{font-weight:700}.ui4row .b{display:grid;gap:2px}
-.ui4adv .eqs{margin-top:3px}`;
+  const st = document.createElement('style'); st.textContent = `.ui4adv .eqs{margin-top:3px}`;
   document.head.appendChild(st);
 })();
-// 격자 시안(B): 카드들을 격자 상자로 감싼다 (패널 안쪽이 한 칸 그리드라 inline 카드가 흐르지 않음)
-const _advPanel82u = PANELS.adv;
-PANELS.adv = () => {
-  const h = _advPanel82u(); if (typeof window === 'undefined' || window.UI4D_ADV !== 'B') return h;
-  const i = h.indexOf('<div class="card ui4tile"'), M = '<!--ui4t-->', j = h.lastIndexOf(M); if (i < 0) return h;
-  return h.slice(0, i) + '<div class="ui4grid">' + h.slice(i, j + M.length) + '</div>' + h.slice(j + M.length);
-};
-(function () { if (typeof document === 'undefined' || !document.head) return; const st = document.createElement('style');
-  st.textContent = `.ui4grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;justify-items:stretch}.ui4grid .card.ui4tile{display:grid!important;justify-self:stretch!important;justify-items:center;text-align:center;width:auto!important;box-sizing:border-box;margin:0!important;cursor:pointer}body.ui4w .ui4grid{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-height:460px){body.ui4w .ui4grid{grid-template-columns:repeat(4,minmax(0,1fr))}}`;
-  document.head.appendChild(st); })();
