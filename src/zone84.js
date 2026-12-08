@@ -220,3 +220,14 @@ PANELS.c84 = w => {
 Object.assign(ACT, { c84talk: d => { const n = C84[d.k].lines.length, c = UI.tkl84 && UI.tkl84.k === d.k ? UI.tkl84.i : 0; UI.tkl84 = { k: d.k, i: (c + 1) % n }; } });
 // 대화 창 뒤 방 그림도 새 그림으로
 Object.assign(ROOM_ART, { smithy: ROOM84.t_smithy, library: ROOM84.t_library, temple: ROOM84.t_temple, tower: ROOM84.t_tower, warehouse: ROOM84.g_store, kitchen: ROOM84.g_kitchen, alchemy: ROOM84.g_alch, pen: ROOM84.g_pen, stable: ROOM84.g_stable, farm: ROOM84.g_farm, training: ROOM84.g_train });
+
+/* ── 미궁탑 둘러보기 방 다섯에 인물 · 메뉴 (회의 g13 · 12-09 팀장 확정) ── 접견실 = 길드 랭크 심사 · 후원, 나머지는 대화만 */
+Object.assign(C84, {
+  t_air:    { n: '미궁탑 비행장', who: '발터 베인록', tag: '미궁탑 비행장 관리인', lines: [['n', '마스터, 바깥 왕국의 연락선이 닿는 곳입니다.'], ['n', '사절이 내리면 제가 협회 로비로 안내합니다.']], menu: () => [] },
+  t_office: { n: '협회장 접견실', who: '콘래드 모웰', tag: '모험가 협회 마스터', lines: [['n', '오셨군요, 마스터.'], ['n', '심사를 받으실 땐 원정 기록을 준비해 두십시오.']],
+    menu: () => [['co_rank', '길드 랭크 심사', 'F ~ S 랭크 · 랭크마다 열리는 것'], ['co_spon', '길드 후원', '후원 단계 · 혜택']] },
+  t_store:  { n: '협회 물류창고', who: '아델라 크레븐트', tag: '협회 물류창고지기', lines: [['n', '맡긴 짐을 찾으세요? 길드 이름을 알려 주세요.'], ['n', '꼬리표를 맞춰 보고 짐을 내드려요.']], menu: () => [] },
+  t_dock:   { n: '화물 하역장', who: '화물 구역 관리인', tag: '모험가 협회 화물 구역', lines: [['n', '미궁에서 올라온 짐은 여기서 내립니다.'], ['n', '창고로 갈 짐부터 수레에 옮깁니다.']], menu: () => [] },
+  t_lift:   { n: '승강기 점검실', who: '마법공학 기술자', tag: '모험가 협회 승강기 점검', lines: [['n', '잠깐만요. 마나 압력부터 볼게요.'], ['n', '바늘이 안정되면 승강기를 다시 움직여요.']], menu: () => [] }
+});
+for (const id of ['t_air', 't_office', 't_store', 't_dock', 't_lift']) { FLOOR_INFO[id].win = 'c84:' + id; ROOM84[id] = ROOM84[id] || ''; }
