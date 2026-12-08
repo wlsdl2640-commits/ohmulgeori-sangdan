@@ -1590,4 +1590,5 @@
 - 미궁도시: 화덕거리 → 선술집 · 나루시장 → 항구 · 미궁탑 → 탑 로비 · 벽그늘길 → 길드 본부 구역 · 나머지는 설명만. 길드: 건물 여덟 → 창고 · 로비(shop) · 주방 · 연금술 · 훈련소 · 사육장 · 재배소 · 마구간.
 - 미궁탑: `T84_GRID` 4층 칸 — 장소 판 ◀ ▶ = 같은 층, ▲ ▼(.tn84) = 가운데 칸에서만, 로비에 협회 장비 · 포션 상점 단추와 「⇦ 광장으로 나가기」. 새 방 t_air · t_office · t_store · t_dock · t_lift(둘러보기만) · t_depart(원정대 창). hqStep(밀기 · 화살표 키)도 칸을 따른다.
 - **#app이 CSS zoom을 쓴다** — 인라인 px 자리는 offsetWidth 기준, 누른 자리는 (clientX − rect.left) / (rect.width / offsetWidth).
-- 시설 메뉴: 스킬북 조합(recipeBox82)을 마탑 → 도서관(BLD_BOX.library 끝). 확인 그림 D:\work\ai-test\z84\shot.mjs(cdp.mjs로 실제 클릭).
+- 미궁도시 장소 다섯(회의 g12): `C84` c_map 지도방(도감 · 지도) · c_hall 창립 기념관(명예의 전당 · 업적) · c_garage 타르네브 차고(교역은 개편 뒤 — 지금 대화만) · c_notice 광장 알림터(행사 소식 = S.events 중 상인 빼고 eventCard) · c_gate 성문초소(도시 알림판 = co_wx). 창 `PANELS.c84`(w.p) = 왼쪽 메뉴(대화하기 · 의뢰 준비 중 + 기능) · 오른쪽 방 그림 + 인사(talk82 .tkl 틀). 인물 정면 대기 그림은 아직 없다. 방 그림 tools/saved/zone83/city(픽셀랩, 미궁탑 도서관을 그림체 참고).
+- 시설 메뉴: 스킬북 조합(recipeBox82)을 마탑 → 도서관(BLD_BOX.library 끝). 시설 대화 창 뒤 방 그림(ROOM_ART)도 새 그림으로. 확인 그림 D:\work\ai-test\z84\shot.mjs(cdp.mjs로 실제 클릭).

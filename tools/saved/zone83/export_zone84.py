@@ -29,7 +29,8 @@ ROOMS = {
     't_tower': 'tower/pl_r_magetower.png', 't_office': 'tower/pl_r_office.png', 't_air': 'tower/pl_r_airfield.png', 't_store': 'tower/pl_r_store.png',
     't_dock': 'tower/pl_r_dock.png', 't_lift': 'tower/pl_r_liftroom.png', 't_depart': 'tower/pl_dep.png',
     'g_store': 'guild/pl_g_store.png', 'g_hall': 'guild/pl_g_hall.png', 'g_kitchen': 'guild/pl_g_kitchen.png', 'g_alch': 'guild/pl_g_alch.png',
-    'g_train': 'guild/pl_g_train.png', 'g_pen': 'guild/pl_g_pen.png', 'g_farm': 'guild/pl_g_farm.png', 'g_stable': 'guild/pl_g_stable.png'}
+    'g_train': 'guild/pl_g_train.png', 'g_pen': 'guild/pl_g_pen.png', 'g_farm': 'guild/pl_g_farm.png', 'g_stable': 'guild/pl_g_stable.png',
+    'c_map': 'city/pl_c_map.png', 'c_hall': 'city/pl_c_hall.png', 'c_garage': 'city/pl_c_garage.png', 'c_notice': 'city/pl_c_notice.png', 'c_gate': 'city/pl_c_gate.png'}
 out = {
     'city': webp(os.path.join(H, 'pl_t1.png')), 'guild': webp(os.path.join(H, 'pl_gz3.png')),
     'cityIdx': png(city_idx), 'guildIdx': png(guild_idx),

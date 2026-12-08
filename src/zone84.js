@@ -185,3 +185,38 @@ HQ.zone = 'guild';
 /* ── 시설 메뉴: 스킬북 조합은 도서관으로 (마탑은 룬 · 장비 마법만) ── */
 towerBox = function () { return _towerBox78() + letheBox(); };   // eslint-disable-line no-func-assign
 { const _lib84 = BLD_BOX.library; BLD_BOX.library = () => _lib84() + recipeBox82(); }
+
+/* ── 미궁도시 장소 다섯 (회의 g12 · 12-08 팀장 확정) ── 방 그림 c_* · 인물은 이름 · 인사만(정면 대기 그림은 다음 차례) */
+const C84 = {
+  c_map:    { n: '지도방', who: '에드윈 마로크', tag: '서책거리 지도상', lines: [['n', '어서 오세요. 서책거리 지도상 에드윈 마로크예요.'], ['n', '마스터, 오늘 살피실 계층의 지도를 펼쳐 드릴까요?']],
+    menu: () => [['dex', '도감', '몬스터 · 장비 · 스킬 기록'], ['map', '지도 보기', '열린 계층 · 원정 목적지']] },
+  c_hall:   { n: '창립 기념관', who: '비올라 벤트리', tag: '모험가 협회 기록관', lines: [['n', '어서 오십시오. 협회 기록관 비올라 벤트리입니다.'], ['n', '마스터, 은퇴한 모험가들의 기록을 보관하고 있습니다.']],
+    menu: () => [['hall', '명예의 전당', '은퇴한 길드원 · 길드 보너스'], ['achv', '업적', '길드가 이룬 일']] },
+  c_garage: { n: '타르네브 차고', who: '로렌츠 브레넬', tag: '타르네브 운송반장', lines: [['n', '어서 오시오. 타르네브 운송반장 로렌츠 브레넬이오.'], ['n', '왕국으로 가는 수레는 아직 손보는 중이오. 다 되면 부르겠소.']],
+    menu: () => [] },
+  c_notice: { n: '광장 알림터', who: '클레어 렌브룩', tag: '광장 안내원', lines: [['n', '어서 오세요! 광장 안내원 클레어 렌브룩이에요.'], ['n', '마스터, 광장에 새로 붙은 소식부터 보세요.']],
+    menu: () => [], box: () => { const L = evState().filter(x => !x.done && x.type !== 'merchant'); return L.length ? L.map(x => eventCard(x.id)).join('') : '<div class="card"><div class="sub muted">지금 붙은 행사 소식이 없어요. 축제 · 둥지 · 희귀종 소식이 오면 여기에 붙어요.</div></div>'; } },
+  c_gate:   { n: '성문초소', who: '제라드 페릭', tag: '바깥 성문 경비대원', lines: [['n', '바깥 성문 경비대원 제라드 페릭입니다.'], ['n', '성문을 지나면 바깥고리입니다. 길은 알림판에서 보실 수 있습니다.']],
+    menu: () => [['co_wx', '도시 알림판', '날씨 · 계절 · 오늘의 바깥']] }
+};
+const C84_SPOT = { 0: 'c_map', 1: 'c_hall', 3: 'c_garage', 6: 'c_notice', 8: 'c_gate' };
+for (const id in C84) { FLOOR_INFO[id] = { name: C84[id].n, win: 'c84:' + id, art: id }; HQ_ZONES.city.ids.push(id); HQ_ZONES.city.open.push(id); }
+for (const i in C84_SPOT) Z84.city.spots[i].key = C84_SPOT[i] + '0';
+WIN_TITLE.c84 = '미궁도시';
+{ const _hqOpen84 = hqOpen;
+  hqOpen = function (h) { if (h && h.win && h.win.startsWith('c84:')) { openWin('c84', { p: h.win.slice(4) }); return; } _hqOpen84(h); };   // eslint-disable-line no-func-assign
+}
+PANELS.c84 = w => {
+  const P = C84[w.p]; if (!P) return '';
+  if (!UI.tkl84 || UI.tkl84.k !== w.p) UI.tkl84 = { k: w.p, i: 0 };
+  const L = P.lines, i = Math.min(UI.tkl84.i, L.length - 1);
+  const rows = [['talk', '대화하기', '인사 · 이야기'], ['', '의뢰', '이 인물의 부탁 (준비 중)', 1], ...P.menu()].map(([id, n, d, off]) =>
+    `<button type="button" class="li c84b${off ? ' dim' : ''}"${off ? ' disabled' : ` data-act="${id === 'talk' ? 'c84talk' : 'sub'}" data-id="${id}" data-k="${w.p}"`}><div class="grow stack"><b>${esc(n)}</b><span class="sub">${esc(d)}</span></div></button>`).join('');
+  const body = `<div class="card"><div class="h">${esc(P.n)}</div><div class="sub">${esc(P.who)} · ${esc(P.tag)}</div></div><div class="list">${rows}</div>` + (P.box ? P.box() : '');
+  const npc = `<div class="tkl-n" style="background-image:url(${ROOM84[w.p] || ''})"><div class="tkl-tag"><b>${esc(P.who)}</b><span>${esc(P.tag)}</span></div>
+    <div class="tkl-box"><b>${esc(P.who)}</b><div>${esc(L[i][1])}</div><div class="tkl-ft"><span>${i + 1} / ${L.length}</span><button type="button" class="btn sm gold" data-act="c84talk" data-k="${w.p}">${i + 1 < L.length ? '다음 ▸' : '처음부터'}</button></div></div></div>`;
+  return `<div class="tkl"><div class="tkl-w">${body}</div>${npc}</div>`;
+};
+Object.assign(ACT, { c84talk: d => { const n = C84[d.k].lines.length, c = UI.tkl84 && UI.tkl84.k === d.k ? UI.tkl84.i : 0; UI.tkl84 = { k: d.k, i: (c + 1) % n }; } });
+// 대화 창 뒤 방 그림도 새 그림으로
+Object.assign(ROOM_ART, { smithy: ROOM84.t_smithy, library: ROOM84.t_library, temple: ROOM84.t_temple, tower: ROOM84.t_tower, warehouse: ROOM84.g_store, kitchen: ROOM84.g_kitchen, alchemy: ROOM84.g_alch, pen: ROOM84.g_pen, stable: ROOM84.g_stable, farm: ROOM84.g_farm, training: ROOM84.g_train });
