@@ -1,0 +1,187 @@
+/* 빌드 84 (12-08 대표님 「1 ㄱㄱ」): 구역 그림 → 건물 → 방
+   · 구역 단추: 미궁도시 · 미궁탑 · 길드 본부. 미궁도시 · 길드 본부는 구역 그림(건물 모양 테두리: 평소 흰 선 · 누르면 금빛 + 살짝 밝게, 휜 리본 이름표)을 먼저 보여 준다.
+     건물을 누르면 빈 경치 쪽에 설명 창(폭 30% · ✕) → 「들어가기 ▶」로 그 방(옛 장소 화면). 방에서는 「◀ 구역으로」.
+   · 미궁탑 안 = 4층 칸(g10 · 12-08): 꼭대기 비행장 / 2층 대성당 · 협회장 접견실 · 마탑 / 1층 대장간 · 로비 · 도서관 / 지하1 물류창고 · 화물 하역장 · 미궁 출발 로비 · 승강기 점검실.
+     좌우 = 같은 층 옆 칸, 위아래 = 가운데 칸에서만. 로비에 「광장으로 나가기」.
+   · 그림: data-zone84.js(ZONE84_IMG · ROOM84 — tools/saved/zone83/export_zone84.py). 경계선 tools/saved/zone83/poly_t1.py · idx_gz3.png.
+   · 시설 메뉴(12-08 확정): 스킬북 조합을 마탑에서 도서관으로. */
+
+/* ── 방 그림 · 새 방 ── */
+for (const k in ROOM84) { const im = new Image(); im.onload = () => { HQ_ART[k] = im; HQ.views = {}; }; im.src = ROOM84[k]; }
+Object.assign(FLOOR_INFO, {
+  t_air:    { name: '미궁탑 비행장', win: null, art: 't_air' },
+  t_office: { name: '협회장 접견실', win: null, art: 't_office' },
+  t_store:  { name: '협회 물류창고', win: null, art: 't_store' },
+  t_dock:   { name: '화물 하역장', win: null, art: 't_dock' },
+  t_depart: { name: '미궁 출발 로비', win: 'exp', art: 't_depart' },
+  t_lift:   { name: '승강기 점검실', win: null, art: 't_lift' }
+});
+Object.assign(FLOOR_INFO.assoc, { art: 't_lobby', name: '미궁탑 로비' });
+FLOOR_INFO.smithy.art = 't_smithy'; FLOOR_INFO.library.art = 't_library'; FLOOR_INFO.temple.art = 't_temple'; FLOOR_INFO.tower.art = 't_tower';
+FLOOR_INFO.warehouse.art = 'g_store'; FLOOR_INFO.shop.art = 'g_hall'; FLOOR_INFO.kitchen.art = 'g_kitchen'; FLOOR_INFO.alchemy.art = 'g_alch';
+FLOOR_INFO.training.art = 'g_train'; FLOOR_INFO.pen.art = 'g_pen'; FLOOR_INFO.farm.art = 'g_farm'; FLOOR_INFO.stable.art = 'g_stable';
+const T84_NEW = ['t_air', 't_office', 't_store', 't_dock', 't_depart', 't_lift'];
+HQ_ZONES.tower.ids.push(...T84_NEW); HQ_ZONES.tower.open.push(...T84_NEW);
+HQ_ZONES.city.name = '미궁도시';
+HQ_ZONE_IDS.splice(0, HQ_ZONE_IDS.length, 'city', 'tower', 'guild');
+
+/* ── 미궁탑 칸 ── */
+const T84_GRID = [[null, null, 't_air', null], [null, 'temple', 't_office', 'tower'], [null, 'smithy', 'assoc', 'library'], ['t_store', 't_dock', 't_depart', 't_lift']];
+const T84_FLOOR = ['꼭대기', '2층', '1층', '지하1'], T84_MID = 2;
+const t84Pos = id => { for (let r = 0; r < 4; r++) { const c = T84_GRID[r].indexOf(id); if (c >= 0) return [r, c]; } return null; };
+const t84At = (r, c) => (T84_GRID[r] && T84_GRID[r][c]) || null;
+
+/* ── 구역 그림 ── */
+const Z84 = {
+  city: { src: ZONE84_IMG.city, idx: ZONE84_IMG.cityIdx, pop: 'tr', spots: [
+    { n: '서책거리', c: [95, 134], d: '가운데고리 왼쪽 · 헌책방 골목 · 지도 · 나침반 가게 · 루미너스교 구호원' },
+    { n: '원로길', c: [598, 133], d: '가운데고리 오른쪽 · 펜브란 회관 · 창립 길드 기념뜰 · 외국 상회 숙소' },
+    { n: '벽그늘길', c: [149, 197], d: '바깥고리 왼쪽 · 우리 길드 본부 골목 · 잡화 수선점 · 뒷골목 시궁창거리(떠돌이 상인이 온 날만)', map: 'guild', go: '길드 본부로 ▶' },
+    { n: '수레거리', c: [542, 197], d: '바깥고리 오른쪽 · 수레 공방 · 리오베른 채석반 사무소 · 타르네브 운송 차고' },
+    { n: '화덕거리', c: [71, 316], d: '놋등강 남쪽 · 선술집 · 공동 화덕 · 먹거리 노점', key: 'tavern0' },
+    { n: '나루시장', c: [615, 316], d: '놋등강 남쪽 · 항구 · 곡물 노점 · 나룻배 선착장', key: 'port0' },
+    { n: '큰문광장', c: [349, 160], d: '미궁탑 앞 광장 — 도시 행사 자리' },
+    { n: '미궁탑', c: [352, 96], d: '모험가 협회 · 대장간 · 도서관 · 대성당 · 마탑 · 미궁 출발 로비', key: 'assoc0' },
+    { n: '석상대교', c: [345, 300], d: '다리 + 바깥 성문 · 도시 알림판 · 성문 경비초소 · 수레 대기터' }] },
+  guild: { src: ZONE84_IMG.guild, idx: ZONE84_IMG.guildIdx, pop: 'bl', spots: [
+    { n: '창고', id: 'warehouse', d: '메인 창고 · 창고 1~10' }, { n: '길드 본부', id: 'shop', d: '로비 · 숙소 · 모험가 · 원정대' },
+    { n: '주방', id: 'kitchen', d: '도시락 만들기' }, { n: '연금술 연구실', id: 'alchemy', d: '물약 · 치료약 만들기' },
+    { n: '훈련소', id: 'training', d: '숙련 배우기 · 훈련' }, { n: '사육장', id: 'pen', d: '펫 · 알 부화' },
+    { n: '재배소', id: 'farm', d: '약초 기르기' }, { n: '마구간', id: 'stable', d: '말 · 마차 · 탈것' }] }
+};
+HQ.map = 'guild';
+const ZM = { el: null, cv: null, g: null, sel: -1, tf: null };
+function z84Load(z) {
+  const Z = Z84[z]; if (Z.loading) return; Z.loading = 1;
+  const a = new Image(), b = new Image(); let n = 0;
+  const done = () => { if (++n < 2) return;
+    const W = a.width, H = a.height, [c, x] = mkCanvas(W, H); x.drawImage(b, 0, 0); const ix = x.getImageData(0, 0, W, H).data;
+    x.clearRect(0, 0, W, H); x.drawImage(a, 0, 0); const src = x.getImageData(0, 0, W, H).data;
+    Z.spots.forEach((s, k) => {
+      const v = (k + 1) * 20, m = new Uint8Array(W * H); let sx = 0, sy = 0, sn = 0, y1 = 0;
+      for (let i = 0; i < W * H; i++) if (Math.abs(ix[i * 4] - v) < 6) { m[i] = 1; sx += i % W; const yy = (i / W) | 0; sy += yy; sn++; if (yy > y1) y1 = yy; }
+      s.m = m; if (!s.c) s.c = [Math.round(sx / sn), Math.min(Math.round(sy / sn) + 14, y1 - 8)];
+      const d1 = z84Dil(m, W, H), d2 = z84Dil(d1, W, H);
+      const mk = (c0, c1, c2) => { const [cc, xx] = mkCanvas(W, H), id = xx.createImageData(W, H), o = id.data;
+        for (let i = 0; i < W * H; i++) { let q = null; if (d2[i] && !d1[i]) q = c2; else if (d1[i] && !m[i]) q = c1; else if (m[i] && z84Edge(m, i, W, H)) q = c0; if (q) { o[i * 4] = q[0]; o[i * 4 + 1] = q[1]; o[i * 4 + 2] = q[2]; o[i * 4 + 3] = 255; } }
+        xx.putImageData(id, 0, 0); return cc; };
+      s.ra = mk([255, 241, 176], [232, 182, 74], [58, 36, 18]); s.rw = mk([234, 235, 238], [192, 194, 200], [40, 40, 46]);
+      const [cc, xx] = mkCanvas(W, H), id = xx.createImageData(W, H);
+      for (let i = 0; i < W * H; i++) if (m[i]) { for (let j = 0; j < 3; j++) id.data[i * 4 + j] = src[i * 4 + j]; id.data[i * 4 + 3] = 255; }
+      xx.putImageData(id, 0, 0); s.cut = cc;
+    });
+    Z.im = a; Z.ready = 1; if (HQ.map === z) z84Show(); };
+  a.onload = done; b.onload = done; a.src = Z.src; b.src = Z.idx;
+}
+function z84Dil(m, W, H) { const o = new Uint8Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (m[i]) { o[i] = 1; continue; }
+  for (let dy = -1; dy <= 1 && !o[i]; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < W && Y < H && m[Y * W + X]) { o[i] = 1; break; } } } return o; }
+function z84Edge(m, i, W, H) { const x = i % W, y = (i / W) | 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H || !m[Y * W + X]) return true; } return false; }
+
+function z84Init() {
+  if (ZM.el) return;
+  const st = $('stage'), el = document.createElement('div'); el.className = 'zmap84'; el.id = 'zmap84';
+  el.innerHTML = '<canvas aria-label="구역 그림. 건물을 누르면 설명이 떠요."></canvas><div class="zrib84"></div><div class="zpop84" hidden></div>';
+  st.insertBefore(el, $('zonebar')); ZM.el = el; ZM.cv = el.querySelector('canvas'); ZM.g = ZM.cv.getContext('2d');
+  const bk = document.createElement('button'); bk.type = 'button'; bk.className = 'zback84'; bk.id = 'zback84'; bk.hidden = true; st.insertBefore(bk, $('zonebar'));
+  bk.addEventListener('click', () => { if (!S) return; sfx('open'); z84Back(); });
+  const tn = document.createElement('div'); tn.className = 'tnav84'; tn.id = 'tnav84'; tn.hidden = true; st.insertBefore(tn, $('zonebar'));
+  tn.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && S) { sfx('open'); hqGo(b.dataset.go); renderFloors(); } });
+  ZM.cv.addEventListener('click', e => { if (S) z84Tap(e.clientX, e.clientY); });
+  el.querySelector('.zpop84').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; e.stopPropagation();
+    if (b.dataset.x) { ZM.sel = -1; z84Show(); return; }
+    const s = Z84[HQ.map].spots[ZM.sel]; if (!s) return; sfx('open'); z84Enter(s);
+  });
+  window.addEventListener('resize', () => { if (HQ.map) z84Show(); });
+}
+function z84Tf() {   // 그림을 화면에 꽉 채우기 (가운데 맞춤) — 좌표는 #app zoom 앞 CSS 화소, zr = zoom 배율
+  const Z = Z84[HQ.map], el = ZM.el, r = el.getBoundingClientRect(), rw = el.offsetWidth || 1, rh = el.offsetHeight || 1, zr = r.width / rw || 1, dpr = window.devicePixelRatio || 1, W = Z.im.width, H = Z.im.height;
+  const k = Math.max(rw / W, rh / H); return { k, ox: (rw - W * k) / 2, oy: (rh - H * k) / 2, rw, rh, zr, dpr };
+}
+function z84Show() {
+  z84Init(); const z = HQ.map, Z = Z84[z]; if (!Z.ready) { z84Load(z); return; }
+  const T = ZM.tf = z84Tf(), cv = ZM.cv, g = ZM.g, D = T.dpr * T.zr; cv.width = Math.round(T.rw * D); cv.height = Math.round(T.rh * D);
+  g.setTransform(D * T.k, 0, 0, D * T.k, D * T.ox, D * T.oy); g.imageSmoothingEnabled = false;
+  g.drawImage(Z.im, 0, 0);
+  Z.spots.forEach((s, i) => { if (i === ZM.sel) { g.drawImage(s.ra, 0, 0); g.globalAlpha = 0.18; g.globalCompositeOperation = 'lighter'; g.drawImage(s.cut, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; }
+    else { g.globalAlpha = 0.9; g.drawImage(s.rw, 0, 0); g.globalAlpha = 1; } });
+  const Hd = Math.max(15, Math.round(T.rw * 0.029)), fs = Math.max(8, Math.round(Hd * 0.33));
+  ZM.el.querySelector('.zrib84').innerHTML = Z.spots.map(s => { const n = s.n, long = n.length > 5, base = Math.round(Hd * 130 / 44), w = long ? Math.round(base * 1.06) : Math.max(base, Math.round(n.length * fs * 1.05 / (1 - 2 * 0.156)) + 4);
+    const kx = long ? Math.min(1, (w * (1 - 2 * 0.156) - 2) / (n.length * fs * 0.98)) : 1;
+    return `<span class="zr84" style="left:${T.ox + s.c[0] * T.k}px;top:${T.oy + s.c[1] * T.k}px;width:${w}px;height:${Hd}px;font-size:${fs}px;padding-top:${Math.round(Hd * 0.25)}px;line-height:${Math.round(Hd * 0.41)}px;background-image:url(${ZONE84_IMG.rib})"><b style="transform:scaleX(${kx.toFixed(2)})">${esc(n)}</b></span>`; }).join('');
+  const pop = ZM.el.querySelector('.zpop84'), s = Z.spots[ZM.sel];
+  pop.className = 'zpop84 ' + Z.pop;
+  if (!s) { pop.hidden = true; return; }
+  const go = z84Target(s);
+  pop.innerHTML = `<button type="button" class="x" data-x="1" aria-label="닫기">✕</button><b>${esc(s.n)}</b><span>${esc(s.d)}</span>` + (go ? `<button type="button" class="go">${esc(go)}</button>` : '<small>아직 들어갈 곳이 없어요</small>');
+  pop.hidden = false;
+}
+function z84Target(s) {   // 들어가기 단추 글
+  if (s.map) return s.go;
+  if (s.key) return '들어가기 ▶';
+  if (s.id) return hqPlaces('all').some(f => f.id === s.id) ? '들어가기 ▶' : (S.bld[s.id] != null ? '건설하기 ▶' : '들어가기 ▶');
+  return null;
+}
+function z84Tap(cx, cy) {
+  const Z = Z84[HQ.map], T = ZM.tf; if (!Z || !Z.ready || !T) return;
+  const r = ZM.cv.getBoundingClientRect(), x = Math.floor(((cx - r.left) / T.zr - T.ox) / T.k), y = Math.floor(((cy - r.top) / T.zr - T.oy) / T.k), W = Z.im.width;
+  const k = x < 0 || y < 0 || x >= W || y >= Z.im.height ? -1 : Z.spots.findIndex(s => s.m[y * W + x]);
+  ZM.sel = k === ZM.sel ? -1 : k; if (k >= 0) sfx('open'); z84Show();
+}
+function z84Enter(s) {
+  if (s.map) { HQ.map = s.map; ZM.sel = -1; _hqZone84(s.map); renderFloors(); return; }
+  const key = s.key || (s.id + '0');
+  if (!hqPlaces('all').some(f => f.key === key)) { ZM.sel = -1; z84Show(); openWin('b', { b: s.id }); return; }   // 아직 안 지은 건물 → 건설 창
+  HQ.map = null; ZM.sel = -1; hqGo(key, true); renderFloors();
+}
+function z84Back() {
+  const z = HQ.zone === 'guild' ? 'guild' : 'city';
+  HQ.map = z; _hqZone84(z); renderFloors();
+}
+
+/* ── 기존 길에 끼우기 ── */
+const _hqZone84 = hqZone;
+hqZone = function (z) {   // eslint-disable-line no-func-assign
+  if (z === 'tower') { HQ.map = null; _hqZone84(z); hqGo('assoc0', true); return; }
+  HQ.map = z; ZM.sel = -1; _hqZone84(z);
+};
+const _hqStep84 = hqStep;
+hqStep = function (d) {   // eslint-disable-line no-func-assign
+  if (HQ.map) return;
+  if (HQ.zone !== 'tower') { _hqStep84(d); return; }
+  const f = hqPlace(HQ.cur), p = t84Pos(f.id); if (!p) { hqGo('assoc0'); return; }
+  const to = t84At(p[0], p[1] + d); if (to) hqGo(to + '0');
+};
+const _drawHQ84 = drawHQ;
+drawHQ = function (now, vt) { if (HQ.map) return; _drawHQ84(now, vt); };   // eslint-disable-line no-func-assign
+const _renderFloors84 = renderFloors;
+renderFloors = function () {   // eslint-disable-line no-func-assign
+  _renderFloors84();
+  if (!S) return;
+  z84Init();
+  const st = $('stage'), on = !!HQ.map;
+  st.classList.toggle('zmap-on', on); ZM.el.hidden = !on;
+  const bk = $('zback84'), tn = $('tnav84');
+  bk.hidden = on; bk.textContent = HQ.zone === 'guild' ? '◀ 길드 본부 구역' : HQ.zone === 'tower' ? '⇦ 광장으로 나가기' : '◀ 미궁도시';
+  if (on) { tn.hidden = true; z84Show(); return; }
+  if (HQ.zone !== 'tower') { tn.hidden = true; return; }
+  // 미궁탑: 장소 판을 4층 칸 화살표로 바꾼다
+  const f = hqPlace(HQ.cur), p = t84Pos(f.id), nm = id => FLOOR_INFO[id].name;
+  const nav = (id, cls, arrow) => id ? `<button type="button" class="pnav ${cls}" data-go="${id}0" aria-label="${esc(nm(id))}(으)로"><i class="parr" style="background-image:url(${Q_ARROW})"></i><span class="pn">${esc(nm(id))}</span></button>`
+    : `<button type="button" class="pnav ${cls}" disabled aria-hidden="true"><i class="parr" style="background-image:url(${Q_ARROW})"></i><span class="pn">&nbsp;</span></button>`;
+  const L = p ? t84At(p[0], p[1] - 1) : 'assoc', R = p ? t84At(p[0], p[1] + 1) : null;
+  const html = nav(L, 'prev') + `<button type="button" class="ptab" data-pwin="${f.id}" aria-label="${esc(f.name)} 창 열기"><span class="pnm">${esc(f.name)}</span><small>${p ? T84_FLOOR[p[0]] : '1층 · 로비 옆'}${FLOOR_INFO[f.id].win ? '' : ' · 둘러보기'}</small></button>` + nav(R, 'next');
+  if (html !== UI.pbar) { $('placebar').innerHTML = html; UI.pbar = html; }
+  let t = '';
+  if (p && p[1] === T84_MID) {
+    if (p[0] > 0) { const u = T84_GRID[p[0] - 1][T84_MID]; t += `<button type="button" class="tn84 up" data-go="${u}0">▲ ${esc(T84_FLOOR[p[0] - 1])} · ${esc(nm(u))}</button>`; }
+    if (p[0] < 3) { const dn = T84_GRID[p[0] + 1][T84_MID]; t += `<button type="button" class="tn84 dn" data-go="${dn}0">▼ ${esc(T84_FLOOR[p[0] + 1])} · ${esc(nm(dn))}</button>`; }
+  }
+  if (f.id === 'assoc') t += '<button type="button" class="tn84 shop" data-go="gearshop0">협회 장비 상점</button><button type="button" class="tn84 shop2" data-go="potshop0">협회 포션 상점</button>';
+  tn.innerHTML = t; tn.hidden = !t;
+};
+HQ.zone = 'guild';
+
+/* ── 시설 메뉴: 스킬북 조합은 도서관으로 (마탑은 룬 · 장비 마법만) ── */
+towerBox = function () { return _towerBox78() + letheBox(); };   // eslint-disable-line no-func-assign
+{ const _lib84 = BLD_BOX.library; BLD_BOX.library = () => _lib84() + recipeBox82(); }

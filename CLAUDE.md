@@ -1583,3 +1583,11 @@
 - 키트 색: style.css 끝에 `.c-gold` · `.c-ivory` · `.c-silver` · `.c-bronze` · `.c-white` · `.c-crimson` · `.c-prism`(줄마다 같은 세로 그라데이션 + 1px 그림자 — 키트 CSS와 같은 값). 지금 게임에 붙인 곳은 어두운 카드 제목(.card .h = 상아)뿐 — 금 · 베이지 판 위 글자에는 쓰지 않는다(묻힌다).
 - 아직: B2 숫자 그림(UI 숫자 · 데미지 숫자 — 전투 숫자는 아직 3×5 점 글자 drawNum, 「면역」 · 「약점」 같은 한글은 drawNum에 글자가 없어 안 보인다) · 강화 도장 · 다른 색 자리.
 - 찍기: 세션 작업 폴더 `ui79/font83.mjs <m|pc> <before|after>`(첫 화면 + 창 아홉).
+
+## 구역 그림 · 미궁탑 칸 · 길드 건물 (빌드 84, 12-08 대표님 「1 ㄱㄱ」 — 가지 wip-70, APK는 시킬 때)
+- `src/zone84.js`(build.py에서 ui4d82 다음 · main 앞) + `src/data-zone84.js`(ZONE84_IMG 구역 그림 · 번호판 · 리본, ROOM84 방 열아홉 — `tools/saved/zone83/export_zone84.py <출력>`, 손으로 고치지 말 것).
+- 구역 단추 = 미궁도시 · 미궁탑 · 길드 본부. `HQ.map`('city' | 'guild' | null)이면 구역 그림(#zmap84 캔버스 · 흰 테 · 누르면 금빛 · 리본 .zr84 · 설명 창 .zpop84 — 미궁도시는 오른쪽 위, 길드는 왼쪽 아래, ✕)이 장소 화면을 덮고 drawHQ를 쉰다. 「들어가기 ▶」 → hqGo(그 장소), 방에서는 #zback84. 안 지은 건물은 건설 창.
+- 미궁도시: 화덕거리 → 선술집 · 나루시장 → 항구 · 미궁탑 → 탑 로비 · 벽그늘길 → 길드 본부 구역 · 나머지는 설명만. 길드: 건물 여덟 → 창고 · 로비(shop) · 주방 · 연금술 · 훈련소 · 사육장 · 재배소 · 마구간.
+- 미궁탑: `T84_GRID` 4층 칸 — 장소 판 ◀ ▶ = 같은 층, ▲ ▼(.tn84) = 가운데 칸에서만, 로비에 협회 장비 · 포션 상점 단추와 「⇦ 광장으로 나가기」. 새 방 t_air · t_office · t_store · t_dock · t_lift(둘러보기만) · t_depart(원정대 창). hqStep(밀기 · 화살표 키)도 칸을 따른다.
+- **#app이 CSS zoom을 쓴다** — 인라인 px 자리는 offsetWidth 기준, 누른 자리는 (clientX − rect.left) / (rect.width / offsetWidth).
+- 시설 메뉴: 스킬북 조합(recipeBox82)을 마탑 → 도서관(BLD_BOX.library 끝). 확인 그림 D:\work\ai-test\z84\shot.mjs(cdp.mjs로 실제 클릭).
