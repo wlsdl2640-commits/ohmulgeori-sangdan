@@ -180,7 +180,7 @@ PANELS.map71 = () => {
   const skyOpen = !!(S.fields.roots && S.fields.roots.cleared) || (S.bld.airfield || 0) > 0;
   let tab = UI.mapTab || 'land'; if (tab === 'sky' && !skyOpen) tab = 'land';
   const sel = UI.mapSel; if (sel && sel.k === 'field' && FIELDS[sel.id] && FIELDS[sel.id].region === 'sky') tab = 'sky';
-  const bar = `<div class="tabs"><button type="button" class="tab${tab === 'land' ? ' on' : ''}" data-act="maptab" data-t="land">대륙</button><button type="button" class="tab${tab === 'sky' ? ' on' : ''}" data-act="maptab" data-t="sky">${SKY_NAME}${skyOpen ? '' : ' <small>잠김</small>'}</button></div>`;
+  const bar = `<div class="tabs"><button type="button" class="tab${tab === 'land' ? ' on' : ''}" data-act="maptab" data-t="land">대륙</button>${skyOpen ? `<button type="button" class="tab${tab === 'sky' ? ' on' : ''}" data-act="maptab" data-t="sky">${SKY_NAME}</button>` : ''}</div>`;   // 12-09 대표님: 하늘 탭은 하늘바다가 열릴 때만
   if (tab === 'sky') return `${bar}<div class="map-wrap sky"><img class="map-img" src="${skyMapArt()}" alt="하늘 지도">${mapNodes(true)}</div>${mapDetail()}`;
   return `${bar}<div class="map-wrap"><img class="map-img" src="${mapArt()}" alt="세계 지도">${mapNodes()}</div>${mapDetail()}`;
 };
