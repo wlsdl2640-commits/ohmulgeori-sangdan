@@ -47,7 +47,7 @@ ACT.ui4go = d => { UI.expTab = +d.id || d.id; UI.ui4g = 'now'; const p = findP(U
 })();
 // ───────── 길드원 창 목록 카드 (회의 f4 2 → 12-07 대표님 A 간결 카드 확정) ─────────
 //   카드에는 초상 · 이름 · 직업 · 레벨 · 자격증 · 차수 · 상태 · HP/MP · 장비 칸만, 스킬 나열은 뺀다
-const ui4State = a => { const p = partyOf(a.id); if (a.inj) return ['부상', 'red-t']; if (a.status === 'away') return [`원정 중 · ${p ? esc(p.name) : ''}`, 'gold-t']; if (a.post) return ['대성당 치유사', '']; return [p ? `대기 · ${esc(p.name)}` : '대기', 'ok-t']; };
+const ui4State = a => { const p = partyOf(a.id); if (a.corpse) return [`시체 · ${dth85Left(a)}`, 'red-t']; if (a.inj) return ['부상', 'red-t']; if (a.status === 'away') return [`원정 중 · ${p ? esc(p.name) : ''}`, 'gold-t']; if (a.post) return ['대성당 치유사', '']; return [p ? `대기 · ${esc(p.name)}` : '대기', 'ok-t']; };
 advCard = function (a) {   // eslint-disable-line no-func-assign
   const [st, sc] = ui4State(a), nm = esc(typeof fullName82 === 'function' ? fullName82(a) : a.name), tags = `${licTag(a)}${tierTag(a.cls)}`;
   return `<button type="button" class="card advc ui4adv" data-act="advopen" data-id="${a.id}"><div class="row"><img class="por" src="${portrait(a)}" alt=""><div class="grow"><div class="h">${nm}</div><div class="sub">${CLASSES[a.cls].name} Lv${a.lv} ${tags}</div><div class="sub ${sc}">${st}</div>

@@ -388,7 +388,7 @@ const SKILLS = {
   miracle:     { name: '기적', cls: ['archbishop'], lv: 1, cost: { mp: 20 }, cd: 6, kind: 'heal', mult: 1.6, tgt: 'party', desc: '기적의 빛이 파티 전원을 치료한다.' },
   holyland:    { name: '성지', cls: ['archbishop'], lv: 55, own: 1, cost: { mp: 30 }, cd: 20, kind: 'buff', stat: 'def', mult: 1.5, dur: 12, tgt: 'party', desc: '12초 동안 파티의 방어력을 크게 올린다.' },
   archangel:   { name: '대천사 강림', cls: ['archbishop'], lv: 66, own: 1, cost: { mp: 44 }, cd: 12, kind: 'mdmg', mult: 3.0, tgt: 'all', fx: 'holy', desc: '대천사가 내려와 모든 적을 벌한다.' },
-  resurrect:   { name: '부활', cls: ['archbishop'], lv: 75, own: 1, cost: { mp: 50 }, cd: 30, kind: 'revive', pct: 0.4, desc: '쓰러진 동료를 최대 HP의 40%로 일으킨다. 싸움마다 한 번, 부상도 남지 않는다.' },
+  resurrect:   { name: '응급 소생', cls: ['archbishop'], lv: 75, own: 1, cost: { mp: 50 }, cd: 30, kind: 'revive', pct: 0.4, desc: '쓰러진 동료를 최대 HP의 40%로 일으킨다. 그 싸움 안에서만, 싸움마다 한 번. 부상도 남지 않는다. 싸움이 끝나도 못 일어나면 시체가 된다.' },
   dawnlight:   { name: '창세의 빛', cls: ['archbishop'], lv: 95, own: 1, cost: { mp: 70 }, cd: 18, kind: 'heal', mult: 4.0, tgt: 'party', desc: '세상을 처음 비춘 빛으로 파티를 감싼다.' },
   // 역병의사 → 명의 (지속 치유 + 지속 딜)
   miasma:      { name: '독 플라스크', cls: ['plaguedoc'], lv: 1, cost: { mp: 7 }, cd: 5, kind: 'dot', magic: 1, mult: 0.9, dur: 6, tgt: 'all', fx: 'dark', desc: '깨지면 독 안개가 퍼져 모든 적에게 6초 동안 독 피해를 준다.' },
