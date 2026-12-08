@@ -231,3 +231,57 @@ Object.assign(C84, {
   t_lift:   { n: '승강기 점검실', who: '마법공학 기술자', tag: '모험가 협회 승강기 점검', lines: [['n', '잠깐만요. 마나 압력부터 볼게요.'], ['n', '바늘이 안정되면 승강기를 다시 움직여요.']], menu: () => [] }
 });
 for (const id of ['t_air', 't_office', 't_store', 't_dock', 't_lift']) { FLOOR_INFO[id].win = 'c84:' + id; ROOM84[id] = ROOM84[id] || ''; }
+
+/* ── 시설 인물 의뢰 첫 묶음 (회의 g14 · 12-09) ── sq82 틀(reach · kill · deliver)을 시설 창 왼쪽 맨 위 카드로
+   보상: 브루노 1,200G(숫돌은 게임에 없어 미정) · 이사벨 1,600G(+ 스킬북 조합 할인 — 미정) · 소피아 1,200G(+ 고를 것) · 유디트 2,200G + 들판 우두머리의 증표(룬 새기기 재료) */
+const FQ84 = {
+  smithy:  { who: '브루노 케셀른', title: '엄니 자국', ask: '방패에 난 금이 멧돼지 엄니 자국 같네.', end: '이제 어디를 덧대야 할지 알겠네.', gold: 1200, items: {},
+    steps: [{ t: 'kill', m: 'boar', n: 8, txt: '평원의 멧돼지 여덟 마리를 잡아 주게.', done: '수고했네. 이제 엄니 끝을 대 보면 알겠군.' },
+            { t: 'deliver', it: 'boar_tusk', n: 4, txt: '멧돼지 엄니 네 개를 가져다주게.', done: '금이 난 자리에 엄니 끝이 꼭 들어맞는군.' }] },
+  library: { who: '이사벨 로더넬', title: '메아리 길목', open: 'canyon', ask: '두 원정대가 같은 길목을 다르게 적었어요.', end: '발소리가 묻히는 갈림길이라고 기록해 둘게요.', gold: 1600, items: {},
+    steps: [{ t: 'reach', f: 'canyon', st: 6, txt: '점토 협곡 2-6까지 길을 확인해 주세요.', done: '거기까지는 두 기록의 길이 같아요.' },
+            { t: 'kill', m: 'canyon_cave_bat', n: 6, txt: '협곡박쥐 여섯 마리를 잡아 주세요.', done: '박쥐 소리가 잦아드니 동료 발소리가 들렸대요.' }] },
+  temple:  { who: '소피아 웰도른', title: '찢긴 붕대', ask: '갈고리에 다친 분들이 오늘도 찾아왔어요.', end: '루미나의 빛이 돌아오는 길을 비추기를.', gold: 1200, items: {},
+    steps: [{ t: 'deliver', it: 'scare_straw', n: 3, txt: '평원에서 마법 걸린 짚단 세 개를 가져다주세요.', done: '상처에 엉겨 붙어 있던 짚과 같아요.' },
+            { t: 'kill', m: 'scare_c4', n: 8, txt: '갈고리든 허수아비 여덟 마리를 쓰러뜨려 주세요.', done: '이제 들판을 지나는 분들이 한결 안심하겠어요.' }] },
+  tower:   { who: '유디트 렌바르트', title: '턱과 룬', open: 'antnest', ask: '룬판 상자가 자꾸 열려요. 잠깐, 적을게요.', end: '됐어요. 이제 상자를 들고 뛰어도 되겠어요.', gold: 2200, items: { crest_0: 1 },
+    steps: [{ t: 'kill', m: 'ant_trapjaw', n: 6, txt: '덫턱개미 여섯 마리요. 턱을 어떻게 닫는지 봐 주세요.', done: '턱끝이 맞물린다고요? 잠깐, 적을게요.' },
+            { t: 'deliver', it: 'ant_mandible', n: 4, txt: '개미 턱 네 개만요. 걸쇠에 맞춰 볼게요.', done: '이 각도면… 아, 딸깍 잠겨요. 적었어요.' }] }
+};
+const fqState = () => S.fq84 || (S.fq84 = {});
+function fqOk(k) {
+  const Q = FQ84[k], st = fqState()[k]; if (!st || st.done) return false; const s = Q.steps[st.s]; if (!s) return false;
+  if (s.t === 'reach') return ((S.fields[s.f] && S.fields[s.f].best) || 0) >= s.st;
+  if (s.t === 'kill') return sqKills(s.m) - (st.base || 0) >= s.n;
+  return (S.inv[s.it] || 0) >= s.n;
+}
+function fqProg(k) {
+  const Q = FQ84[k], st = fqState()[k], s = Q.steps[st.s];
+  if (s.t === 'reach') return `${fno(FIELDS[s.f])}-${s.st}까지 (지금 ${(S.fields[s.f] && S.fields[s.f].best) || 0})`;
+  if (s.t === 'kill') return `${MONS[s.m].name} ${Math.min(s.n, sqKills(s.m) - (st.base || 0))}/${s.n}`;
+  return `${ITEMS[s.it].name} 창고 ${S.inv[s.it] || 0}/${s.n}`;
+}
+function fqCard(k) {
+  const Q = FQ84[k]; if (!Q) return '';
+  if (Q.open && !isUnlocked(Q.open)) return `<div class="card dim"><div class="h">의뢰 <small>잠김</small></div><div class="sub muted">${esc(FIELDS[Q.open].name)}이 열리면 ${esc(Q.who)}의 부탁이 생겨요.</div></div>`;
+  const st = fqState()[k], rew = `${fmt(Q.gold)}G` + Object.entries(Q.items).map(([i, n]) => ` · ${ITEMS[i].name} ${n}개`).join('');
+  if (!st) return `<div class="card hl"><div class="h">의뢰 · ${esc(Q.title)} <small>새 부탁</small></div><div class="sub">「${esc(Q.ask)}」</div><div class="sub muted">보상 ${rew}</div><div class="btns"><button type="button" class="btn sm gold" data-act="fq84" data-k="${k}">받기</button></div></div>`;
+  if (st.done) return `<div class="card dim"><div class="h">의뢰 · ${esc(Q.title)} <small>끝냄</small></div><div class="sub muted">「${esc(Q.end)}」</div></div>`;
+  const s = Q.steps[st.s], ok = fqOk(k);
+  return `<div class="card hl"><div class="h">의뢰 · ${esc(Q.title)} <small>${st.s + 1}/${Q.steps.length}단계</small></div><div class="sub">「${esc(s.txt)}」</div><div class="sub ${ok ? 'ok-t' : 'muted'}">${esc(fqProg(k))}</div><div class="sub muted">보상 ${rew}</div>
+    <div class="btns"><button type="button" class="btn sm${ok ? ' gold' : ''}" data-act="fq84" data-k="${k}"${ok ? '' : ' disabled'}>${s.t === 'deliver' ? '납품하고 보고' : '보고'}</button></div></div>`;
+}
+Object.assign(ACT, { fq84: d => {
+  const k = d.k, Q = FQ84[k], A = fqState(); let st = A[k];
+  if (!st) { const s0 = Q.steps[0]; A[k] = { s: 0, base: s0.t === 'kill' ? sqKills(s0.m) : 0 }; toast(`의뢰 「${Q.title}」를 받았어요.`); return; }
+  if (st.done || !fqOk(k)) return;
+  const s = Q.steps[st.s]; if (s.t === 'deliver') addTo(S.inv, s.it, -s.n);
+  toast(`${Q.who}: 「${s.done}」`); st.s++;
+  const nx = Q.steps[st.s];
+  if (nx) { st.base = nx.t === 'kill' ? sqKills(nx.m) : 0; return; }
+  st.done = 1; S.gold += Q.gold; S.stats.earned += Q.gold; for (const i in Q.items) stashItem(i, Q.items[i], true);
+  toast(`의뢰 「${Q.title}」 끝 · ${fmt(Q.gold)}G${Object.keys(Q.items).length ? ' · ' + Object.entries(Q.items).map(([i, n]) => ITEMS[i].name + ' ' + n).join(' · ') : ''}`);
+} });
+{ const _pb84 = PANELS.b;
+  PANELS.b = w => { const h = _pb84(w); if (!FQ84[w.b]) return h; const tag = '<div class="tkl-w">'; return h.includes(tag) ? h.replace(tag, tag + fqCard(w.b)) : fqCard(w.b) + h; };
+}
