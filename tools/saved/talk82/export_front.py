@@ -22,6 +22,7 @@ SRC = {   # CHAR82 키 → 띠 (대표님이 고른 대기)
     'gerard': 'anim32/strip_r0a.png',  # 미궁도시: 제라드 페릭 r0a (12-09)
     'walter': 'anim33/strip_w0a.png',  # 미궁도시: 발터 베인록 w0a (12-10)
     'conrad': 'anim34/strip_d0aq.png',  # 미궁도시: 콘래드 모웰 d0a 색 되돌림 (12-10)
+    'adela': 'anim35/strip_a0aq.png',  # 미궁도시: 아델라 크레븐트 a0a 색 되돌림 (12-10)
     # 우리 모험가 (12-04 「모험가 창에만」 — hero.js가 기본 직업으로 고른다)
     'adv_mage': 'anim9/strip_z0b.png',     # 마법사 z0b
     'adv_warrior': 'anim10/strip_w0b.png', # 전사 w0b
