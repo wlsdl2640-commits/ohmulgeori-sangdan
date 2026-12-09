@@ -241,7 +241,7 @@ const FQ84 = {
   library: { who: '이사벨 로더넬', title: '메아리 길목', open: 'canyon', ask: '두 원정대가 같은 길목을 다르게 적었어요.', end: '발소리가 묻히는 갈림길이라고 기록해 둘게요.', gold: 1600, items: {},
     steps: [{ t: 'reach', f: 'canyon', st: 6, txt: '점토 협곡 2-6까지 길을 확인해 주세요.', done: '거기까지는 두 기록의 길이 같아요.' },
             { t: 'kill', m: 'canyon_cave_bat', n: 6, txt: '협곡박쥐 여섯 마리를 잡아 주세요.', done: '박쥐 소리가 잦아드니 동료 발소리가 들렸대요.' }] },
-  temple:  { who: '소피아 웰도른', title: '찢긴 붕대', ask: '갈고리에 다친 분들이 오늘도 찾아왔어요.', end: '루미나의 빛이 돌아오는 길을 비추기를.', gold: 1200, items: {},
+  temple:  { who: '소피아 웰도른', title: '찢긴 붕대', ask: '갈고리에 다친 분들이 오늘도 찾아왔어요.', end: '루미나의 빛이 돌아오는 길을 비추기를.', gold: 1200, items: { pot_s: 3 },
     steps: [{ t: 'deliver', it: 'scare_straw', n: 3, txt: '평원에서 마법 걸린 짚단 세 개를 가져다주세요.', done: '상처에 엉겨 붙어 있던 짚과 같아요.' },
             { t: 'kill', m: 'scare_c4', n: 8, txt: '갈고리든 허수아비 여덟 마리를 쓰러뜨려 주세요.', done: '이제 들판을 지나는 분들이 한결 안심하겠어요.' }] },
   tower:   { who: '유디트 렌바르트', title: '턱과 룬', open: 'antnest', ask: '룬판 상자가 자꾸 열려요. 잠깐, 적을게요.', end: '됐어요. 이제 상자를 들고 뛰어도 되겠어요.', gold: 2200, items: { crest_0: 1 },
