@@ -196,7 +196,7 @@ const C84 = {
     menu: () => [] },
   c_notice: { n: '광장 알림터', who: '클레어 렌브룩', fr: 'claire', tag: '광장 안내원', lines: [['n', '어서 오세요! 광장 안내원 클레어 렌브룩이에요.'], ['n', '마스터, 광장에 새로 붙은 소식부터 보세요.']],
     menu: () => [], box: () => { const L = evState().filter(x => !x.done && x.type !== 'merchant'); return L.length ? L.map(x => eventCard(x.id)).join('') : '<div class="card"><div class="sub muted">지금 붙은 행사 소식이 없어요. 축제 · 둥지 · 희귀종 소식이 오면 여기에 붙어요.</div></div>'; } },
-  c_gate:   { n: '성문초소', who: '제라드 페릭', tag: '바깥 성문 경비대원', lines: [['n', '바깥 성문 경비대원 제라드 페릭입니다.'], ['n', '성문을 지나면 바깥고리입니다. 길은 알림판에서 보실 수 있습니다.']],
+  c_gate:   { n: '성문초소', who: '제라드 페릭', fr: 'gerard', tag: '바깥 성문 경비대원', lines: [['n', '바깥 성문 경비대원 제라드 페릭입니다.'], ['n', '성문을 지나면 바깥고리입니다. 길은 알림판에서 보실 수 있습니다.']],
     menu: () => [['co_wx', '도시 알림판', '날씨 · 계절 · 오늘의 바깥']] }
 };
 const C84_SPOT = { 0: 'c_map', 1: 'c_hall', 3: 'c_garage', 6: 'c_notice', 8: 'c_gate' };
