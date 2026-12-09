@@ -238,7 +238,7 @@ const FQ84 = {
   smithy:  { who: '브루노 케셀른', title: '엄니 자국', ask: '방패에 난 금이 멧돼지 엄니 자국 같네.', end: '이제 어디를 덧대야 할지 알겠네.', gold: 1200, items: {},
     steps: [{ t: 'kill', m: 'boar', n: 8, txt: '평원의 멧돼지 여덟 마리를 잡아 주게.', done: '수고했네. 이제 엄니 끝을 대 보면 알겠군.' },
             { t: 'deliver', it: 'boar_tusk', n: 4, txt: '멧돼지 엄니 네 개를 가져다주게.', done: '금이 난 자리에 엄니 끝이 꼭 들어맞는군.' }] },
-  library: { who: '이사벨 로더넬', title: '메아리 길목', open: 'canyon', ask: '두 원정대가 같은 길목을 다르게 적었어요.', end: '발소리가 묻히는 갈림길이라고 기록해 둘게요.', gold: 1600, items: {},
+  library: { who: '이사벨 로더넬', title: '메아리 길목', open: 'canyon', ask: '두 원정대가 같은 길목을 다르게 적었어요.', end: '발소리가 묻히는 갈림길이라고 기록해 둘게요.', gold: 1600, items: {}, flag: 'rc84', flagTxt: '스킬북 조합 반값 1회',
     steps: [{ t: 'reach', f: 'canyon', st: 6, txt: '점토 협곡 2-6까지 길을 확인해 주세요.', done: '거기까지는 두 기록의 길이 같아요.' },
             { t: 'kill', m: 'canyon_cave_bat', n: 6, txt: '협곡박쥐 여섯 마리를 잡아 주세요.', done: '박쥐 소리가 잦아드니 동료 발소리가 들렸대요.' }] },
   temple:  { who: '소피아 웰도른', title: '찢긴 붕대', ask: '갈고리에 다친 분들이 오늘도 찾아왔어요.', end: '루미나의 빛이 돌아오는 길을 비추기를.', gold: 1200, items: { pot_s: 3 },
@@ -264,7 +264,7 @@ function fqProg(k) {
 function fqCard(k) {
   const Q = FQ84[k]; if (!Q) return '';
   if (Q.open && !isUnlocked(Q.open)) return `<div class="card dim"><div class="h">의뢰 <small>잠김</small></div><div class="sub muted">${esc(FIELDS[Q.open].name)}이 열리면 ${esc(Q.who)}의 부탁이 생겨요.</div></div>`;
-  const st = fqState()[k], rew = `${fmt(Q.gold)}G` + Object.entries(Q.items).map(([i, n]) => ` · ${ITEMS[i].name} ${n}개`).join('');
+  const st = fqState()[k], rew = `${fmt(Q.gold)}G` + Object.entries(Q.items).map(([i, n]) => ` · ${ITEMS[i].name} ${n}개`).join('') + (Q.flagTxt ? ` · ${Q.flagTxt}` : '');
   if (!st) return `<div class="card hl"><div class="h">의뢰 · ${esc(Q.title)} <small>새 부탁</small></div><div class="sub">「${esc(Q.ask)}」</div><div class="sub muted">보상 ${rew}</div><div class="btns"><button type="button" class="btn sm gold" data-act="fq84" data-k="${k}">받기</button></div></div>`;
   if (st.done) return `<div class="card dim"><div class="h">의뢰 · ${esc(Q.title)} <small>끝냄</small></div><div class="sub muted">「${esc(Q.end)}」</div></div>`;
   const s = Q.steps[st.s], ok = fqOk(k);
@@ -279,8 +279,8 @@ Object.assign(ACT, { fq84: d => {
   toast(`${Q.who}: 「${s.done}」`); st.s++;
   const nx = Q.steps[st.s];
   if (nx) { st.base = nx.t === 'kill' ? sqKills(nx.m) : 0; return; }
-  st.done = 1; S.gold += Q.gold; S.stats.earned += Q.gold; for (const i in Q.items) stashItem(i, Q.items[i], true);
-  toast(`의뢰 「${Q.title}」 끝 · ${fmt(Q.gold)}G${Object.keys(Q.items).length ? ' · ' + Object.entries(Q.items).map(([i, n]) => ITEMS[i].name + ' ' + n).join(' · ') : ''}`);
+  st.done = 1; if (Q.flag) S.flags[Q.flag] = 1; S.gold += Q.gold; S.stats.earned += Q.gold; for (const i in Q.items) stashItem(i, Q.items[i], true);
+  toast(`의뢰 「${Q.title}」 끝 · ${fmt(Q.gold)}G${Q.flagTxt ? ' · ' + Q.flagTxt : ''}${Object.keys(Q.items).length ? ' · ' + Object.entries(Q.items).map(([i, n]) => ITEMS[i].name + ' ' + n).join(' · ') : ''}`);
 } });
 { const _pb84 = PANELS.b;
   PANELS.b = w => { const h = _pb84(w); if (!FQ84[w.b]) return h; const tag = '<div class="tkl-w">'; return h.includes(tag) ? h.replace(tag, tag + fqCard(w.b)) : fqCard(w.b) + h; };

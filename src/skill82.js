@@ -88,26 +88,28 @@ bookFromText = function (id) {   // eslint-disable-line no-func-assign
 };
 // ── 스킬북 조합 (마탑) — 레시피: 정해진 2권 → 새 스킬북 1권 ──
 const SK82_RECIPE = [{ a: 'poisonarrow', b: 'rain', out: 'poisonrain', fee: 3000 }];
+// 이사벨 의뢰 「메아리 길목」 보상: 다음 조합 한 번은 반값 (12-09 대표님 「1」)
+const rcFee = r => S.flags.rc84 ? Math.ceil(r.fee / 2) : r.fee;
 function recipeWhy(r) {
   if (!S.bld.tower) return '마탑이 필요해요';
   const ka = 'book_' + r.a, kb = 'book_' + r.b;
   if (!((S.inv[ka] || 0) > 0)) return `스킬북 「${SKILLS[r.a].name}」이 필요해요`;
   if (!((S.inv[kb] || 0) > 0)) return `스킬북 「${SKILLS[r.b].name}」이 필요해요`;
-  if (S.gold < r.fee) return `${fmt(r.fee)}G가 필요해요`;
+  if (S.gold < rcFee(r)) return `${fmt(rcFee(r))}G가 필요해요`;
   if (!roomItem('book_' + r.out, ((S.inv[ka] || 0) === 1 ? 1 : 0) + ((S.inv[kb] || 0) === 1 ? 1 : 0))) return WH_FULL;
   return '';
 }
 function recipeDo(i) {
   const r = SK82_RECIPE[i]; if (!r) return '';
   const why = recipeWhy(r); if (why) return why + '.';
-  addTo(S.inv, 'book_' + r.a, -1); addTo(S.inv, 'book_' + r.b, -1); S.gold -= r.fee; addTo(S.inv, 'book_' + r.out, 1);
-  log(`마탑에서 「${SKILLS[r.a].name}」과 「${SKILLS[r.b].name}」 스킬북을 엮어 「${SKILLS[r.out].name}」 스킬북을 만들었다.`, 'good');
+  addTo(S.inv, 'book_' + r.a, -1); addTo(S.inv, 'book_' + r.b, -1); const fee = rcFee(r), half = fee < r.fee; S.gold -= fee; if (half) S.flags.rc84 = 0; addTo(S.inv, 'book_' + r.out, 1);
+  log(`마탑에서 「${SKILLS[r.a].name}」과 「${SKILLS[r.b].name}」 스킬북을 엮어 「${SKILLS[r.out].name}」 스킬북을 만들었다.${half ? ` (이사벨 덕에 반값 ${fmt(fee)}G)` : ''}`, 'good');
   queueModal({ title: '스킬북 조합', body: [`「${SKILLS[r.a].name}」 + 「${SKILLS[r.b].name}」 → 「${SKILLS[r.out].name}」`, SKILLS[r.out].desc, skJobLine(r.out)] });
   changed(); return '';
 }
 function recipeBox82() {
   const rows = SK82_RECIPE.map((r, i) => { const why = recipeWhy(r), o = SKILLS[r.out];
-    return `<div class="li">${skIco(r.out)}<div class="grow stack"><span>${o.name} ${skChip(r.out)} <span class="muted">· ${SKILLS[r.a].name} ${S.inv['book_' + r.a] || 0}권 + ${SKILLS[r.b].name} ${S.inv['book_' + r.b] || 0}권 · ${fmt(r.fee)}G</span></span><span class="sub">${o.desc}</span></div><button type="button" class="btn sm gold" data-act="recipe82" data-i="${i}" title="${esc(why)}"${why ? ' disabled' : ''}>조합</button></div>`; }).join('');
+    return `<div class="li">${skIco(r.out)}<div class="grow stack"><span>${o.name} ${skChip(r.out)} <span class="muted">· ${SKILLS[r.a].name} ${S.inv['book_' + r.a] || 0}권 + ${SKILLS[r.b].name} ${S.inv['book_' + r.b] || 0}권 · ${rcFee(r) < r.fee ? `<s>${fmt(r.fee)}G</s> <span class="gold-t">${fmt(rcFee(r))}G (반값 1회)</span>` : fmt(r.fee) + 'G'}</span></span><span class="sub">${o.desc}</span></div><button type="button" class="btn sm gold" data-act="recipe82" data-i="${i}" title="${esc(why)}"${why ? ' disabled' : ''}>조합</button></div>`; }).join('');
   return `<div class="sec"><b>스킬북 조합</b><span>정해진 두 권 → 새 스킬북 한 권 · 두 권은 사라져요</span></div><div class="list">${rows}</div>`;
 }
 towerBox = function () { return _towerBox78() + letheBox() + recipeBox82(); };   // eslint-disable-line no-func-assign
