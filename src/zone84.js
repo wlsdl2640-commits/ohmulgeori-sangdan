@@ -213,7 +213,10 @@ PANELS.c84 = w => {
   const rows = [['talk', '대화하기', '인사 · 이야기'], ['', '의뢰', '이 인물의 부탁 (준비 중)', 1], ...P.menu()].map(([id, n, d, off]) =>
     `<button type="button" class="li c84b${off ? ' dim' : ''}"${off ? ' disabled' : ` data-act="${id === 'talk' ? 'c84talk' : 'sub'}" data-id="${id}" data-k="${w.p}"`}><div class="grow stack"><b>${esc(n)}</b><span class="sub">${esc(d)}</span></div></button>`).join('');
   const body = `<div class="card"><div class="h">${esc(P.n)}</div><div class="sub">${esc(P.who)} · ${esc(P.tag)}</div></div><div class="list">${rows}</div>` + (P.box ? P.box() : '');
-  const npc = `<div class="tkl-n" style="background-image:url(${ROOM84[w.p] || ''})"><div class="tkl-tag"><b>${esc(P.who)}</b><span>${esc(P.tag)}</span></div>
+  // 12-09 정면 대기 그림(FRONT82_DATA[P.fr])이 있는 인물만 — 그림 자리는 시설 창(talk82 .tkl-fig)과 같다
+  const D = P.fr && typeof FRONT82_DATA !== 'undefined' && FRONT82_DATA[P.fr];
+  const fig = D ? `<div class="tkl-fig" style="background-image:url(${D.src});--fw:${D.w}px;--fh:${D.h}px;--fe:-${D.w * D.n}px"></div>` : '';
+  const npc = `<div class="tkl-n" style="background-image:url(${ROOM84[w.p] || ''})"><div class="tkl-tag"><b>${esc(P.who)}</b><span>${esc(P.tag)}</span></div>${fig}
     <div class="tkl-box"><b>${esc(P.who)}</b><div>${esc(L[i][1])}</div><div class="tkl-ft"><span>${i + 1} / ${L.length}</span><button type="button" class="btn sm gold" data-act="c84talk" data-k="${w.p}">${i + 1 < L.length ? '다음 ▸' : '처음부터'}</button></div></div></div>`;
   return `<div class="tkl"><div class="tkl-w">${body}</div>${npc}</div>`;
 };
@@ -227,8 +230,8 @@ Object.assign(C84, {
   t_office: { n: '협회장 접견실', who: '콘래드 모웰', tag: '모험가 협회 마스터', lines: [['n', '오셨군요, 마스터.'], ['n', '심사를 받으실 땐 원정 기록을 준비해 두십시오.']],
     menu: () => [['co_rank', '길드 랭크 심사', 'F ~ S 랭크 · 랭크마다 열리는 것'], ['co_spon', '길드 후원', '후원 단계 · 혜택']] },
   t_store:  { n: '협회 물류창고', who: '아델라 크레븐트', tag: '협회 물류창고지기', lines: [['n', '맡긴 짐을 찾으세요? 길드 이름을 알려 주세요.'], ['n', '꼬리표를 맞춰 보고 짐을 내드려요.']], menu: () => [] },
-  t_dock:   { n: '화물 하역장', who: '그렌 타우벨', tag: '모험가 협회 화물 구역 관리인', lines: [['n', '미궁에서 올라온 짐은 여기서 내립니다.'], ['n', '창고로 갈 짐부터 수레에 옮깁니다.']], menu: () => [] },
-  t_lift:   { n: '승강기 점검실', who: '니나 슈펠트', tag: '모험가 협회 마법공학 기술자', lines: [['n', '잠깐만요. 마나 압력부터 볼게요.'], ['n', '바늘이 안정되면 승강기를 다시 움직여요.']], menu: () => [] }
+  t_dock:   { n: '화물 하역장', who: '그렌 타우벨', fr: 'gren', tag: '모험가 협회 화물 구역 관리인', lines: [['n', '미궁에서 올라온 짐은 여기서 내립니다.'], ['n', '창고로 갈 짐부터 수레에 옮깁니다.']], menu: () => [] },
+  t_lift:   { n: '승강기 점검실', who: '니나 슈펠트', fr: 'nina', tag: '모험가 협회 마법공학 기술자', lines: [['n', '잠깐만요. 마나 압력부터 볼게요.'], ['n', '바늘이 안정되면 승강기를 다시 움직여요.']], menu: () => [] }
 });
 for (const id of ['t_air', 't_office', 't_store', 't_dock', 't_lift']) { FLOOR_INFO[id].win = 'c84:' + id; ROOM84[id] = ROOM84[id] || ''; }
 
