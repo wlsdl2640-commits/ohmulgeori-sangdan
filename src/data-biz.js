@@ -145,7 +145,7 @@ const INJ = [null, { name: '경상', need: 30, c: '#f0b43c' }, { name: '중상',
 const isHealer = c => jobBase(c) === 'cleric' || c === 'paladin';
 const SURGEONS = ['plaguedoc', 'physician'];
 const careMul = c => (c === 'plaguedoc' ? 1.5 : c === 'physician' ? 1.8 : (CLASSES[c].tr && CLASSES[c].tr.healPow) || 1);
-const STRETCHER = 10;      // 들것 하나가 차지하는 짐 (빌드 85 시체 = 짐 10칸)
+const STRETCHER = 10;      // 들것 하나가 차지하는 짐 (빌드 85 쓰러진 동료 = 짐 10칸)
 const POT_TREAT = { pot_s: 20, pot_m: 50, pot_l: 110 };
 const HERB_USE = 3, HERB_PTS = 30;        // 약초 세 개로 한 번 처치
 const MED_MUL = 2;                        // 약재 처방 = 약재 값(med) × 2

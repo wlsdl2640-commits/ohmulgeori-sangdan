@@ -1593,8 +1593,8 @@
 - 미궁도시 장소 다섯(회의 g12): `C84` c_map 지도방(도감 · 지도) · c_hall 창립 기념관(명예의 전당 · 업적) · c_garage 타르네브 차고(교역은 개편 뒤 — 지금 대화만) · c_notice 광장 알림터(행사 소식 = S.events 중 상인 빼고 eventCard) · c_gate 성문초소(도시 알림판 = co_wx). 창 `PANELS.c84`(w.p) = 왼쪽 메뉴(대화하기 · 의뢰 준비 중 + 기능) · 오른쪽 방 그림 + 인사(talk82 .tkl 틀). 인물 정면 대기 그림은 아직 없다. 방 그림 tools/saved/zone83/city(픽셀랩, 미궁탑 도서관을 그림체 참고).
 - 시설 메뉴: 스킬북 조합(recipeBox82)을 마탑 → 도서관(BLD_BOX.library 끝). 시설 대화 창 뒤 방 그림(ROOM_ART)도 새 그림으로. 확인 그림 D:\work\ai-test\z84\shot.mjs(cdp.mjs로 실제 클릭).
 
-## 시체 · 언데드 (빌드 85, 12-09 대표님 설정 「미궁 안에서 죽은 자는 죽지 않는다」 · 회의 g15 · decisions 12-09)
-- `src/death85.js`(build.py에서 zone84.js 다음): 싸움이 끝날 때 쓰러진 채면 `a.corpse = {left, f, st, warn}`(시한 `DTH85.days` 3일 = 3 × DAY_SEC, 시험값) → 곧장 복귀(recall 'loss'). 안전지대 절반 속도는 `dth85Safe(a)` 자리만(안전지대 시스템이 아직 없어 늘 거짓). 1일 남으면 경고 · 0이면 `dth85Undead`(파티 · S.advs에서 빼고 장비도 잃음, `S.fallen85`에 이름).
-- 전멸 `wipe` 감쌈: 협회 구조대 없음 — `S.lost85` 항목 {id, f, st, by, ids, bag, gbag, exp}, 모험가는 status 'lost'(파티에 남아 autoDepart가 막힌다). 다른 파티가 같은 필드 · 칸을 지나면 `dth85Pick`(e.corp85 · 짐 합침 · dropOver · 복귀). 대성당 `templeBox` 맨 위 `lostBox`: 협회 회수 `ACT.dth85` 1 · 2 · 3계층 300 · 450 · 600G(첫 회 무료 S.flags.rec85) · 돈이 모자라면 명성 30 · 45 · 60 긴급(명성 0까지).
-- 지상 도착 `arrive` 감쌈: 시체(자기 파티 · e.corp85)를 `dth85Revive`(중상 · 성장 그대로 · 처음이면 소피아 알림 S.flags.dth85). `usedOf` 감쌈: 실어 가는 남의 시체 × STRETCHER(15 → 10). 대주교 「부활」 → 「응급 소생」(그 싸움 안에서만). 상태 글 panels.js advState · 파티 줄 · ui4State.
-- 확인(시험 묶음 아님): `D:/work/ai-test/d85/logic.js · logic2.js · logic3.js`(tools/audit/load.js 위에서 — 시체 · 복귀 · 소생 · 전멸 · 경고 · 언데드 · 직접 회수 · 협회 회수 셋).
+## 쓰러진 동료 데려오기 (빌드 85, 12-09 대표님 — 처음엔 시체 · 언데드였으나 같은 날 「죽으면 부상인걸로 하고 대려오게 하자 · 대성당은 쓰러진 모험가 다시 회복시키는 걸로」로 바꿈)
+- `src/death85.js`(build.py에서 zone84.js 다음): 싸움이 끝날 때 쓰러진 채면 `a.corpse = {f, st}`(이름만 옛것 — 크게 다쳐 들것에 실린 상태) → 곧장 복귀(recall 'loss'). **시한 · 언데드 · S.fallen85는 없앰**(옛 저장의 a.corpse.left는 쓰지 않음).
+- 전멸 `wipe` 감쌈: 협회 구조대 없음 — `S.lost85` 항목 {id, f, st, by, ids, bag, gbag, exp}, 모험가는 status 'lost'(파티에 남아 autoDepart가 막힌다 · 데려올 때까지 기다림). 다른 파티가 같은 필드 · 칸을 지나면 `dth85Pick`(e.corp85 · 짐 합침 · dropOver · 복귀). 대성당 `templeBox` 맨 위 `lostBox`(「미궁에 남은 동료」): 협회 회수 `ACT.dth85` 1 · 2 · 3계층 300 · 450 · 600G(첫 회 무료 S.flags.rec85) · 돈이 모자라면 명성 30 · 45 · 60 긴급(명성 0까지). 남은 짐은 exp(3일) 뒤 사라짐.
+- 지상 도착 `arrive` 감쌈: 쓰러진 동료(자기 파티 · e.corp85)를 `dth85Revive` — 대성당에서 회복(중상 · 성장 그대로 · 처음이면 소피아 알림 S.flags.dth85). `usedOf` 감쌈: 실어 가는 다른 파티 동료 × STRETCHER(15 → 10). 대주교 「부활」 → 「응급 소생」(그 싸움 안에서만). 상태 글 panels.js advState · 파티 줄 · ui4State.
+- 확인(시험 묶음 아님): `D:/work/ai-test/d85/logic4.js`(쓰러짐 · 복귀 · 회복 · 전멸 · 10일 지나도 그대로 · 협회 회수). logic.js ~ logic3.js는 옛 시체 판.
