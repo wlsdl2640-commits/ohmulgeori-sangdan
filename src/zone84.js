@@ -80,7 +80,7 @@ function z84Edge(m, i, W, H) { const x = i % W, y = (i / W) | 0; for (let dy = -
 function z84Init() {
   if (ZM.el) return;
   const st = $('stage'), el = document.createElement('div'); el.className = 'zmap84'; el.id = 'zmap84';
-  el.innerHTML = '<canvas aria-label="구역 그림. 건물을 누르면 설명이 떠요."></canvas><div class="zrib84"></div><div class="zpop84" hidden></div><button type="button" class="zsw84" hidden></button>';
+  el.innerHTML = '<canvas aria-label="구역 그림. 건물을 누르면 설명이 떠요."></canvas><div class="zrib84"></div><div class="zpop84" hidden></div><button type="button" class="zsw84" hidden></button><div class="zhint84" hidden aria-hidden="true">◀ 끌어서 보기 ▶</div>';
   st.insertBefore(el, $('zonebar')); ZM.el = el; ZM.cv = el.querySelector('canvas'); ZM.g = ZM.cv.getContext('2d');
   const bk = document.createElement('button'); bk.type = 'button'; bk.className = 'zback84'; bk.id = 'zback84'; bk.hidden = true; st.insertBefore(bk, $('zonebar'));
   bk.addEventListener('click', () => { if (!S) return; sfx('open'); z84Back(); });
@@ -90,7 +90,7 @@ function z84Init() {
   // 12-10 세로 폰: 좌우로 끌기 (6칸 넘게 움직이면 끌기 — 손을 떼도 건물을 누른 것으로 치지 않는다)
   ZM.cv.addEventListener('pointerdown', e => { const T = ZM.tf; if (!T || T.lo == null || !T.lo) return; ZM.dn = { x: e.clientX, ox: T.ox, mv: 0 }; });
   ZM.cv.addEventListener('pointermove', e => { const d = ZM.dn, T = ZM.tf; if (!d || !T) return; const dx = (e.clientX - d.x) / T.zr;
-    if (!d.mv && Math.abs(dx) < 6) return; d.mv = 1; ZM.px[HQ.map] = d.ox + dx; z84Show(); });
+    if (!d.mv && Math.abs(dx) < 6) return; d.mv = 1; if (S && S.flags) S.flags.pan84 = 1; ZM.px[HQ.map] = d.ox + dx; z84Show(); });
   const up = () => { if (ZM.dn && ZM.dn.mv) ZM.drag = 1; ZM.dn = null; setTimeout(() => { ZM.drag = 0; }, 60); };
   ZM.cv.addEventListener('pointerup', up); ZM.cv.addEventListener('pointercancel', up); ZM.cv.addEventListener('pointerleave', () => { if (ZM.dn) up(); });
   el.querySelector('.zsw84').addEventListener('click', e => { e.stopPropagation(); const Z = Z84[HQ.map]; if (!S || !Z || !Z.sw) return; sfx('open'); HQ.map = Z.sw[0]; ZM.sel = -1; z84Show(); });
@@ -121,6 +121,7 @@ function z84Show() {
   ZM.el.querySelector('.zrib84').innerHTML = Z.spots.map(s => { const n = s.n, long = n.length > 5, base = Math.round(Hd * 130 / 44), w = long ? Math.round(base * 1.06) : Math.max(base, Math.round(n.length * fs * 1.05 / (1 - 2 * 0.156)) + 4);
     const kx = long ? Math.min(1, (w * (1 - 2 * 0.156) - 2) / (n.length * fs * 0.98)) : 1;
     return `<span class="zr84" style="left:${T.ox + s.c[0] * T.k}px;top:${T.oy + s.c[1] * T.k}px;width:${w}px;height:${Hd}px;font-size:${fs}px;padding-top:${Math.round(Hd * 0.25)}px;line-height:${Math.round(Hd * 0.41)}px;background-image:url(${ZONE84_IMG.rib})"><b style="transform:scaleX(${kx.toFixed(2)})">${esc(n)}</b></span>`; }).join('');
+  ZM.el.querySelector('.zhint84').hidden = !(T.lo && !(S.flags && S.flags.pan84));   // 12-10 세로 폰: 한 번 끌 때까지만
   const sw = ZM.el.querySelector('.zsw84'); sw.hidden = !Z.sw; if (Z.sw) sw.textContent = Z.sw[1];
   const pop = ZM.el.querySelector('.zpop84'), s = Z.spots[ZM.sel];
   pop.className = 'zpop84 ' + Z.pop;
