@@ -335,3 +335,7 @@ function k84Zones() {   // 개미굴이 열리면 「굴턱 마을」 단추
   if (on && i < 0) HQ_ZONE_IDS.push('gul'); else if (!on && i >= 0) HQ_ZONE_IDS.splice(i, 1);
   if (!on && HQ.zone === 'gul') { HQ.map = 'guild'; _hqZone84('guild'); }
 }
+// 12-10 화면 확인: 장소 창 제목 = 그 장소 이름(굴턱 방도 「미궁도시」로 나오던 것)
+{ const _wt84 = winTitle;
+  winTitle = function (w) { if (w && w.id === 'c84' && C84[w.p]) return C84[w.p].n; return _wt84(w); };   // eslint-disable-line no-func-assign
+}
