@@ -241,9 +241,9 @@ Object.assign(C84, {
 for (const id of ['t_air', 't_office', 't_store', 't_dock', 't_lift']) { FLOOR_INFO[id].win = 'c84:' + id; ROOM84[id] = ROOM84[id] || ''; }
 
 /* ── 시설 인물 의뢰 첫 묶음 (회의 g14 · 12-09) ── sq82 틀(reach · kill · deliver)을 시설 창 왼쪽 맨 위 카드로
-   보상: 브루노 1,200G(숫돌은 게임에 없어 미정) · 이사벨 1,600G(+ 스킬북 조합 할인 — 미정) · 소피아 1,200G(+ 고를 것) · 유디트 2,200G + 들판 우두머리의 증표(룬 새기기 재료) */
+   보상: 브루노 1,200G + 숫돌 1(내구도 수리 whetstone — 12-10 「숫돌 없음」은 팀장 착오라 g14대로 넣음) · 이사벨 1,600G(+ 스킬북 조합 할인 — 미정) · 소피아 1,200G(+ 고를 것) · 유디트 2,200G + 들판 우두머리의 증표(룬 새기기 재료) */
 const FQ84 = {
-  smithy:  { who: '브루노 케셀른', title: '엄니 자국', ask: '방패에 난 금이 멧돼지 엄니 자국 같네.', end: '이제 어디를 덧대야 할지 알겠네.', gold: 1200, items: {},
+  smithy:  { who: '브루노 케셀른', title: '엄니 자국', ask: '방패에 난 금이 멧돼지 엄니 자국 같네.', end: '이제 어디를 덧대야 할지 알겠네.', gold: 1200, items: { whetstone: 1 },
     steps: [{ t: 'kill', m: 'boar', n: 8, txt: '평원의 멧돼지 여덟 마리를 잡아 주게.', done: '수고했네. 이제 엄니 끝을 대 보면 알겠군.' },
             { t: 'deliver', it: 'boar_tusk', n: 4, txt: '멧돼지 엄니 네 개를 가져다주게.', done: '금이 난 자리에 엄니 끝이 꼭 들어맞는군.' }] },
   library: { who: '이사벨 로더넬', title: '메아리 길목', open: 'canyon', ask: '두 원정대가 같은 길목을 다르게 적었어요.', end: '발소리가 묻히는 갈림길이라고 기록해 둘게요.', gold: 1600, items: {}, flag: 'rc84', flagTxt: '스킬북 조합 반값 1회',
