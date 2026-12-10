@@ -50,7 +50,7 @@ const Z84 = {
     { n: '재배소', id: 'farm', d: '약초 기르기' }, { n: '마구간', id: 'stable', d: '말 · 마차 · 탈것' }] }
 };
 HQ.map = 'guild';
-const ZM = { el: null, cv: null, g: null, sel: -1, tf: null };
+const ZM = { el: null, cv: null, g: null, sel: -1, tf: null, px: {}, dn: null, drag: 0 };
 function z84Load(z) {
   const Z = Z84[z]; if (Z.loading) return; Z.loading = 1;
   const a = new Image(), b = new Image(); let n = 0;
@@ -86,7 +86,13 @@ function z84Init() {
   bk.addEventListener('click', () => { if (!S) return; sfx('open'); z84Back(); });
   const tn = document.createElement('div'); tn.className = 'tnav84'; tn.id = 'tnav84'; tn.hidden = true; st.insertBefore(tn, $('zonebar'));
   tn.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && S) { sfx('open'); hqGo(b.dataset.go); renderFloors(); } });
-  ZM.cv.addEventListener('click', e => { if (S) z84Tap(e.clientX, e.clientY); });
+  ZM.cv.addEventListener('click', e => { if (ZM.drag) { ZM.drag = 0; return; } if (S) z84Tap(e.clientX, e.clientY); });
+  // 12-10 세로 폰: 좌우로 끌기 (6칸 넘게 움직이면 끌기 — 손을 떼도 건물을 누른 것으로 치지 않는다)
+  ZM.cv.addEventListener('pointerdown', e => { const T = ZM.tf; if (!T || T.lo == null || !T.lo) return; ZM.dn = { x: e.clientX, ox: T.ox, mv: 0 }; });
+  ZM.cv.addEventListener('pointermove', e => { const d = ZM.dn, T = ZM.tf; if (!d || !T) return; const dx = (e.clientX - d.x) / T.zr;
+    if (!d.mv && Math.abs(dx) < 6) return; d.mv = 1; ZM.px[HQ.map] = d.ox + dx; z84Show(); });
+  const up = () => { if (ZM.dn && ZM.dn.mv) ZM.drag = 1; ZM.dn = null; setTimeout(() => { ZM.drag = 0; }, 60); };
+  ZM.cv.addEventListener('pointerup', up); ZM.cv.addEventListener('pointercancel', up); ZM.cv.addEventListener('pointerleave', () => { if (ZM.dn) up(); });
   el.querySelector('.zsw84').addEventListener('click', e => { e.stopPropagation(); const Z = Z84[HQ.map]; if (!S || !Z || !Z.sw) return; sfx('open'); HQ.map = Z.sw[0]; ZM.sel = -1; z84Show(); });
   el.querySelector('.zpop84').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; e.stopPropagation();
@@ -97,6 +103,10 @@ function z84Init() {
 }
 function z84Tf() {   // 그림을 화면에 꽉 채우기 (가운데 맞춤) — 좌표는 #app zoom 앞 CSS 화소, zr = zoom 배율
   const Z = Z84[HQ.map], el = ZM.el, r = el.getBoundingClientRect(), rw = el.offsetWidth || 1, rh = el.offsetHeight || 1, zr = r.width / rw || 1, dpr = window.devicePixelRatio || 1, W = Z.im.width, H = Z.im.height;
+  if (rh > rw) {   // 12-10 세로 폰: 높이에 꽉 차게 · 좌우는 손가락으로 끌어 본다(ZM.px = 구역마다 기억한 왼쪽 끝)
+    const k = rh / H, lo = Math.min(0, rw - W * k), px = ZM.px[HQ.map], ox = Math.max(lo, Math.min(0, px == null ? lo / 2 : px));
+    ZM.px[HQ.map] = ox; return { k, ox, oy: 0, rw, rh, zr, dpr, lo };
+  }
   const k = (Z.fit === 'contain' ? Math.min : Math.max)(rw / W, rh / H); return { k, ox: (rw - W * k) / 2, oy: (rh - H * k) / 2, rw, rh, zr, dpr };
 }
 function z84Show() {
