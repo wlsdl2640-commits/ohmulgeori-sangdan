@@ -80,13 +80,14 @@ function z84Edge(m, i, W, H) { const x = i % W, y = (i / W) | 0; for (let dy = -
 function z84Init() {
   if (ZM.el) return;
   const st = $('stage'), el = document.createElement('div'); el.className = 'zmap84'; el.id = 'zmap84';
-  el.innerHTML = '<canvas aria-label="구역 그림. 건물을 누르면 설명이 떠요."></canvas><div class="zrib84"></div><div class="zpop84" hidden></div>';
+  el.innerHTML = '<canvas aria-label="구역 그림. 건물을 누르면 설명이 떠요."></canvas><div class="zrib84"></div><div class="zpop84" hidden></div><button type="button" class="zsw84" hidden></button>';
   st.insertBefore(el, $('zonebar')); ZM.el = el; ZM.cv = el.querySelector('canvas'); ZM.g = ZM.cv.getContext('2d');
   const bk = document.createElement('button'); bk.type = 'button'; bk.className = 'zback84'; bk.id = 'zback84'; bk.hidden = true; st.insertBefore(bk, $('zonebar'));
   bk.addEventListener('click', () => { if (!S) return; sfx('open'); z84Back(); });
   const tn = document.createElement('div'); tn.className = 'tnav84'; tn.id = 'tnav84'; tn.hidden = true; st.insertBefore(tn, $('zonebar'));
   tn.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && S) { sfx('open'); hqGo(b.dataset.go); renderFloors(); } });
   ZM.cv.addEventListener('click', e => { if (S) z84Tap(e.clientX, e.clientY); });
+  el.querySelector('.zsw84').addEventListener('click', e => { e.stopPropagation(); const Z = Z84[HQ.map]; if (!S || !Z || !Z.sw) return; sfx('open'); HQ.map = Z.sw[0]; ZM.sel = -1; z84Show(); });
   el.querySelector('.zpop84').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; e.stopPropagation();
     if (b.dataset.x) { ZM.sel = -1; z84Show(); return; }
@@ -96,11 +97,12 @@ function z84Init() {
 }
 function z84Tf() {   // 그림을 화면에 꽉 채우기 (가운데 맞춤) — 좌표는 #app zoom 앞 CSS 화소, zr = zoom 배율
   const Z = Z84[HQ.map], el = ZM.el, r = el.getBoundingClientRect(), rw = el.offsetWidth || 1, rh = el.offsetHeight || 1, zr = r.width / rw || 1, dpr = window.devicePixelRatio || 1, W = Z.im.width, H = Z.im.height;
-  const k = Math.max(rw / W, rh / H); return { k, ox: (rw - W * k) / 2, oy: (rh - H * k) / 2, rw, rh, zr, dpr };
+  const k = (Z.fit === 'contain' ? Math.min : Math.max)(rw / W, rh / H); return { k, ox: (rw - W * k) / 2, oy: (rh - H * k) / 2, rw, rh, zr, dpr };
 }
 function z84Show() {
   z84Init(); const z = HQ.map, Z = Z84[z]; if (!Z.ready) { z84Load(z); return; }
   const T = ZM.tf = z84Tf(), cv = ZM.cv, g = ZM.g, D = T.dpr * T.zr; cv.width = Math.round(T.rw * D); cv.height = Math.round(T.rh * D);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#120c08'; g.fillRect(0, 0, cv.width, cv.height);
   g.setTransform(D * T.k, 0, 0, D * T.k, D * T.ox, D * T.oy); g.imageSmoothingEnabled = false;
   g.drawImage(Z.im, 0, 0);
   Z.spots.forEach((s, i) => { if (i === ZM.sel) { g.drawImage(s.ra, 0, 0); g.globalAlpha = 0.18; g.globalCompositeOperation = 'lighter'; g.drawImage(s.cut, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; }
@@ -109,6 +111,7 @@ function z84Show() {
   ZM.el.querySelector('.zrib84').innerHTML = Z.spots.map(s => { const n = s.n, long = n.length > 5, base = Math.round(Hd * 130 / 44), w = long ? Math.round(base * 1.06) : Math.max(base, Math.round(n.length * fs * 1.05 / (1 - 2 * 0.156)) + 4);
     const kx = long ? Math.min(1, (w * (1 - 2 * 0.156) - 2) / (n.length * fs * 0.98)) : 1;
     return `<span class="zr84" style="left:${T.ox + s.c[0] * T.k}px;top:${T.oy + s.c[1] * T.k}px;width:${w}px;height:${Hd}px;font-size:${fs}px;padding-top:${Math.round(Hd * 0.25)}px;line-height:${Math.round(Hd * 0.41)}px;background-image:url(${ZONE84_IMG.rib})"><b style="transform:scaleX(${kx.toFixed(2)})">${esc(n)}</b></span>`; }).join('');
+  const sw = ZM.el.querySelector('.zsw84'); sw.hidden = !Z.sw; if (Z.sw) sw.textContent = Z.sw[1];
   const pop = ZM.el.querySelector('.zpop84'), s = Z.spots[ZM.sel];
   pop.className = 'zpop84 ' + Z.pop;
   if (!s) { pop.hidden = true; return; }
@@ -135,7 +138,7 @@ function z84Enter(s) {
   HQ.map = null; ZM.sel = -1; hqGo(key, true); renderFloors();
 }
 function z84Back() {
-  const z = HQ.zone === 'guild' ? 'guild' : 'city';
+  const z = HQ.zone === 'guild' ? 'guild' : HQ.zone === 'gul' ? (K84_SUB[hqPlace(HQ.cur).id] || 'gul') : 'city';
   HQ.map = z; _hqZone84(z); renderFloors();
 }
 
@@ -156,13 +159,14 @@ const _drawHQ84 = drawHQ;
 drawHQ = function (now, vt) { if (HQ.map) return; _drawHQ84(now, vt); };   // eslint-disable-line no-func-assign
 const _renderFloors84 = renderFloors;
 renderFloors = function () {   // eslint-disable-line no-func-assign
+  if (S) k84Zones();
   _renderFloors84();
   if (!S) return;
   z84Init();
   const st = $('stage'), on = !!HQ.map;
   st.classList.toggle('zmap-on', on); ZM.el.hidden = !on;
   const bk = $('zback84'), tn = $('tnav84');
-  bk.hidden = on; bk.textContent = HQ.zone === 'guild' ? '◀ 길드 본부 구역' : HQ.zone === 'tower' ? '⇦ 광장으로 나가기' : '◀ 미궁도시';
+  bk.hidden = on; bk.textContent = HQ.zone === 'guild' ? '◀ 길드 본부 구역' : HQ.zone === 'gul' ? '◀ 굴턱 마을' : HQ.zone === 'tower' ? '⇦ 광장으로 나가기' : '◀ 미궁도시';
   if (on) { tn.hidden = true; z84Show(); return; }
   if (HQ.zone !== 'tower') { tn.hidden = true; return; }
   // 미궁탑: 장소 판을 4층 칸 화살표로 바꾼다
@@ -209,7 +213,8 @@ WIN_TITLE.c84 = '미궁도시';
 PANELS.c84 = w => {
   const P = C84[w.p]; if (!P) return '';
   if (!UI.tkl84 || UI.tkl84.k !== w.p) UI.tkl84 = { k: w.p, i: 0 };
-  const L = P.lines, i = Math.min(UI.tkl84.i, L.length - 1);
+  const L = P.lines, i = Math.min(UI.tkl84.i, L.length - 1), me = L[i][0] === 'p', who = me ? (talkSpeaker(null) || {}).name || '우리 길드' : P.who;
+  const txt = L[i][1].replace(/{p}/g, who).replace(/{g}/g, S.company || '우리 길드');
   const rows = [['talk', '대화하기', '인사 · 이야기'], ['', '의뢰', '이 인물의 부탁 (준비 중)', 1], ...P.menu()].map(([id, n, d, off]) =>
     `<button type="button" class="li c84b${off ? ' dim' : ''}"${off ? ' disabled' : ` data-act="${id === 'talk' ? 'c84talk' : 'sub'}" data-id="${id}" data-k="${w.p}"`}><div class="grow stack"><b>${esc(n)}</b><span class="sub">${esc(d)}</span></div></button>`).join('');
   const body = `<div class="card"><div class="h">${esc(P.n)}</div><div class="sub">${esc(P.who)} · ${esc(P.tag)}</div></div><div class="list">${rows}</div>` + (P.box ? P.box() : '');
@@ -217,7 +222,7 @@ PANELS.c84 = w => {
   const D = P.fr && typeof FRONT82_DATA !== 'undefined' && FRONT82_DATA[P.fr];
   const fig = D ? `<div class="tkl-fig" style="background-image:url(${D.src});--fw:${D.w}px;--fh:${D.h}px;--fe:-${D.w * D.n}px"></div>` : '';
   const npc = `<div class="tkl-n" style="background-image:url(${ROOM84[w.p] || ''})"><div class="tkl-tag"><b>${esc(P.who)}</b><span>${esc(P.tag)}</span></div>${fig}
-    <div class="tkl-box"><b>${esc(P.who)}</b><div>${esc(L[i][1])}</div><div class="tkl-ft"><span>${i + 1} / ${L.length}</span><button type="button" class="btn sm gold" data-act="c84talk" data-k="${w.p}">${i + 1 < L.length ? '다음 ▸' : '처음부터'}</button></div></div></div>`;
+    <div class="tkl-box${me ? ' me' : ''}"><b>${esc(who)}</b><div>${esc(txt)}</div><div class="tkl-ft"><span>${i + 1} / ${L.length}</span><button type="button" class="btn sm gold" data-act="c84talk" data-k="${w.p}">${i + 1 < L.length ? '다음 ▸' : '처음부터'}</button></div></div></div>`;
   return `<div class="tkl"><div class="tkl-w">${body}</div>${npc}</div>`;
 };
 Object.assign(ACT, { c84talk: d => { const n = C84[d.k].lines.length, c = UI.tkl84 && UI.tkl84.k === d.k ? UI.tkl84.i : 0; UI.tkl84 = { k: d.k, i: (c + 1) % n }; } });
@@ -287,4 +292,43 @@ Object.assign(ACT, { fq84: d => {
 } });
 { const _pb84 = PANELS.b;
   PANELS.b = w => { const h = _pb84(w); if (!FQ84[w.b]) return h; const tag = '<div class="tkl-w">'; return h.includes(tag) ? h.replace(tag, tag + fqCard(w.b)) : fqCard(w.b) + h; };
+}
+
+/* ── 굴턱 마을 (12-10 대표님 「ㄱㄱ」) ── 3계층 개미굴이 열리면 구역 단추 「굴턱 마을」
+   · 두 구역: 도시 구역(hub70/stay/city.png — MZ3 + 협회 꾸밈) · 화물 구역(stay/cargo.png 넓은 그림, 화면에 다 들어오게 contain) — 왼쪽 위 단추로 오간다
+   · 누르는 곳 = 12-01 확정 테두리(hub70/mask · stay/rw_cargo*) · 방 그림 k_* = 픽셀랩(MZ3 그림체, ai-test/gul84)
+   · 인물 일곱 = 정면 대기(anim19 ~ 25) + 인사 4줄(회의 g9 · 12-07 확정, 고를 것 1B · 2A · 3B) · 메뉴는 아직 대화만 */
+HQ_ZONES.gul = { name: '굴턱 마을', ids: [], open: [] };
+Object.assign(C84, {
+  k_branch: { n: '모험가 협회 굴턱 지부', who: '니클라스 볼렌', fr: 'niklas', tag: '모험가 협회 굴턱 지부 서기', menu: () => [], lines: [
+    ['n', '굴턱 지부 서기 니클라스 볼렌입니다.'], ['n', '협회 소식은 여기서 안내합니다.'], ['p', '의뢰를 보고 싶습니다.'], ['n', '이쪽으로 오십시오. 의뢰부터 안내하겠습니다.']] },
+  k_store: { n: '협회 창고', who: '체스터 핀델', fr: 'chester', tag: '모험가 협회 창고지기', menu: () => [], lines: [
+    ['n', '창고지기 체스터 핀델이라네. 꼬리표를 주게.'], ['n', '어디, 적힌 숫자를 한 번 더 보겠네.'], ['p', '같은 표를 두 번이나 보세요?'], ['n', '짐이 바뀌면 찾으러 온 사람만 고생하네.']] },
+  k_warp: { n: '워프게이트', who: '프리다 놀턴', fr: 'frida', tag: '모험가 협회 워프게이트 기사', menu: () => [], lines: [
+    ['n', '기사 프리다 놀턴. 보일러 점검은 끝났어.'], ['n', '마나 탱크도 이상 없어.'], ['p', '지나갈 때 조심할 게 있나요?'], ['n', '문 앞에서 멈추지 말고 쭉 지나가.']] },
+  k_gate: { n: '성문', who: '가스파르 애시던', fr: 'gaspard', tag: '굴턱 마을 경비대 성문지기', menu: () => [], lines: [
+    ['n', '어서 와! 성문지기 가스파르 애시던이야.'], ['n', '짐 실은 수레가 돌게 길을 좀 비워 줘.'], ['p', '그럼 어디로 비킬까요?'], ['n', '성벽 쪽으로 붙어. 천천히 들어와!']] },
+  k_smithy: { n: '대장간', who: '디트리히 숄른', fr: 'dietrich', tag: '굴턱 마을 대장장이', menu: () => [], lines: [
+    ['n', '장비 좀 보여 봐라. 이음새가 헐겁구나.'], ['n', '대장장이 디트리히 숄른이다. 자주 보는 마모다.'], ['p', '이 정도도 손볼 수 있어요?'], ['n', '손볼 수 있다. 이음새부터 조이면 된다.']] },
+  k_inn: { n: '여관', who: '로잘린 베이크로프트', fr: 'rosalind', tag: '굴턱 마을 여관 주인', menu: () => [], lines: [
+    ['n', '쉬어 가실래요? 여관 주인 로잘린 베이크로프트예요.'], ['n', '손님 얼굴을 보면 어느 방에 묵으셨는지 떠올라요.'], ['p', '{p}입니다. 방까지 다 기억하세요?'], ['n', '그럼요. 오늘 뵌 얼굴도 기억해 둘게요.']] },
+  k_market: { n: '교역 광장', who: '쥘리에트 트레산', fr: 'juliette', tag: '굴턱 마을 상인회 장터지기', menu: () => [], lines: [
+    ['n', '교역 광장은 처음이오? 쥘리에트 트레산이오.'], ['n', '팔러 온 분께는 배치도로 자리를 안내하오.'], ['p', '저는 물건을 사러 왔어요.'], ['n', '무얼 찾으시오? 가게가 있는 쪽을 짚어 드리겠소.']] }
+});
+const K84_SUB = { k_market: 'gul', k_branch: 'gul', k_inn: 'gul', k_smithy: 'gul', k_warp: 'gulc', k_store: 'gulc', k_gate: 'gulc' };
+for (const id in K84_SUB) { FLOOR_INFO[id] = { name: C84[id].n, win: 'c84:' + id, art: id }; HQ_ZONES.gul.ids.push(id); HQ_ZONES.gul.open.push(id); }
+Z84.gul = { src: ZONE84_IMG.gul, idx: ZONE84_IMG.gulIdx, pop: 'br', sw: ['gulc', '⚙ 화물 구역 ▶'], spots: [
+  { n: '교역 광장', key: 'k_market0', d: '상인회 장터지기 쥘리에트 트레산 · 골목마다 가게가 다른 큰 시장' },
+  { n: '협회 지부', key: 'k_branch0', d: '모험가 협회 굴턱 지부 · 서기 니클라스 볼렌' },
+  { n: '여관', key: 'k_inn0', d: '여관 주인 로잘린 베이크로프트' },
+  { n: '대장간', key: 'k_smithy0', d: '대장장이 디트리히 숄른 · 장비 손보기' }] };
+Z84.gulc = { src: ZONE84_IMG.gulc, idx: ZONE84_IMG.gulcIdx, pop: 'br', fit: 'contain', sw: ['gul', '🏘 도시 구역 ▶'], spots: [
+  { n: '워프게이트', key: 'k_warp0', d: '모험가 협회 워프게이트 · 기사 프리다 놀턴' },
+  { n: '협회 창고', key: 'k_store0', d: '모험가 협회 창고 · 창고지기 체스터 핀델' },
+  { n: '화물 엘리베이터', d: '짐을 지상 협회로 올려 보내는 승강기' },
+  { n: '성문', key: 'k_gate0', d: '굴턱 마을 경비대 · 성문지기 가스파르 애시던 · 마을 밖으로' }] };
+function k84Zones() {   // 개미굴이 열리면 「굴턱 마을」 단추
+  const on = isUnlocked('antnest'), i = HQ_ZONE_IDS.indexOf('gul');
+  if (on && i < 0) HQ_ZONE_IDS.push('gul'); else if (!on && i >= 0) HQ_ZONE_IDS.splice(i, 1);
+  if (!on && HQ.zone === 'gul') { HQ.map = 'guild'; _hqZone84('guild'); }
 }
