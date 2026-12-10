@@ -31,7 +31,7 @@ ROOMS = {
     'g_store': 'guild/pl_g_store.png', 'g_hall': 'guild/pl_g_hall.png', 'g_kitchen': 'guild/pl_g_kitchen.png', 'g_alch': 'guild/pl_g_alch.png',
     'g_train': 'guild/pl_g_train.png', 'g_pen': 'guild/pl_g_pen.png', 'g_farm': 'guild/pl_g_farm.png', 'g_stable': 'guild/pl_g_stable.png',
     'k_branch': 'gul/pl_k_branch.png', 'k_store': 'gul/pl_k_store.png', 'k_warp': 'gul/pl_k_warp.png', 'k_gate': 'gul/pl_k_gate.png',
-    'k_smithy': 'gul/pl_k_smithy.png', 'k_inn': 'gul/pl_k_inn.png', 'k_market': 'gul/pl_k_market.png',
+    'k_smithy': 'gul/pl_k_smithy.png', 'k_inn': 'gul/pl_k_inn.png', 'k_market': 'gul/pl_k_market.png', 'k_lift': 'gul/pl_k_lift.png',
     'c_map': 'city/pl_c_map.png', 'c_hall': 'city/pl_c_hall.png', 'c_garage': 'city/pl_c_garage.png', 'c_notice': 'city/pl_c_notice.png', 'c_gate': 'city/pl_c_gate.png'}
 out = {
     'city': webp(os.path.join(H, 'pl_t1.png')), 'guild': webp(os.path.join(H, 'pl_gz3.png')),

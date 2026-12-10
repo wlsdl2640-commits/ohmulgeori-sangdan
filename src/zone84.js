@@ -313,9 +313,12 @@ Object.assign(C84, {
   k_inn: { n: '여관', who: '로잘린 베이크로프트', fr: 'rosalind', tag: '굴턱 마을 여관 주인', menu: () => [], lines: [
     ['n', '쉬어 가실래요? 여관 주인 로잘린 베이크로프트예요.'], ['n', '손님 얼굴을 보면 어느 방에 묵으셨는지 떠올라요.'], ['p', '{p}입니다. 방까지 다 기억하세요?'], ['n', '그럼요. 오늘 뵌 얼굴도 기억해 둘게요.']] },
   k_market: { n: '교역 광장', who: '쥘리에트 트레산', fr: 'juliette', tag: '굴턱 마을 상인회 장터지기', menu: () => [], lines: [
-    ['n', '교역 광장은 처음이오? 쥘리에트 트레산이오.'], ['n', '팔러 온 분께는 배치도로 자리를 안내하오.'], ['p', '저는 물건을 사러 왔어요.'], ['n', '무얼 찾으시오? 가게가 있는 쪽을 짚어 드리겠소.']] }
+    ['n', '교역 광장은 처음이오? 쥘리에트 트레산이오.'], ['n', '팔러 온 분께는 배치도로 자리를 안내하오.'], ['p', '저는 물건을 사러 왔어요.'], ['n', '무얼 찾으시오? 가게가 있는 쪽을 짚어 드리겠소.']] },
+  // 12-10 화물 엘리베이터 = 마르타 펜로크(12-03 확정 인물) · 인사 = 회의 g15(제미나이 빈 답으로 GPT 혼자) 그대로 · 직함은 지상 하역장 그렌과 겹치지 않게 「굴턱」
+  k_lift: { n: '화물 엘리베이터', who: '마르타 펜로크', fr: 'marta', tag: '모험가 협회 굴턱 화물 관리인', menu: () => [], lines: [
+    ['n', '화물 구역 관리인 마르타 펜로크예요. 짐 무게는요?'], ['n', '지상 하역장으로 보낼 짐엔 꼬리표가 필요해요.'], ['p', '짐승도 올려 보낼 수 있어요?'], ['n', '살아 있는 건 못 실어요. 알은 예외예요.']] }
 });
-const K84_SUB = { k_market: 'gul', k_branch: 'gul', k_inn: 'gul', k_smithy: 'gul', k_warp: 'gulc', k_store: 'gulc', k_gate: 'gulc' };
+const K84_SUB = { k_market: 'gul', k_branch: 'gul', k_inn: 'gul', k_smithy: 'gul', k_warp: 'gulc', k_store: 'gulc', k_lift: 'gulc', k_gate: 'gulc' };
 for (const id in K84_SUB) { FLOOR_INFO[id] = { name: C84[id].n, win: 'c84:' + id, art: id }; HQ_ZONES.gul.ids.push(id); HQ_ZONES.gul.open.push(id); }
 Z84.gul = { src: ZONE84_IMG.gul, idx: ZONE84_IMG.gulIdx, pop: 'br', sw: ['gulc', '⚙ 화물 구역 ▶'], spots: [
   { n: '교역 광장', key: 'k_market0', d: '상인회 장터지기 쥘리에트 트레산 · 골목마다 가게가 다른 큰 시장' },
@@ -325,7 +328,7 @@ Z84.gul = { src: ZONE84_IMG.gul, idx: ZONE84_IMG.gulIdx, pop: 'br', sw: ['gulc',
 Z84.gulc = { src: ZONE84_IMG.gulc, idx: ZONE84_IMG.gulcIdx, pop: 'br', fit: 'contain', sw: ['gul', '🏘 도시 구역 ▶'], spots: [
   { n: '워프게이트', key: 'k_warp0', d: '모험가 협회 워프게이트 · 기사 프리다 놀턴' },
   { n: '협회 창고', key: 'k_store0', d: '모험가 협회 창고 · 창고지기 체스터 핀델' },
-  { n: '화물 엘리베이터', d: '짐을 지상 협회로 올려 보내는 승강기' },
+  { n: '화물 엘리베이터', key: 'k_lift0', d: '짐을 지상 협회 하역장으로 올려 보내는 승강기 · 관리인 마르타 펜로크' },
   { n: '성문', key: 'k_gate0', d: '굴턱 마을 경비대 · 성문지기 가스파르 애시던 · 마을 밖으로' }] };
 function k84Zones() {   // 개미굴이 열리면 「굴턱 마을」 단추
   const on = isUnlocked('antnest'), i = HQ_ZONE_IDS.indexOf('gul');

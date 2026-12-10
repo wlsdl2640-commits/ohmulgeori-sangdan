@@ -30,6 +30,7 @@ SRC = {   # CHAR82 키 → 띠 (대표님이 고른 대기)
     'dietrich': 'anim23/strip_d0c.png',  # 굴턱: 디트리히 숄른
     'rosalind': 'anim24/strip_r0c.png',  # 굴턱: 로잘린 베이크로프트
     'juliette': 'anim25/strip_u0c.png',  # 굴턱: 쥘리에트 트레산
+    'marta': 'anim7/strip_m0b.png',      # 굴턱: 마르타 펜로크 대기 m0b (12-03 · 화물 엘리베이터 12-10)
     # 우리 모험가 (12-04 「모험가 창에만」 — hero.js가 기본 직업으로 고른다)
     'adv_mage': 'anim9/strip_z0b.png',     # 마법사 z0b
     'adv_warrior': 'anim10/strip_w0b.png', # 전사 w0b
