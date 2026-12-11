@@ -155,7 +155,7 @@ function campScene(w, t, p, e, team, pos, lights, post, dark, bg) {
   // 모닥불 (비가 오면 노숙(모닥불만)은 꺼진 장작에서 연기만 · 강풍이면 작은 불)
   const cw = wxNow(e);
   if (campWet(p, cw)) post.push(g => { R(g, cx - 5, cy - 2, 11, 1, '#5e3c22'); R(g, cx - 4, cy - 3, 3, 1, '#4a3020'); R(g, cx + 2, cy - 3, 3, 1, '#4a3020'); for (let i = 0; i < 4; i++) { const q = ((t * 0.5 + i * 0.25) % 1); R(g, cx + Math.round(Math.sin(i * 5 + t) * 2), cy - 6 - Math.round(q * 16), 1, 1, `rgba(170,170,180,${(0.6 * (1 - q)).toFixed(2)})`); } });
-  else { const windy = campWindy(p, cw); post.push(g => fireHi(g, cx + (windy ? Math.round(Math.sin(t * 9)) : 0), cy, t)); lights.push({ x: cx, y: cy - 6, r: windy ? 55 : 90, c: '#f09040', glow: 1, flick: 1 }); }
+  else { const windy = campWindy(p, cw); post.push(g => fire84(g, cx + (windy ? Math.round(Math.sin(t * 9)) : 0), cy, t)); lights.push({ x: cx, y: cy - 6, r: windy ? 55 : 90, c: '#f09040', glow: 1, flick: 1 }); }
 }
 STORY.v65.push(
   '야영 — 모닥불만 피우던 노숙에 더해, 마부가 있으면 작은 텐트(한 채에 둘, 넷부터 두 채), 코네스토가 · 캐러밴 마스터가 있으면 코네스토가 웨건 안에서 모두 잔다. 불침번은 짐꾼 계열부터 한 명씩 교대한다.',

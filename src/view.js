@@ -711,6 +711,14 @@ function lanternHi(g, x, y, t) {
   pxBlit(g, pxBake('lanternHi' + f, gr, { v: '#5e3c22', K: '#3a2a1a', Y: f ? '#fff0a0' : '#f0c040', y: '#f08a2a' }, 4, 13));
   g.restore();
 }
+// 12-11 야영 모닥불 = 픽셀랩 그림(data-fire84.js · 일렁임 8장 · 0.1초씩) — 전투 캐릭터 도트의 70% 크기(그림 한 칸 = 논리 0.47칸) · 그림이 풀리기 전에는 예전 모닥불
+const FIRE84 = { im: null, k: 0.47 };
+if (typeof Image !== 'undefined' && typeof FIRE84_DATA !== 'undefined') { const im = new Image(); im.onload = () => { FIRE84.im = im; }; im.src = FIRE84_DATA.url; }
+function fire84(g, x, y, t) {
+  const D = typeof FIRE84_DATA !== 'undefined' ? FIRE84_DATA : null; if (!FIRE84.im || !D) { fireHi(g, x, y, t); return; }
+  const i = Math.floor(t * 10) % D.n, k = FIRE84.k, sm = g.imageSmoothingEnabled;
+  g.imageSmoothingEnabled = false; g.drawImage(FIRE84.im, i * D.w, 0, D.w, D.h, x - D.ax * k, y - D.ay * k, D.w * k, D.h * k); g.imageSmoothingEnabled = sm;
+}
 function fireHi(g, x, y, t) {
   g.save(); g.translate(x, y);
   const gr = pxGrid(30, 10);
