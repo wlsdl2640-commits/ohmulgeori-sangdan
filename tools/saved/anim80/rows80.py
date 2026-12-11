@@ -4,7 +4,7 @@ W, R, T, C, M = P + 'war_v2/anim/final/', P + 'rog_v1/anim/clean/', P + 'por_v1/
 A = P + 'arc_v2/'
 def arc(k, cell=156): return ('strip', A + k + '.png', cell)
 ROWS = {
- 'warrior': {'idle': W+'idle/v2', 'walk': W+'walk/v1', 'run': W+'run/v1', 'hurt': W+'hurt/v2', 'death': W+'fall/v2', 'sit': W+'sit/v2',
+ 'warrior': {'idle': W+'idle/v2', 'walk': W+'walk/v84a', 'run': W+'run/v84b', 'hurt': W+'hurt/v2', 'death': W+'fall/v2', 'sit': W+'sit/v2',
    'sleep': W+'sleep2/v1', 'sleep_2': W+'sleep2/v2', 'sleep_3': W+'sleep2/v3',
    'slash': W+'slash/v2', 'block': W+'block/v1', 'taunt': W+'taunt/v1', 'lowcut': W+'lowcut/v2', 'sweep': W+'sweep/v3', 'bash': W+'bash/v1',
    'counter': W+'counter/v1', 'downcut': W+'counter/v2', 'brace': W+'brace/v1', 'resolve': W+'resolve/v1', 'warcry': W+'resolve/v3',
