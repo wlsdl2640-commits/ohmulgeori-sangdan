@@ -396,6 +396,7 @@ function hdWarSpr(a, pose, fr, t, o) {   // art.js drawAdv가 부른다 (null이
   if ((pose === 'sleep' || pose === 'sit') && typeof hd80Settle === 'function') { const k = pose === 'sleep' ? hdSleepRow(a) : 'sit', i = hd80Settle(a, k, t); if (i != null) return hdwSpr(k, i, FLASH, 1); }   // 빌드 81: 앉는(눕는) 동작을 한 번 하고 마지막 장에서 멈춘다
   if (pose === 'sleep') { const k = hdSleepRow(a); return hdwSpr(k, Math.floor(t * HDW_FPS.sleep + ph * 7), FLASH); }   // 야영: 누워 자기 (모험가마다 자는 자세 하나)
   if (pose === 'sit') return hdwSpr('sit', Math.floor(t * HDW_FPS.sit + ph * 5), FLASH);         // 야영: 앉아 쉬기
+  if (!o.side && o.lobby && HD.war.lobby) return hdwSpr('lobby', Math.floor(t * HDW_FPS.front + ph * 11), FLASH, 1);   // 12-11 로비 작은 창: 앞모습 숨쉬기 24장
   if (!o.side) return hdwSpr('front', Math.floor(t * HDW_FPS.front + ph * 11), FLASH);           // 길드 앞 · 초상
   if (o.die != null) return hdwSpr('death', Math.min(L('death') - 1, Math.floor(o.die * L('death'))), FLASH);   // 쓰러지는 중 (view.js — HDW_DIE_T초)
   if (pose === 'down') return hdwSpr('death', L('death') - 1, FLASH);                            // 쓰러져 있다 (들것)

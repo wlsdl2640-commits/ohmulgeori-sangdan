@@ -150,7 +150,7 @@ function drawFrame(now, vt, pq) {   // pq: 레이드 원정대 창의 한 칸 (�
     const im = HQ_ART.lobby, sw = im.height * AW / PIP_H; g.save(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; R(g, 0, 0, AW, AH, '#1a0f08'); g.drawImage(im, (im.width - sw) / 2, 0, sw, im.height, 0, PIP_Y, AW, PIP_H); g.restore();
     let list = p ? teamOf(p) : []; if (!list.length) list = S.advs.filter(a => a.status === 'idle').slice(0, 6); list = list.slice(0, 6);
     const slots = frontSlots(list.length); V.hitA = list.map((a, i) => [a.id, slots[i][0], slots[i][1], 0]);
-    list.forEach((a, i) => { const [x, y] = slots[i], z = zq(y > 185 ? ZS : ZS * 0.92); shadowAt(w, x, y, 9 * z / ZS); w.save(); w.translate(x, y); drawAdv(w, a, t, { ph: i * 0.5, z }); w.restore(); });
+    list.forEach((a, i) => { const [x, y] = slots[i], z = zq(y > 185 ? ZS : ZS * 0.92); shadowAt(w, x, y, 9 * z / ZS); w.save(); w.translate(x, y); drawAdv(w, a, t, { ph: i * 0.5, z, lobby: 1 }); w.restore(); });
     if (!pq && typeof rumorBubble === 'function') rumorBubble(slots, list);   // 빌드 78: 로비 모험가가 소문을 수군거린다 (regen78.js)
     g.drawImage(V.wc, 0, 0, AW, AH); if (pq) return; present(); return;
   }

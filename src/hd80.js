@@ -28,7 +28,7 @@ function hd80Settle(a, k, t) {
   if (!s || t - s.last > 0.6 || t < s.last) s = HD80_POSE[key] = { t0: t, last: t }; else s.last = t;
   return Math.min(R.f.length - 1, Math.floor((t - s.t0) * HD80_FPS));
 }
-const HD80_LOOP = { idle: 1, walk: 1, run: 1, sit: 1, sleep: 1, sleep_2: 1, sleep_3: 1 };
+const HD80_LOOP = { lobby: 1, idle: 1, walk: 1, run: 1, sit: 1, sleep: 1, sleep_2: 1, sleep_3: 1 };
 function hd80Mot(m, time) {   // 줄 하나 → { H 맞히는 장, T 엔진 여덟 장마다 초 } (time: 맞히는 때가 없는 동작 — 걸리는 시간에 고르게)
   const n = m.n, h = Math.max(1, Math.min(n - 2, m.hit));
   if (time) { const tt = Math.min(HD80_TIME, n / 22); return { time: 1, H: h, T: Array(8).fill(tt / 8) }; }
@@ -36,6 +36,8 @@ function hd80Mot(m, time) {   // 줄 하나 → { H 맞히는 장, T 엔진 여�
   return { H: h, T: [0, 0, 0, 0].map(() => pre / 4).concat([0, 0, 0, 0].map(() => post / 4)) };
 }
 if (typeof HD80_ADV !== 'undefined') {
+  // 12-11 로비 작은 창 앞모습 숨쉬기(data-lobby84.js — 대표님 「일러 말고 전투 때 캐릭터들을 앞모습으로」): 줄 이름 lobby — 초상 · 영웅 창(front)은 그대로
+  if (typeof LOBBY84_DATA !== 'undefined') for (const c in LOBBY84_DATA) if (HD80_ADV[c]) HD80_ADV[c].rows.lobby = LOBBY84_DATA[c];
   HD70_DATA.war = HD80_ADV.warrior;
   HD70_DATA.adv = {}; for (const c in HD80_ADV) if (c !== 'warrior') HD70_DATA.adv[c] = HD80_ADV[c];
   for (const c in HD80_CFG) {
